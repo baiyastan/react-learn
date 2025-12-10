@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Router - Layouts & Nested Routes - Шпаргалка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        h4 {
+            color: #667eea;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #e0e7ff15 0%, #c7d2fe15 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            white-space: pre;
+            display: block;
+        }
+
+        .keyword {
+            color: #c792ea;
+        }
+
+        .string {
+            color: #c3e88d;
+        }
+
+        .function {
+            color: #82aaff;
+        }
+
+        .comment {
+            color: #546e7a;
+            font-style: italic;
+        }
+
+        .number {
+            color: #f78c6c;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .file-structure {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 15px 0;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .folder {
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .file {
+            color: #2196f3;
+        }
+
+        .visual-diagram {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+        }
+
+        .flow-box {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        .flow-arrow {
+            display: inline-block;
+            font-size: 2em;
+            color: #667eea;
+            margin: 0 10px;
+        }
+
+        .step-by-step {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .visual-explanation {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .visual-diagram {
+                text-align: center;
+            }
+
+            .flow-box {
+                display: block;
+                margin: 10px auto;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+                display: block;
+                margin: 10px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ React Router - Layouts & Nested Routes</h1>
+        <div class="intro">
+            <p><strong>Деталдуу шпаргалка студенттер үчүн</strong></p>
+            <p><strong>Layouts</strong> жана <strong>Nested Routes</strong> - бул React Router'дин күчтүү функциялары. Алар менен бир структураны кайра колдоно аласыз жана компоненттерди иерархиялык түрдө уюштура аласыз.</p>
+        </div>
+
+        <!-- Layout деген эмне? -->
+        <div class="section">
+            <h2>🎯 Layout деген эмне?</h2>
+            <div class="card">
+                <div class="card-title">Аныктама</div>
+                <p><strong>Layout</strong> - бул бардык беттердин үстүндө көрсөтүлгөн жалпы структура. Мисалы, Navigation, Header, Footer ж.б.</p>
+                
+                <div class="visual-diagram">
+                    <div class="flow-box">Layout<br>(Navigation, Header)</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">Outlet<br>(Child компоненттер)</div>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <h3>Layout'тун негизги өзгөчөлүктөрү:</h3>
+                <ul class="features">
+                    <li><strong>Бир жолу түзүлөт</strong> - Бардык беттер үчүн бир Layout</li>
+                    <li><strong>Outlet колдонот</strong> - Child компоненттер көрсөтүлүүчү жер</li>
+                    <li><strong>Жалпы структура</strong> - Navigation, Header, Footer бар</li>
+                    <li><strong>Кайра колдонулуучу</strong> - Бир Layout бир нече бет үчүн</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Nested Routes деген эмне? -->
+        <div class="section">
+            <h2>🌳 Nested Routes деген эмне?</h2>
+            <div class="card">
+                <div class="card-title">Аныктама</div>
+                <p><strong>Nested Routes</strong> - бул бир route ичинде башка route'дор болушу. Мисалы, /products ичинде /products/:id болушу мүмкүн.</p>
+                
+                <div class="visual-diagram">
+                    <div style="text-align: left; padding: 20px;">
+                        <strong>URL: /products/1</strong><br><br>
+                        Layout (Navigation)<br>
+                        └── Products (Outlet ичинде)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└── ProductDetail (Products'тун Outlet ичинде)
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <h3>Nested Routes'тун негизги өзгөчөлүктөрү:</h3>
+                <ul class="features">
+                    <li><strong>Иерархиялык структура</strong> - Route'дор бири-биринин ичинде</li>
+                    <li><strong>Outlet колдонот</strong> - Child route'дор көрсөтүлүүчү жер</li>
+                    <li><strong>URL структурасы</strong> - URL менен компоненттердин структурасы бирдей</li>
+                    <li><strong>Кайра колдонуу</strong> - Бир компонент бир нече child компоненттер үчүн</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Outlet деген эмне? -->
+        <div class="section">
+            <h2>📍 Outlet деген эмне?</h2>
+            <div class="card">
+                <div class="card-title">Аныктама</div>
+                <p><strong>Outlet</strong> - бул React Router'дин компоненти, ал child route'дорду көрсөтөт. Эгерде Outlet жок болсо, child компоненттер көрсөтүлбөйт!</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал: Outlet колдонуу</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { Outlet } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">function</span> <span class="function">Layout</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            <span class="comment">// Navigation - ар дайым көрсөтүлөт</span>
+            &lt;nav&gt;
+                &lt;Link to=<span class="string">"/"</span>&gt;Башкы&lt;/Link&gt;
+                &lt;Link to=<span class="string">"/about"</span>&gt;Биз жөнүндө&lt;/Link&gt;
+            &lt;/nav&gt;
+            
+            <span class="comment">// Outlet - child компоненттер көрсөтүлүүчү жер</span>
+            &lt;<span class="function">Outlet</span> /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Маанилүү!</strong> Эгерде Outlet жок болсо, child компоненттер көрсөтүлбөйт! Layout гана көрсөтүлөт, child компоненттер жок.
+            </div>
+        </div>
+
+        <!-- Практикалык мисал: Жөнөкөй Layout -->
+        <div class="section">
+            <h2>💼 Практикалык Мисал 1: Жөнөкөй Layout</h2>
+
+            <div class="example-box">
+                <h4>1. Файл структурасы</h4>
+                <div class="file-structure">
+my-app/
+├── src/
+│   ├── main.jsx
+│   ├── router.jsx
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── About.jsx
+│   │   └── Contact.jsx
+│   └── components/
+│       └── Layout.jsx
+└── index.html</div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. src/router.jsx</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { createBrowserRouter } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+<span class="keyword">import</span> { Layout } <span class="keyword">from</span> <span class="string">'./components/Layout'</span>;
+<span class="keyword">import</span> { Home } <span class="keyword">from</span> <span class="string">'./pages/Home'</span>;
+<span class="keyword">import</span> { About } <span class="keyword">from</span> <span class="string">'./pages/About'</span>;
+<span class="keyword">import</span> { Contact } <span class="keyword">from</span> <span class="string">'./pages/Contact'</span>;
+
+<span class="keyword">export</span> <span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    {
+        path: <span class="string">"/"</span>,
+        element: &lt;<span class="function">Layout</span> /&gt;,
+        children: [
+            {
+                index: <span class="keyword">true</span>,
+                element: &lt;<span class="function">Home</span> /&gt;
+            },
+            {
+                path: <span class="string">"about"</span>,
+                element: &lt;<span class="function">About</span> /&gt;
+            },
+            {
+                path: <span class="string">"contact"</span>,
+                element: &lt;<span class="function">Contact</span> /&gt;
+            }
+        ]
+    }
+]);</code>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Кантип иштейт?</h4>
+                    <p><strong>URL: /</strong> → Layout көрсөтүлөт, Outlet'те Home көрсөтүлөт</p>
+                    <p><strong>URL: /about</strong> → Layout көрсөтүлөт, Outlet'те About көрсөтүлөт</p>
+                    <p><strong>URL: /contact</strong> → Layout көрсөтүлөт, Outlet'те Contact көрсөтүлөт</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. src/components/Layout.jsx</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { Outlet, Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Layout</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            <span class="comment">// Header - ар дайым көрсөтүлөт</span>
+            &lt;header style={{ padding: <span class="string">'20px'</span>, background: <span class="string">'#f0f0f0'</span> }}&gt;
+                &lt;h1&gt;Менин Сайтым&lt;/h1&gt;
+                &lt;nav&gt;
+                    &lt;<span class="function">Link</span> to=<span class="string">"/"</span>&gt;Башкы&lt;/<span class="function">Link</span>&gt;
+                    &lt;<span class="function">Link</span> to=<span class="string">"/about"</span>&gt;Биз жөнүндө&lt;/<span class="function">Link</span>&gt;
+                    &lt;<span class="function">Link</span> to=<span class="string">"/contact"</span>&gt;Байланыш&lt;/<span class="function">Link</span>&gt;
+                &lt;/nav&gt;
+            &lt;/header&gt;
+            
+            <span class="comment">// Main Content - Outlet бул жерде child компоненттер көрсөтүлөт</span>
+            &lt;main style={{ padding: <span class="string">'20px'</span> }}&gt;
+                &lt;<span class="function">Outlet</span> /&gt;
+            &lt;/main&gt;
+            
+            <span class="comment">// Footer - ар дайым көрсөтүлөт</span>
+            &lt;footer style={{ padding: <span class="string">'20px'</span>, background: <span class="string">'#f0f0f0'</span> }}&gt;
+                &lt;p&gt;© 2024 Менин Сайтым&lt;/p&gt;
+            &lt;/footer&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>4. src/pages/Home.jsx</h4>
+                <div class="code-block">
+<code><span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Home</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h2&gt;Башкы бет&lt;/h2&gt;
+            &lt;p&gt;Бул башкы беттин мазмуну&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>5. src/pages/About.jsx</h4>
+                <div class="code-block">
+<code><span class="keyword">export</span> <span class="keyword">function</span> <span class="function">About</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h2&gt;Биз жөнүндө&lt;/h2&gt;
+            &lt;p&gt;Бул биз жөнүндө бөлүм&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>6. src/pages/Contact.jsx</h4>
+                <div class="code-block">
+<code><span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Contact</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h2&gt;Байланыш&lt;/h2&gt;
+            &lt;p&gt;Бул байланыш бөлүм&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="visual-explanation">
+                <h4>📊 Визуалдык диаграмма</h4>
+                <div style="background: white; padding: 20px; border-radius: 8px;">
+                    <p><strong>URL: /</strong></p>
+                    <div style="margin-left: 20px;">
+                        └── Layout (Header, Navigation, Footer)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└── Outlet → <span style="color: #4caf50;">Home</span>
+                    </div>
+                    <br>
+                    <p><strong>URL: /about</strong></p>
+                    <div style="margin-left: 20px;">
+                        └── Layout (Header, Navigation, Footer)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└── Outlet → <span style="color: #4caf50;">About</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Практикалык мисал 2: Nested Routes -->
+        <div class="section">
+            <h2>💼 Практикалык Мисал 2: Nested Routes</h2>
+
+            <div class="example-box">
+                <h4>1. Файл структурасы</h4>
+                <div class="file-structure">
+my-app/
+├── src/
+│   ├── main.jsx
+│   ├── router.jsx
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Products.jsx          ← Outlet бар!
+│   │   ├── ProductDetail.jsx     ← Products ичинде
+│   │   ├── Users.jsx             ← Outlet бар!
+│   │   └── UserProfile.jsx       ← Users ичинде
+│   └── components/
+│       └── Layout.jsx            ← Outlet бар!
+└── index.html</div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. src/router.jsx - Nested Routes менен</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { createBrowserRouter } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+<span class="keyword">import</span> { Layout } <span class="keyword">from</span> <span class="string">'./components/Layout'</span>;
+<span class="keyword">import</span> { Home } <span class="keyword">from</span> <span class="string">'./pages/Home'</span>;
+<span class="keyword">import</span> { Products } <span class="keyword">from</span> <span class="string">'./pages/Products'</span>;
+<span class="keyword">import</span> { ProductDetail } <span class="keyword">from</span> <span class="string">'./pages/ProductDetail'</span>;
+<span class="keyword">import</span> { Users } <span class="keyword">from</span> <span class="string">'./pages/Users'</span>;
+<span class="keyword">import</span> { UserProfile } <span class="keyword">from</span> <span class="string">'./pages/UserProfile'</span>;
+
+<span class="keyword">export</span> <span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    {
+        path: <span class="string">"/"</span>,
+        element: &lt;<span class="function">Layout</span> /&gt;,
+        children: [
+            {
+                index: <span class="keyword">true</span>,
+                element: &lt;<span class="function">Home</span> /&gt;
+            },
+            {
+                path: <span class="string">"products"</span>,
+                element: &lt;<span class="function">Products</span> /&gt;,
+                children: [
+                    {
+                        path: <span class="string">":id"</span>,
+                        element: &lt;<span class="function">ProductDetail</span> /&gt;
+                    }
+                ]
+            },
+            {
+                path: <span class="string">"users"</span>,
+                element: &lt;<span class="function">Users</span> /&gt;,
+                children: [
+                    {
+                        path: <span class="string">":id"</span>,
+                        element: &lt;<span class="function">UserProfile</span> /&gt;
+                    }
+                ]
+            }
+        ]
+    }
+]);</code>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Route структурасы:</h4>
+                    <div style="background: white; padding: 15px; border-radius: 5px;">
+                        <p><strong>/</strong> → Layout → Home</p>
+                        <p><strong>/products</strong> → Layout → Products</p>
+                        <p><strong>/products/:id</strong> → Layout → Products → ProductDetail</p>
+                        <p><strong>/users</strong> → Layout → Users</p>
+                        <p><strong>/users/:id</strong> → Layout → Users → UserProfile</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. src/pages/Products.jsx - Outlet бар!</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { Outlet, Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Products</span>() {
+    <span class="keyword">const</span> products = [
+        { id: <span class="number">1</span>, name: <span class="string">'Ноутбук'</span> },
+        { id: <span class="number">2</span>, name: <span class="string">'Телефон'</span> },
+        { id: <span class="number">3</span>, name: <span class="string">'Планшет'</span> }
+    ];
+    
+    <span class="keyword">return</span> (
+        &lt;div style={{ padding: <span class="string">'20px'</span> }}&gt;
+            &lt;h2&gt;Продукттар&lt;/h2&gt;
+            &lt;ul&gt;
+                {products.<span class="function">map</span>(product => (
+                    &lt;li key={product.id}&gt;
+                        &lt;<span class="function">Link</span> to={`/products/${product.id}`}&gt;
+                            {product.name}
+                        &lt;/<span class="function">Link</span>&gt;
+                    &lt;/li&gt;
+                ))}
+            &lt;/ul&gt;
+            
+            <span class="comment">// Outlet - ProductDetail көрсөтүлүүчү жер</span>
+            <span class="comment">// URL: /products/1 болсо → ProductDetail бул жерде көрсөтүлөт</span>
+            <span class="comment">// URL: /products болсо → Outlet бош (ProductDetail жок)</span>
+            &lt;<span class="function">Outlet</span> /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>4. src/pages/ProductDetail.jsx</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useParams, Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">ProductDetail</span>() {
+    <span class="keyword">const</span> { id } = <span class="function">useParams</span>();
+    
+    <span class="keyword">return</span> (
+        &lt;div style={{ padding: <span class="string">'20px'</span>, background: <span class="string">'#f0f0f0'</span>, marginTop: <span class="string">'20px'</span> }}&gt;
+            &lt;h3&gt;Продукт деталуу&lt;/h3&gt;
+            &lt;p&gt;Продукт ID: <strong>{id}</strong>&lt;/p&gt;
+            &lt;<span class="function">Link</span> to=<span class="string">"/products"</span>&gt;Артка&lt;/<span class="function">Link</span>&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="visual-explanation">
+                <h4>📊 Визуалдык диаграмма: Nested Routes</h4>
+                <div style="background: white; padding: 20px; border-radius: 8px;">
+                    <p><strong>URL: /products</strong></p>
+                    <div style="margin-left: 20px;">
+                        └── Layout<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└── Products (Outlet'те)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Outlet → <span style="color: #999;">бош</span>
+                    </div>
+                    <br>
+                    <p><strong>URL: /products/1</strong></p>
+                    <div style="margin-left: 20px;">
+                        └── Layout<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└── Products (Outlet'те)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── Outlet → <span style="color: #4caf50;">ProductDetail</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кадам кадам: Layout кантип иштейт? -->
+        <div class="section">
+            <h2>🔄 Кадам кадам: Layout кантип иштейт?</h2>
+
+            <div class="step-by-step">
+                <div style="margin-bottom: 15px;">
+                    <span class="step-number">1</span>
+                    <strong>Layout компоненти рендерленет</strong><br>
+                    <span style="margin-left: 40px;">Layout компоненти биринчи рендерленет (Header, Navigation, Footer)</span>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <span class="step-number">2</span>
+                    <strong>URL'ге карата child компонент табылат</strong><br>
+                    <span style="margin-left: 40px;">React Router URL'ге карата кайсы child компонент көрсөтүлүшүн аныктайт</span>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <span class="step-number">3</span>
+                    <strong>Outlet'те child компонент көрсөтүлөт</strong><br>
+                    <span style="margin-left: 40px;">Табылган child компонент Layout'тун Outlet ичинде көрсөтүлөт</span>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал: /about URL'де эмне болот?</h4>
+                <div class="visual-explanation">
+                    <div style="background: white; padding: 20px; border-radius: 8px;">
+                        <p><strong>1. Layout рендерленет:</strong></p>
+                        <div style="margin-left: 20px; padding: 10px; background: #e3f2fd;">
+                            Header (Navigation бар)<br>
+                            Outlet → <span style="color: #999;">буш</span> (азырынча)<br>
+                            Footer
+                        </div>
+                        <br>
+                        <p><strong>2. React Router /about URL'ди табат:</strong></p>
+                        <div style="margin-left: 20px; padding: 10px; background: #e8f5e9;">
+                            Layout'тун children'деги "about" route'ду табат<br>
+                            About компонентин Outlet'ке берет
+                        </div>
+                        <br>
+                        <p><strong>3. About Outlet'те көрсөтүлөт:</strong></p>
+                        <div style="margin-left: 20px; padding: 10px; background: #fff3e0;">
+                            Header (Navigation бар)<br>
+                            Outlet → <span style="color: #4caf50;">About</span><br>
+                            Footer
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кадам кадам: Nested Routes кантип иштейт? -->
+        <div class="section">
+            <h2>🌳 Кадам кадам: Nested Routes кантип иштейт?</h2>
+
+            <div class="step-by-step">
+                <div style="margin-bottom: 15px;">
+                    <span class="step-number">1</span>
+                    <strong>Layout рендерленет</strong><br>
+                    <span style="margin-left: 40px;">Layout компоненти рендерленет (Header, Navigation)</span>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <span class="step-number">2</span>
+                    <strong>Parent route компоненти рендерленет</strong><br>
+                    <span style="margin-left: 40px;">Layout'тун Outlet ичинде parent route компоненти (мисалы, Products) рендерленет</span>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <span class="step-number">3</span>
+                    <strong>Child route компоненти рендерленет</strong><br>
+                    <span style="margin-left: 40px;">Parent компоненттин Outlet ичинде child route компоненти (мисалы, ProductDetail) рендерленет</span>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал: /products/1 URL'де эмне болот?</h4>
+                <div class="visual-explanation">
+                    <div style="background: white; padding: 20px; border-radius: 8px;">
+                        <p><strong>1. Layout рендерленет:</strong></p>
+                        <div style="margin-left: 20px; padding: 10px; background: #e3f2fd;">
+                            Header<br>
+                            Outlet → <span style="color: #999;">буш</span><br>
+                            Footer
+                        </div>
+                        <br>
+                        <p><strong>2. Products рендерленет (Layout'тун Outlet ичинде):</strong></p>
+                        <div style="margin-left: 20px; padding: 10px; background: #e8f5e9;">
+                            Header<br>
+                            Outlet → <span style="color: #2196f3;">Products</span> (Outlet → <span style="color: #999;">буш</span>)<br>
+                            Footer
+                        </div>
+                        <br>
+                        <p><strong>3. ProductDetail рендерленет (Products'тун Outlet ичинде):</strong></p>
+                        <div style="margin-left: 20px; padding: 10px; background: #fff3e0;">
+                            Header<br>
+                            Outlet → <span style="color: #2196f3;">Products</span> (Outlet → <span style="color: #4caf50;">ProductDetail</span>)<br>
+                            Footer
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Практикалык мисал 3: Көп Layout'тор -->
+        <div class="section">
+            <h2>💼 Практикалык Мисал 3: Көп Layout'тор</h2>
+
+            <div class="info-box">
+                <strong>ℹ️ Эскертүү:</strong> Кээде бир нече Layout керек болот. Мисалы, администратор панели үчүн бир Layout, кадимки колдонуучу үчүн башка Layout.
+            </div>
+
+            <div class="example-box">
+                <h4>1. Файл структурасы</h4>
+                <div class="file-structure">
+my-app/
+├── src/
+│   ├── router.jsx
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── About.jsx
+│   │   ├── Dashboard.jsx
+│   │   └── Settings.jsx
+│   └── components/
+│       ├── MainLayout.jsx      ← Кадимки Layout
+│       └── AdminLayout.jsx     ← Администратор Layout
+└── index.html</div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. src/router.jsx - Көп Layout'тор</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { createBrowserRouter } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+<span class="keyword">import</span> { MainLayout } <span class="keyword">from</span> <span class="string">'./components/MainLayout'</span>;
+<span class="keyword">import</span> { AdminLayout } <span class="keyword">from</span> <span class="string">'./components/AdminLayout'</span>;
+<span class="keyword">import</span> { Home } <span class="keyword">from</span> <span class="string">'./pages/Home'</span>;
+<span class="keyword">import</span> { About } <span class="keyword">from</span> <span class="string">'./pages/About'</span>;
+<span class="keyword">import</span> { Dashboard } <span class="keyword">from</span> <span class="string">'./pages/Dashboard'</span>;
+<span class="keyword">import</span> { Settings } <span class="keyword">from</span> <span class="string">'./pages/Settings'</span>;
+
+<span class="keyword">export</span> <span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    {
+        path: <span class="string">"/"</span>,
+        element: &lt;<span class="function">MainLayout</span> /&gt;,
+        children: [
+            {
+                index: <span class="keyword">true</span>,
+                element: &lt;<span class="function">Home</span> /&gt;
+            },
+            {
+                path: <span class="string">"about"</span>,
+                element: &lt;<span class="function">About</span> /&gt;
+            }
+        ]
+    },
+    {
+        path: <span class="string">"/admin"</span>,
+        element: &lt;<span class="function">AdminLayout</span> /&gt;,
+        children: [
+            {
+                index: <span class="keyword">true</span>,
+                element: &lt;<span class="function">Dashboard</span> /&gt;
+            },
+            {
+                path: <span class="string">"settings"</span>,
+                element: &lt;<span class="function">Settings</span> /&gt;
+            }
+        ]
+    }
+]);</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. src/components/MainLayout.jsx</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { Outlet, Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">MainLayout</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;header style={{ padding: <span class="string">'20px'</span>, background: <span class="string">'#2196f3'</span>, color: <span class="string">'white'</span> }}&gt;
+                &lt;h1&gt;Менин Сайтым&lt;/h1&gt;
+                &lt;nav&gt;
+                    &lt;<span class="function">Link</span> to=<span class="string">"/"</span>&gt;Башкы&lt;/<span class="function">Link</span>&gt;
+                    &lt;<span class="function">Link</span> to=<span class="string">"/about"</span>&gt;Биз жөнүндө&lt;/<span class="function">Link</span>&gt;
+                &lt;/nav&gt;
+            &lt;/header&gt;
+            &lt;<span class="function">Outlet</span> /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>4. src/components/AdminLayout.jsx</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { Outlet, Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">AdminLayout</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;header style={{ padding: <span class="string">'20px'</span>, background: <span class="string">'#9c27b0'</span>, color: <span class="string">'white'</span> }}&gt;
+                &lt;h1&gt;Администратор панели&lt;/h1&gt;
+                &lt;nav&gt;
+                    &lt;<span class="function">Link</span> to=<span class="string">"/admin"</span>&gt;Панель&lt;/<span class="function">Link</span>&gt;
+                    &lt;<span class="function">Link</span> to=<span class="string">"/admin/settings"</span>&gt;Жөндөөлөр&lt;/<span class="function">Link</span>&gt;
+                &lt;/nav&gt;
+            &lt;/header&gt;
+            &lt;<span class="function">Outlet</span> /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="visual-explanation">
+                <h4>📊 Визуалдык диаграмма</h4>
+                <div style="background: white; padding: 20px; border-radius: 8px;">
+                    <p><strong>URL: /</strong></p>
+                    <div style="margin-left: 20px;">
+                        └── <span style="color: #2196f3;">MainLayout</span> (көк Header)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└── Home
+                    </div>
+                    <br>
+                    <p><strong>URL: /admin</strong></p>
+                    <div style="margin-left: 20px;">
+                        └── <span style="color: #9c27b0;">AdminLayout</span> (кызыл Header)<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;└── Dashboard
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Туура жана туура эмес колдонуу -->
+        <div class="section">
+            <h2>✅ Туура жана ❌ Туура эмес колдонуу</h2>
+
+            <div class="comparison" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+                <div class="success-box">
+                    <h4>✅ Туура</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code><span class="keyword">function</span> <span class="function">Layout</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;nav&gt;Navigation&lt;/nav&gt;
+            <span class="comment">// Outlet бар!</span>
+            &lt;<span class="function">Outlet</span> /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>❌ Туура эмес</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code><span class="keyword">function</span> <span class="function">Layout</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;nav&gt;Navigation&lt;/nav&gt;
+            <span class="comment">// Outlet жок! ❌</span>
+            <span class="comment">// Child компоненттер көрсөтүлбөйт!</span>
+        &lt;/div&gt;
+    );
+}</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Жалпы каталар:</strong><br>
+                1. <strong>Outlet унутулуп калды</strong> - Child компоненттер көрсөтүлбөйт!<br>
+                2. <strong>Көп Outlet</strong> - Бир компонентте бир Outlet гана болушу керек!<br>
+                3. <strong>Nested route'до Outlet жок</strong> - Child route көрсөтүлбөйт!
+            </div>
+        </div>
+
+        <!-- Кеңештер -->
+        <div class="section">
+            <h2>💡 Кеңештер</h2>
+            <div class="success-box">
+                <h3>Layout колдонуунун эрежелери:</h3>
+                <ul class="features">
+                    <li><strong>Outlete унутпа!</strong> - Child компоненттер көрсөтүлүшү үчүн Outlet керек</li>
+                    <li><strong>Layout'ту кайра колдонуу</strong> - Бир Layout бир нече route үчүн колдонулат</li>
+                    <li><strong>Nested Routes колдонуу</strong> - Башкаруу үчүн URL структурасы менен компоненттердин структурасын бирдей кылуу</li>
+                    <li><strong>Көп Layout'тор</strong> - Ар кандай бөлүмдөр үчүн ар кандай Layout колдонуу</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎯 Жалпы эреже:</strong><br>
+                - <strong>Layout</strong> → Бардык беттердин үстүндө көрсөтүлөт<br>
+                - <strong>Outlet</strong> → Child компоненттер көрсөтүлүүчү жер<br>
+                - <strong>Nested Routes</strong> → URL структурасы менен компоненттердин структурасы бирдей
+            </div>
+        </div>
+
+        <!-- Жыйынтык -->
+        <div class="section">
+            <h2>🎯 Жыйынтык</h2>
+            <div class="success-box">
+                <h3>Layouts & Nested Routes'тун негизги функциялары:</h3>
+                <ul class="features">
+                    <li><strong>Layout</strong> - Бардык беттердин үстүндө көрсөтүлгөн жалпы структура</li>
+                    <li><strong>Outlet</strong> - Child компоненттер көрсөтүлүүчү жер</li>
+                    <li><strong>Nested Routes</strong> - Бир route ичинде башка route'дор</li>
+                    <li><strong>Көп Layout'тор</strong> - Ар кандай бөлүмдөр үчүн ар кандай Layout</li>
+                    <li><strong>Иерархиялык структура</strong> - URL менен компоненттердин структурасы бирдей</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #667eea; color: #666;">
+            <p><strong>React Router - Layouts & Nested Routes - Шпаргалка</strong></p>
+            <p>Жакшы окуу! 🚀</p>
+        </div>
+    </div>
+</body>
+</html>

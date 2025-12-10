@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ky">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Router - createBrowserRouter - Шпаргалка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #2196f3;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #2196f3;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #1976d2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #2196f3;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #e3f2fd15 0%, #bbdefb15 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #2196f3;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            color: #2196f3;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: #f8f8f2;
+            white-space: pre;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .code-block .comment {
+            color: #75715e;
+        }
+
+        .code-block .keyword {
+            color: #f92672;
+        }
+
+        .code-block .string {
+            color: #e6db74;
+        }
+
+        .code-block .function {
+            color: #a6e22e;
+        }
+
+        .code-block .number {
+            color: #ae81ff;
+        }
+
+        .example-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .example-box h4 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-item {
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .comparison-item.new {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+        }
+
+        .comparison-item.old {
+            background: #fff3e0;
+            border: 2px solid #ff9800;
+        }
+
+        .comparison-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .new h4 {
+            color: #2196f3;
+        }
+
+        .old h4 {
+            color: #ff9800;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .file-structure {
+            background: #f5f5f5;
+            border: 2px solid #2196f3;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .file-structure .folder {
+            color: #2196f3;
+            font-weight: bold;
+        }
+
+        .file-structure .file {
+            color: #4caf50;
+        }
+
+        .visual-explanation {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .step-by-step {
+            background: #fff9e6;
+            border-left: 5px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .step-by-step .step-number {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .arrow-box {
+            background: #2196f3;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .what-happens {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .what-happens h4 {
+            color: #9c27b0;
+            margin-bottom: 10px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>⚛️ React Router - createBrowserRouter</h1>
+        <div class="intro">
+            <p><strong>Деталдуу шпаргалка студенттер үчүн</strong></p>
+            <p><strong>createBrowserRouter</strong> - бул React Router v6'дагы жаңы, декларативдик ыкма. Ал
+                BrowserRouter ордуна колдонулат жана көбүрөөк мүмкүнчүлүктөр берет.</p>
+        </div>
+
+        <!-- createBrowserRouter деген эмне? -->
+        <div class="section">
+            <h2>🎯 createBrowserRouter деген эмне?</h2>
+            <div class="card">
+                <div class="card-title">Аныктама</div>
+                <p><strong>createBrowserRouter</strong> - бул React Router v6'дагы функция, ал маршруттарды конфигурация
+                    катары түзөт. Бул BrowserRouter'дан айырмаланып, бардык маршруттар бир жерде түзүлөт.</p>
+            </div>
+
+            <div class="success-box">
+                <h3>createBrowserRouter'дун артыкчылыктары:</h3>
+                <ul class="features">
+                    <li><strong>Декларативдик</strong> - Бардык маршруттар бир жерде</li>
+                    <li><strong>Data API</strong> - Loader, action функциялары</li>
+                    <li><strong>Error handling</strong> - Error boundary'лер</li>
+                    <li><strong>Lazy loading</strong> - Код бөлүштүрүү</li>
+                    <li><strong>Type safety</strong> - TypeScript менен жакшы иштейт</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Орнотуу -->
+        <div class="section">
+            <h2>📦 Орнотуу</h2>
+            <div class="example-box">
+                <h4>npm же yarn менен орнотуу</h4>
+                <div class="code-block">
+                    <code><span class="comment">// npm менен</span>
+npm install react-router-dom
+
+<span class="comment">// yarn менен</span>
+yarn add react-router-dom</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Негизги колдонуу -->
+        <div class="section">
+            <h2>🚀 Негизги колдонуу</h2>
+
+            <div class="example-box">
+                <h4>1. Файл структурасы (Файлдар кандай уюштурулган?)</h4>
+                <div class="file-structure">
+                    <span class="folder">my-app/</span> <span class="comment">← Бул биздин проект папкасы</span><br>
+                    ├── <span class="folder">src/</span> <span class="comment">← Бул биздин код бардык жер</span><br>
+                    │ ├── <span class="file">main.jsx</span> <span class="comment">← Бул башталуучу файл (эң биринчи
+                        иштейт)</span><br>
+                    │ ├── <span class="file">router.jsx</span> <span class="comment">← Бул маршруттардын
+                        конфигурациясы</span><br>
+                    │ ├── <span class="folder">pages/</span> <span class="comment">← Бул беттер
+                        (компоненттер)</span><br>
+                    │ │ ├── <span class="file">Home.jsx</span> <span class="comment">← Башкы бет</span><br>
+                    │ │ ├── <span class="file">About.jsx</span> <span class="comment">← Биз жөнүндө бет</span><br>
+                    │ │ └── <span class="file">Contact.jsx</span> <span class="comment">← Байланыш бет</span><br>
+                    │ └── <span class="folder">components/</span> <span class="comment">← Бул компоненттер
+                        папкасы</span><br>
+                    └── <span class="file">index.html</span> <span class="comment">← HTML файл</span>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. src/main.jsx - Башталуучу файл (Эң биринчи иштейт!)</h4>
+                <div class="code-block">
+<code><span class="comment">// 1. React жана Router импорттолот</span>
+<span class="keyword">import</span> { StrictMode } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { createRoot } <span class="keyword">from</span> <span class="string">'react-dom/client'</span>;
+<span class="keyword">import</span> { RouterProvider } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// 2. router.jsx файлынан router импорттолот</span>
+<span class="keyword">import</span> { router } <span class="keyword">from</span> <span class="string">'./router'</span>;
+<span class="keyword">import</span> <span class="string">'./index.css'</span>;
+
+<span class="comment">// 3. React приложение башталат</span>
+<span class="function">createRoot</span>(document.<span class="function">getElementById</span>(<span class="string">'root'</span>)).<span class="function">render</span>(
+    &lt;<span class="function">StrictMode</span>&gt;
+        <span class="comment">// RouterProvider router менен иштейт</span>
+        &lt;<span class="function">RouterProvider</span> router={router} /&gt;
+    &lt;/<span class="function">StrictMode</span>&gt;
+);</code>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Эмне болуп жатат?</h4>
+                    <div class="arrow-box">
+                        1. Браузер index.html'ди ачат
+                    </div>
+                    <div class="arrow-box">
+                        2. main.jsx файлы иштейт
+                    </div>
+                    <div class="arrow-box">
+                        3. RouterProvider router'ди алат
+                    </div>
+                    <div class="arrow-box">
+                        4. React приложение башталат!
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. src/router.jsx - Маршруттардын конфигурациясы (Бардык беттер бул жерде!)</h4>
+                <div class="code-block">
+<code><span class="comment">// 1. createBrowserRouter импорттолот</span>
+<span class="keyword">import</span> { createBrowserRouter } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// 2. Бардык компоненттер импорттолот</span>
+<span class="keyword">import</span> { <span class="function">Home</span> } <span class="keyword">from</span> <span class="string">'./pages/Home'</span>;
+<span class="keyword">import</span> { <span class="function">About</span> } <span class="keyword">from</span> <span class="string">'./pages/About'</span>;
+<span class="keyword">import</span> { <span class="function">Contact</span> } <span class="keyword">from</span> <span class="string">'./pages/Contact'</span>;
+
+<span class="comment">// 3. Маршруттарды түзүү</span>
+<span class="keyword">export</span> <span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    {
+        path: <span class="string">"/"</span>,                    <span class="comment">// URL: http://localhost:3000/</span>
+        element: &lt;<span class="function">Home</span> /&gt;         <span class="comment">// Бул URL'де Home компоненти көрсөтүлөт</span>
+    },
+    {
+        path: <span class="string">"/about"</span>,                <span class="comment">// URL: http://localhost:3000/about</span>
+        element: &lt;<span class="function">About</span> /&gt;        <span class="comment">// Бул URL'де About компоненти көрсөтүлөт</span>
+    },
+    {
+        path: <span class="string">"/contact"</span>,              <span class="comment">// URL: http://localhost:3000/contact</span>
+        element: &lt;<span class="function">Contact</span> /&gt;      <span class="comment">// Бул URL'де Contact компоненти көрсөтүлөт</span>
+    }
+]);</code>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Кантип иштейт?</h4>
+                    <div style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                        <strong>URL менен компонент байланышы:</strong><br>
+                        <span style="color: #2196f3;">http://localhost:3000/</span> → <span
+                            style="color: #4caf50;">Home</span> компоненти<br>
+                        <span style="color: #2196f3;">http://localhost:3000/about</span> → <span
+                            style="color: #4caf50;">About</span> компоненти<br>
+                        <span style="color: #2196f3;">http://localhost:3000/contact</span> → <span
+                            style="color: #4caf50;">Contact</span> компоненти
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>4. src/pages/Home.jsx - Башкы бет компоненти</h4>
+                <div class="step-by-step">
+                    <div>
+                        <span class="step-number">1</span>
+                        <strong>Link импорттолот</strong> - Беттер арасында навигация үчүн
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="step-number">2</span>
+                        <strong>Home компоненти түзүлөт</strong> - Функция катары
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="step-number">3</span>
+                        <strong>JSX кайтарылат</strong> - HTML сыяктуу, бирок JavaScript'те
+                    </div>
+                </div>
+                <div class="code-block">
+<code><span class="comment">// 1. Link импорттолот (беттер арасында навигация үчүн)</span>
+<span class="keyword">import</span> { Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// 2. Home компоненти түзүлөт</span>
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Home</span>() {
+    <span class="comment">// 3. Компонент эмне көрсөтөөрүн аныктайт</span>
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            <span class="comment">// Заголовок</span>
+            &lt;h1&gt;Башкы бет&lt;/h1&gt;
+            <span class="comment">// Текст</span>
+            &lt;p&gt;Бул башкы беттин мазмуну&lt;/p&gt;
+            
+            <span class="comment">// Навигация баскычтары</span>
+            &lt;nav&gt;
+                <span class="comment">// Link - бул &lt;a&gt; тегине окшош, бирок React Router менен иштейт</span>
+                &lt;<span class="function">Link</span> to=<span class="string">"/about"</span>&gt;
+                    Биз жөнүндө
+                &lt;/<span class="function">Link</span>&gt;
+                
+                &lt;<span class="function">Link</span> to=<span class="string">"/contact"</span>&gt;
+                    Байланыш
+                &lt;/<span class="function">Link</span>&gt;
+            &lt;/nav&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+                <div class="what-happens">
+                    <h4>💡 Бул компонент эмне кылат?</h4>
+                    <p>1. "Башкы бет" деген баштыкты көрсөтөт</p>
+                    <p>2. "Бул башкы беттин мазмуну" деген текстти көрсөтөт</p>
+                    <p>3. Эки байланыш баскычын көрсөтөт: "Биз жөнүндө" жана "Байланыш"</p>
+                    <p>4. Байланышты басканда, URL өзгөрөт жана башка бет көрсөтүлөт</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>5. src/pages/About.jsx - Биз жөнүндө компоненти</h4>
+                <div class="code-block">
+                    <code><span class="comment">// Link импорттолот (артка баруу үчүн)</span>
+<span class="keyword">import</span> { Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// About компоненти</span>
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">About</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h1&gt;Биз жөнүндө&lt;/h1&gt;
+            &lt;p&gt;Бул биз жөнүндө бөлүм&lt;/p&gt;
+            
+            <span class="comment">// Артка баруу баскычы</span>
+            <span class="comment">// to="/" - башкы бетке барат</span>
+            &lt;<span class="function">Link</span> to=<span class="string">"/"</span>&gt;
+                Артка
+            &lt;/<span class="function">Link</span>&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Кантип иштейт?</h4>
+                    <p>Бул компонент браузерде <strong>http://localhost:3000/about</strong> URL'де көрсөтүлөт.</p>
+                    <p>"Артка" баскычын басканда, браузер <strong>http://localhost:3000/</strong> URL'ге барат жана Home
+                        компоненти көрсөтүлөт.</p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>6. src/pages/Contact.jsx - Байланыш компоненти</h4>
+                <div class="code-block">
+                    <code><span class="comment">// Link импорттолот</span>
+<span class="keyword">import</span> { Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// Contact компоненти</span>
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Contact</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h1&gt;Байланыш&lt;/h1&gt;
+            &lt;p&gt;Бул байланыш бөлүм&lt;/p&gt;
+            
+            <span class="comment">// Артка баруу</span>
+            &lt;<span class="function">Link</span> to=<span class="string">"/"</span>&gt;
+                Артка
+            &lt;/<span class="function">Link</span>&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Эскертүү:</h4>
+                    <p>Бардык компоненттер бирдей структурада:</p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>✅ 1. Import кылуу</li>
+                        <li>✅ 2. Функция түзүү</li>
+                        <li>✅ 3. JSX кайтаруу (return)</li>
+                        <li>✅ 4. Export кылуу</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Кеңеш:</strong> createBrowserRouter менен BrowserRouter керек эмес! RouterProvider
+                колдонулат.
+            </div>
+        </div>
+
+        <!-- Nested Routes -->
+        <div class="section">
+            <h2>🌳 Nested Routes (Кичинекей маршруттар)</h2>
+
+            <div class="example-box">
+                <h4>1. Файл структурасы (Качан колдонулат?)</h4>
+                <div class="file-structure">
+                    <span class="folder">my-app/</span><br>
+                    ├── <span class="folder">src/</span><br>
+                    │ ├── <span class="file">main.jsx</span> <span class="comment">← Башталуучу файл</span><br>
+                    │ ├── <span class="file">router.jsx</span> <span class="comment">← Маршруттардын
+                        конфигурациясы</span><br>
+                    │ ├── <span class="folder">pages/</span> <span class="comment">← Беттер</span><br>
+                    │ │ ├── <span class="file">Home.jsx</span> <span class="comment">← Башкы бет</span><br>
+                    │ │ ├── <span class="file">Products.jsx</span> <span class="comment">← Продукттар бет (Outlet
+                        бар)</span><br>
+                    │ │ └── <span class="file">ProductDetail.jsx</span> <span class="comment">← Продукт деталуу
+                        (Products ичинде)</span><br>
+                    │ └── <span class="folder">components/</span> <span class="comment">← Компоненттер</span><br>
+                    │ └── <span class="file">Layout.jsx</span> <span class="comment">← Layout (Outlet бар)</span><br>
+                    └── <span class="file">index.html</span>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Nested Routes - Кантип иштейт?</h4>
+                    <p><strong>Layout</strong> → Бардык беттердин үстүндө (Navigation бар)</p>
+                    <p><strong>Products</strong> → Layout ичинде көрсөтүлөт</p>
+                    <p><strong>ProductDetail</strong> → Products ичинде көрсөтүлөт</p>
+                    <p style="margin-top: 10px; font-weight: bold; color: #2196f3;">
+                        URL: /products/1 → Layout → Products → ProductDetail (баары бирге көрсөтүлөт!)
+                    </p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. router.jsx - Nested Routes менен</h4>
+                <div class="code-block">
+                    <code><span class="keyword">import</span> { createBrowserRouter } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+<span class="keyword">import</span> { <span class="function">Layout</span> } <span class="keyword">from</span> <span class="string">'./components/Layout'</span>;
+<span class="keyword">import</span> { <span class="function">Home</span> } <span class="keyword">from</span> <span class="string">'./pages/Home'</span>;
+<span class="keyword">import</span> { <span class="function">Products</span> } <span class="keyword">from</span> <span class="string">'./pages/Products'</span>;
+<span class="keyword">import</span> { <span class="function">ProductDetail</span> } <span class="keyword">from</span> <span class="string">'./pages/ProductDetail'</span>;
+
+<span class="keyword">export</span> <span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    {
+        path: <span class="string">"/"</span>,
+        element: &lt;<span class="function">Layout</span> /&gt;,
+        children: [
+            {
+                index: <span class="keyword">true</span>, <span class="comment">// path: "/" үчүн</span>
+                element: &lt;<span class="function">Home</span> /&gt;
+            },
+            {
+                path: <span class="string">"products"</span>, <span class="comment">// path: "/products"</span>
+                element: &lt;<span class="function">Products</span> /&gt;,
+                children: [
+                    {
+                        path: <span class="string">":id"</span>, <span class="comment">// path: "/products/:id"</span>
+                        element: &lt;<span class="function">ProductDetail</span> /&gt;
+                    }
+                ]
+            }
+        ]
+    }
+]);</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. src/components/Layout.jsx - Layout компоненти (Бардык беттердин үстүндө!)</h4>
+                <div class="step-by-step">
+                    <div>
+                        <span class="step-number">!</span>
+                        <strong>OUTLET деген эмне?</strong> - Бул жерде башка компоненттер көрсөтүлөт!
+                    </div>
+                </div>
+                <div class="code-block">
+                    <code><span class="comment">// Outlet - бул жерде child компоненттер көрсөтүлөт</span>
+<span class="comment">// Link - навигация үчүн</span>
+<span class="keyword">import</span> { Outlet, Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Layout</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            <span class="comment">// Навигация - ар дайым көрсөтүлөт</span>
+            &lt;nav style={{ padding: <span class="string">'20px'</span>, background: <span class="string">'#f0f0f0'</span> }}&gt;
+                &lt;<span class="function">Link</span> to=<span class="string">"/"</span>&gt;Башкы&lt;/<span class="function">Link</span>&gt;
+                &lt;<span class="function">Link</span> to=<span class="string">"/products"</span>&gt;Продукттар&lt;/<span class="function">Link</span>&gt;
+            &lt;/nav&gt;
+            
+            <span class="comment">// ⚠️ OUTLET - БУЛ МААНИЛҮҮ!</span>
+            <span class="comment">// Бул жерде child компоненттер (Home, Products, ж.б.) көрсөтүлөт</span>
+            <span class="comment">// Эгерде Outlet жок болсо, child компоненттер көрсөтүлбөйт!</span>
+            &lt;<span class="function">Outlet</span> /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Outlet кантип иштейт?</h4>
+                    <div style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                        <strong>URL: /</strong><br>
+                        Layout көрсөтүлөт → Outlet'те <span style="color: #4caf50;">Home</span> көрсөтүлөт<br><br>
+
+                        <strong>URL: /products</strong><br>
+                        Layout көрсөтүлөт → Outlet'те <span style="color: #4caf50;">Products</span> көрсөтүлөт<br><br>
+
+                        <strong>URL: /products/1</strong><br>
+                        Layout көрсөтүлөт → Outlet'те Products → Products'тун Outlet'инде <span
+                            style="color: #4caf50;">ProductDetail</span> көрсөтүлөт
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>4. src/pages/Products.jsx - Продукттар компоненти (Outlet бар!)</h4>
+                <div class="step-by-step">
+                    <div>
+                        <span class="step-number">!</span>
+                        <strong>OUTLET кайсы жерде?</strong> - Бул компонентте да Outlet бар! Ал ProductDetail'ди
+                        көрсөтөт.
+                    </div>
+                </div>
+                <div class="code-block">
+                    <code><span class="comment">// Link - продукттарга байланыш үчүн</span>
+<span class="comment">// Outlet - ProductDetail компонентин көрсөтүү үчүн</span>
+<span class="keyword">import</span> { Link, Outlet } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// Products компоненти</span>
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Products</span>() {
+    <span class="comment">// Продукттардын массиви (мисал үчүн)</span>
+    <span class="keyword">const</span> products = [
+        { id: <span class="number">1</span>, name: <span class="string">'Ноутбук'</span> },
+        { id: <span class="number">2</span>, name: <span class="string">'Телефон'</span> },
+        { id: <span class="number">3</span>, name: <span class="string">'Планшет'</span> }
+    ];
+
+    <span class="keyword">return</span> (
+        &lt;div style={{ padding: <span class="string">'20px'</span> }}&gt;
+            &lt;h1&gt;Продукттар&lt;/h1&gt;
+            
+            <span class="comment">// Продукттардын тизмеси</span>
+            <span class="comment">// map() - ар бир продукт үчүн бир элемент түзөт</span>
+            &lt;ul style={{ listStyle: <span class="string">'none'</span>, padding: <span class="string">'0'</span> }}&gt;
+                {products.<span class="function">map</span>(product => (
+                    &lt;li key={product.id} style={{ margin: <span class="string">'10px 0'</span> }}&gt;
+                        <span class="comment">// Link - продуктту басканда, URL өзгөрөт</span>
+                        <span class="comment">// /products/1, /products/2, /products/3</span>
+                        &lt;<span class="function">Link</span> to={`/products/${product.id}`}&gt;
+                            {product.name}
+                        &lt;/<span class="function">Link</span>&gt;
+                    &lt;/li&gt;
+                ))}
+            &lt;/ul&gt;
+            
+            <span class="comment">// ⚠️ OUTLET - БУЛ МААНИЛҮҮ!</span>
+            <span class="comment">// Бул жерде ProductDetail компоненти көрсөтүлөт!</span>
+            <span class="comment">// Эгерде URL: /products/1 болсо → ProductDetail бул жерде көрсөтүлөт</span>
+            <span class="comment">// Эгерде URL: /products болсо → Outlet бош (ProductDetail жок)</span>
+            &lt;<span class="function">Outlet</span> /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+                <div class="what-happens">
+                    <h4>💡 Кантип иштейт?</h4>
+                    <div style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                        <p><strong>1. /products URL'де:</strong></p>
+                        <p style="margin-left: 20px;">
+                            ✅ Продукттардын тизмеси көрсөтүлөт<br>
+                            ❌ Outlet бош (ProductDetail жок)
+                        </p>
+
+                        <p style="margin-top: 15px;"><strong>2. /products/1 URL'де:</strong></p>
+                        <p style="margin-left: 20px;">
+                            ✅ Продукттардын тизмеси көрсөтүлөт<br>
+                            ✅ Outlet'те <strong>ProductDetail</strong> көрсөтүлөт (id = "1")
+                        </p>
+
+                        <p style="margin-top: 15px;"><strong>3. Бир продуктту басканда:</strong></p>
+                        <p style="margin-left: 20px;">
+                            🔄 URL өзгөрөт (/products → /products/1)<br>
+                            🔄 ProductDetail автоматтык түрдө Outlet'те көрсөтүлөт
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>5. src/pages/ProductDetail.jsx - Продукт деталуу компоненти</h4>
+                <div class="step-by-step">
+                    <div>
+                        <span class="step-number">!</span>
+                        <strong>useParams деген эмне?</strong> - URL'деги параметрлерди алуу үчүн!
+                    </div>
+                </div>
+                <div class="code-block">
+                    <code><span class="comment">// useParams - URL'деги :id деген параметрди алуу үчүн</span>
+<span class="comment">// Мисал: /products/1 → id = "1"</span>
+<span class="keyword">import</span> { useParams, Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">ProductDetail</span>() {
+    <span class="comment">// URL'ден id параметрин алуу</span>
+    <span class="comment">// /products/1 → id = "1"</span>
+    <span class="comment">// /products/2 → id = "2"</span>
+    <span class="keyword">const</span> { id } = <span class="function">useParams</span>();
+    
+    <span class="keyword">return</span> (
+        &lt;div style={{ border: <span class="string">'2px solid blue'</span>, padding: <span class="string">'20px'</span>, margin: <span class="string">'20px'</span> }}&gt;
+            &lt;h2&gt;Продукт деталуу&lt;/h2&gt;
+            
+            <span class="comment">// {id} - бул URL'ден келген маани</span>
+            &lt;p&gt;Продукт ID: <strong>{id}</strong>&lt;/p&gt;
+            
+            <span class="comment">// Артка продукттарга баруу</span>
+            &lt;<span class="function">Link</span> to=<span class="string">"/products"</span>&gt;
+                Артка продукттарга
+            &lt;/<span class="function">Link</span>&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 useParams кантип иштейт?</h4>
+                    <div style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                        <strong>URL менен id байланышы:</strong><br>
+                        <span style="color: #2196f3;">http://localhost:3000/products/1</span> → id = <span
+                            style="color: #4caf50;">"1"</span><br>
+                        <span style="color: #2196f3;">http://localhost:3000/products/2</span> → id = <span
+                            style="color: #4caf50;">"2"</span><br>
+                        <span style="color: #2196f3;">http://localhost:3000/products/3</span> → id = <span
+                            style="color: #4caf50;">"3"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loader функциясы -->
+        <div class="section">
+            <h2>📥 Loader функциясы (Data Loading)</h2>
+
+            <div class="example-box">
+                <h4>1. Файл структурасы</h4>
+                <div class="code-block" style="background: #f5f5f5; color: #333; font-family: monospace;">
+                    <code>my-app/
+  ├── src/
+  │   ├── main.jsx
+  │   ├── router.jsx
+  │   └── pages/
+  │       └── User.jsx</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. pages/User.jsx - Loader функциясы менен</h4>
+                <div class="code-block">
+                    <code><span class="keyword">import</span> { useLoaderData } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// Loader функциясы - маршрут жүктөлгөнчө маалымат алуу</span>
+<span class="keyword">export</span> <span class="keyword">async</span> <span class="keyword">function</span> <span class="function">userLoader</span>({ params }) {
+    <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">`/api/users/${params.id}`</span>);
+    <span class="keyword">if</span> (!response.ok) {
+        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="function">Response</span>(<span class="string">"Колдонуучу табылган жок"</span>, { status: <span class="number">404</span> });
+    }
+    <span class="keyword">return</span> response.json();
+}
+
+<span class="comment">// Компонент - useLoaderData менен маалымат алуу</span>
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">User</span>() {
+    <span class="keyword">const</span> user = <span class="function">useLoaderData</span>();
+    
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h1&gt;{user.name}&lt;/h1&gt;
+            &lt;p&gt;Email: {user.email}&lt;/p&gt;
+            &lt;p&gt;Жаш: {user.жаш}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. router.jsx - Router конфигурациясы</h4>
+                <div class="code-block">
+                    <code><span class="keyword">import</span> { createBrowserRouter } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+<span class="keyword">import</span> { <span class="function">User</span>, <span class="function">userLoader</span> } <span class="keyword">from</span> <span class="string">'./pages/User'</span>;
+
+<span class="keyword">export</span> <span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    {
+        path: <span class="string">"/user/:id"</span>,
+        element: &lt;<span class="function">User</span> /&gt;,
+        loader: <span class="function">userLoader</span> <span class="comment">// Loader кошулду</span>
+    }
+]);</code>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>ℹ️ Түшүндүрмө:</strong> Loader функциясы маршрут жүктөлгөнчө чакырылат. Ал компонент
+                рендерленгенче маалымат даярдайт.
+            </div>
+        </div>
+
+        <!-- Action функциясы -->
+        <div class="section">
+            <h2>📤 Action функциясы (Data Mutation)</h2>
+
+            <div class="example-box">
+                <h4>1. Файл структурасы</h4>
+                <div class="code-block" style="background: #f5f5f5; color: #333; font-family: monospace;">
+                    <code>my-app/
+  ├── src/
+  │   ├── main.jsx
+  │   ├── router.jsx
+  │   └── pages/
+  │       └── NewUser.jsx</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. pages/NewUser.jsx - Action функциясы менен</h4>
+                <div class="code-block">
+                    <code><span class="keyword">import</span> { Form } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// Action функциясы - форма жөнөтүүдө</span>
+<span class="keyword">export</span> <span class="keyword">async</span> <span class="keyword">function</span> <span class="function">createUserAction</span>({ request }) {
+    <span class="keyword">const</span> formData = <span class="keyword">await</span> request.formData();
+    <span class="keyword">const</span> name = formData.<span class="function">get</span>(<span class="string">'name'</span>);
+    <span class="keyword">const</span> email = formData.<span class="function">get</span>(<span class="string">'email'</span>);
+    
+    <span class="comment">// API'ге жөнөтүү</span>
+    <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'/api/users'</span>, {
+        method: <span class="string">'POST'</span>,
+        headers: { <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span> },
+        body: <span class="function">JSON</span>.<span class="function">stringify</span>({ name, email })
+    });
+    
+    <span class="keyword">if</span> (!response.ok) {
+        <span class="keyword">return</span> { error: <span class="string">'Ката кетти'</span> };
+    }
+    
+    <span class="keyword">const</span> { redirect } = <span class="keyword">await</span> <span class="function">import</span>(<span class="string">'react-router-dom'</span>);
+    <span class="keyword">return</span> <span class="function">redirect</span>(<span class="string">'/users'</span>);
+}
+
+<span class="comment">// Компонент - Form менен</span>
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">NewUser</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h1&gt;Жаңы колдонуучу кошуу&lt;/h1&gt;
+            &lt;<span class="function">Form</span> method=<span class="string">"post"</span>&gt;
+                &lt;div&gt;
+                    &lt;label&gt;Аты:&lt;/label&gt;
+                    &lt;input type=<span class="string">"text"</span> name=<span class="string">"name"</span> required /&gt;
+                &lt;/div&gt;
+                &lt;div&gt;
+                    &lt;label&gt;Email:&lt;/label&gt;
+                    &lt;input type=<span class="string">"email"</span> name=<span class="string">"email"</span> required /&gt;
+                &lt;/div&gt;
+                &lt;button type=<span class="string">"submit"</span>&gt;Жөнөтүү&lt;/button&gt;
+            &lt;/<span class="function">Form</span>&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. router.jsx - Router конфигурациясы</h4>
+                <div class="code-block">
+                    <code><span class="keyword">import</span> { createBrowserRouter } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+<span class="keyword">import</span> { <span class="function">NewUser</span>, <span class="function">createUserAction</span> } <span class="keyword">from</span> <span class="string">'./pages/NewUser'</span>;
+
+<span class="keyword">export</span> <span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    {
+        path: <span class="string">"/users/new"</span>,
+        element: &lt;<span class="function">NewUser</span> /&gt;,
+        action: <span class="function">createUserAction</span> <span class="comment">// Action кошулду</span>
+    }
+]);</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Handling -->
+        <div class="section">
+            <h2>❌ Error Handling (Ката кырдаалдарды иштетүү)</h2>
+
+            <div class="example-box">
+                <h4>Мисал: Error Element</h4>
+                <div class="code-block">
+                    <code><span class="keyword">function</span> <span class="function">ErrorPage</span>() {
+    <span class="keyword">const</span> error = <span class="function">useRouteError</span>();
+    
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h1&gt;Ката кетти!&lt;/h1&gt;
+            &lt;p&gt;{error.statusText || error.message}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+
+<span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    {
+        path: <span class="string">"/"</span>,
+        element: &lt;<span class="function">Home</span> /&gt;,
+        errorElement: &lt;<span class="function">ErrorPage</span> /&gt; <span class="comment">// Ката болгондо</span>
+    },
+    {
+        path: <span class="string">"/user/:id"</span>,
+        element: &lt;<span class="function">User</span> /&gt;,
+        loader: <span class="function">userLoader</span>,
+        errorElement: &lt;<span class="function">ErrorPage</span> /&gt;
+    }
+]);</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lazy Loading -->
+        <div class="section">
+            <h2>⚡ Lazy Loading (Код бөлүштүрүү)</h2>
+
+            <div class="example-box">
+                <h4>Мисал: React.lazy менен</h4>
+                <div class="code-block">
+                    <code><span class="keyword">import</span> { lazy } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { createBrowserRouter, RouterProvider } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// Lazy loading - компоненттерди керек болгондо жүктөө</span>
+<span class="keyword">const</span> <span class="function">Home</span> = <span class="function">lazy</span>(() => <span class="function">import</span>(<span class="string">'./pages/Home'</span>));
+<span class="keyword">const</span> <span class="function">About</span> = <span class="function">lazy</span>(() => <span class="function">import</span>(<span class="string">'./pages/About'</span>));
+<span class="keyword">const</span> <span class="function">Contact</span> = <span class="function">lazy</span>(() => <span class="function">import</span>(<span class="string">'./pages/Contact'</span>));
+
+<span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    {
+        path: <span class="string">"/"</span>,
+        element: &lt;<span class="function">Home</span> /&gt;
+    },
+    {
+        path: <span class="string">"/about"</span>,
+        element: &lt;<span class="function">About</span> /&gt;
+    },
+    {
+        path: <span class="string">"/contact"</span>,
+        element: &lt;<span class="function">Contact</span> /&gt;
+    }
+]);
+
+<span class="keyword">function</span> <span class="function">App</span>() {
+    <span class="keyword">return</span> (
+        &lt;<span class="function">Suspense</span> fallback={&lt;div&gt;Жүктөлүүдө...&lt;/div&gt;}&gt;
+            &lt;<span class="function">RouterProvider</span> router={router} /&gt;
+        &lt;/<span class="function">Suspense</span>&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- BrowserRouter vs createBrowserRouter -->
+        <div class="section">
+            <h2>🆚 BrowserRouter vs createBrowserRouter</h2>
+
+            <div class="comparison">
+                <div class="comparison-item old">
+                    <h4>BrowserRouter (Эски ыкма)</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+                        <code><span class="keyword">import</span> { BrowserRouter, Routes, Route } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="function">ReactDOM</span>.<span class="function">render</span>(
+    &lt;<span class="function">BrowserRouter</span>&gt;
+        &lt;<span class="function">Routes</span>&gt;
+            &lt;<span class="function">Route</span> path=<span class="string">"/"</span> element={&lt;<span class="function">Home</span> /&gt;} /&gt;
+        &lt;/<span class="function">Routes</span>&gt;
+    &lt;/<span class="function">BrowserRouter</span>&gt;,
+    root
+);</code>
+                    </div>
+                    <ul class="features">
+                        <li>JSX менен</li>
+                        <li>Кичинекей проекттер үчүн</li>
+                        <li>Data API жок</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-item new">
+                    <h4>createBrowserRouter (Жаңы ыкма)</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+                        <code><span class="keyword">import</span> { createBrowserRouter, RouterProvider } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    { path: <span class="string">"/"</span>, element: &lt;<span class="function">Home</span> /&gt; }
+]);
+
+<span class="function">ReactDOM</span>.<span class="function">render</span>(
+    &lt;<span class="function">RouterProvider</span> router={router} /&gt;,
+    root
+);</code>
+                    </div>
+                    <ul class="features">
+                        <li>Конфигурация менен</li>
+                        <li>Ири проекттер үчүн</li>
+                        <li>Loader, Action API</li>
+                        <li>Error handling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Практикалык мисалдар -->
+        <div class="section">
+            <h2>💼 Толук Практикалык Мисал (Баштапкылар үчүн!)</h2>
+
+            <div class="example-box">
+                <h4>1. Файл структурасы (Бардык файлдар кайда?)</h4>
+                <div class="file-structure">
+                    <span class="folder">my-app/</span> <span class="comment">← Бул биздин проект папкасы</span><br>
+                    ├── <span class="folder">src/</span> <span class="comment">← Бардык код бул жерде</span><br>
+                    │ ├── <span class="file">main.jsx</span> <span class="comment">← 1. Башталуучу файл (эң биринчи
+                        иштейт!)</span><br>
+                    │ ├── <span class="file">router.jsx</span> <span class="comment">← 2. Маршруттардын
+                        конфигурациясы</span><br>
+                    │ ├── <span class="folder">pages/</span> <span class="comment">← 3. Беттер (компоненттер)</span><br>
+                    │ │ ├── <span class="file">Home.jsx</span> <span class="comment">← Башкы бет</span><br>
+                    │ │ ├── <span class="file">About.jsx</span> <span class="comment">← Биз жөнүндө бет</span><br>
+                    │ │ ├── <span class="file">Products.jsx</span> <span class="comment">← Продукттар бет (Outlet
+                        бар!)</span><br>
+                    │ │ ├── <span class="file">ProductDetail.jsx</span> <span class="comment">← Продукт деталуу
+                        (Products ичинде)</span><br>
+                    │ │ └── <span class="file">ErrorPage.jsx</span> <span class="comment">← Ката бет</span><br>
+                    │ └── <span class="folder">components/</span> <span class="comment">← 4. Компоненттер</span><br>
+                    │ └── <span class="file">Layout.jsx</span> <span class="comment">← Layout (Outlet бар!)</span><br>
+                    └── <span class="file">index.html</span> <span class="comment">← HTML файл</span>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Кантип иштейт?</h4>
+                    <div style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                        <strong>Иштөө тартиби:</strong><br>
+                        <span class="step-number" style="display: inline-block; margin-right: 5px;">1</span> <span
+                            style="color: #2196f3;">index.html</span> → Браузер ачат<br>
+                        <span class="step-number" style="display: inline-block; margin-right: 5px;">2</span> <span
+                            style="color: #2196f3;">main.jsx</span> → Иштей баштайт<br>
+                        <span class="step-number" style="display: inline-block; margin-right: 5px;">3</span> <span
+                            style="color: #2196f3;">router.jsx</span> → Маршруттарды жүктөйт<br>
+                        <span class="step-number" style="display: inline-block; margin-right: 5px;">4</span> <span
+                            style="color: #2196f3;">Компоненттер</span> → Көрсөтүлөт
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. src/main.jsx - Башталуучу файл (Эң биринчи иштейт!)</h4>
+                <div class="step-by-step">
+                    <div>
+                        <span class="step-number">1</span>
+                        <strong>Импорттор</strong> - React, RouterProvider жана router импорттолот
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="step-number">2</span>
+                        <strong>createRoot</strong> - React приложение башталат
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="step-number">3</span>
+                        <strong>RouterProvider</strong> - router менен иштейт
+                    </div>
+                </div>
+                <div class="code-block">
+                    <code><span class="comment">// 1. React импорттолот</span>
+<span class="keyword">import</span> { StrictMode } <span class="keyword">from</span> <span class="string">'react'</span>;
+<span class="keyword">import</span> { createRoot } <span class="keyword">from</span> <span class="string">'react-dom/client'</span>;
+
+<span class="comment">// 2. RouterProvider импорттолот (React Router'дин компоненти)</span>
+<span class="keyword">import</span> { RouterProvider } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// 3. router импорттолот (router.jsx файлынан)</span>
+<span class="keyword">import</span> { router } <span class="keyword">from</span> <span class="string">'./router'</span>;
+<span class="keyword">import</span> <span class="string">'./index.css'</span>;
+
+<span class="comment">// 4. React приложение башталат</span>
+<span class="comment">// document.getElementById('root') - index.html'деги &lt;div id="root"&gt;&lt;/div&gt;</span>
+<span class="function">createRoot</span>(document.<span class="function">getElementById</span>(<span class="string">'root'</span>)).<span class="function">render</span>(
+    &lt;<span class="function">StrictMode</span>&gt;
+        <span class="comment">// RouterProvider - router менен иштейт</span>
+        &lt;<span class="function">RouterProvider</span> router={router} /&gt;
+    &lt;/<span class="function">StrictMode</span>&gt;
+);</code>
+                </div>
+                <div class="what-happens">
+                    <h4>💡 Эмне болуп жатат?</h4>
+                    <p><strong>1. Браузер index.html'ди ачат</strong></p>
+                    <p><strong>2. main.jsx файлы иштейт</strong></p>
+                    <p><strong>3. RouterProvider router'ди алат</strong></p>
+                    <p><strong>4. Router URL'ди текшерет жана туура компонентти көрсөтөт!</strong></p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>3. src/router.jsx - Маршруттардын конфигурациясы (Бардык беттер бул жерде!)</h4>
+                <div class="step-by-step">
+                    <div>
+                        <span class="step-number">!</span>
+                        <strong>БУЛ ФАЙЛ МААНИЛҮҮ!</strong> - Бардык маршруттар, loader'лер жана nested routes бул
+                        жерде!
+                    </div>
+                </div>
+                <div class="code-block">
+                    <code><span class="comment">// 1. createBrowserRouter импорттолот</span>
+<span class="keyword">import</span> { createBrowserRouter } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// 2. Бардык компоненттер импорттолот</span>
+<span class="keyword">import</span> { <span class="function">Layout</span> } <span class="keyword">from</span> <span class="string">'./components/Layout'</span>;
+<span class="keyword">import</span> { <span class="function">Home</span> } <span class="keyword">from</span> <span class="string">'./pages/Home'</span>;
+<span class="keyword">import</span> { <span class="function">About</span> } <span class="keyword">from</span> <span class="string">'./pages/About'</span>;
+<span class="keyword">import</span> { <span class="function">Products</span>, <span class="function">productsLoader</span> } <span class="keyword">from</span> <span class="string">'./pages/Products'</span>;
+<span class="keyword">import</span> { <span class="function">ProductDetail</span>, <span class="function">productLoader</span> } <span class="keyword">from</span> <span class="string">'./pages/ProductDetail'</span>;
+<span class="keyword">import</span> { <span class="function">ErrorPage</span> } <span class="keyword">from</span> <span class="string">'./pages/ErrorPage'</span>;
+
+<span class="comment">// 3. Маршруттарды түзүү</span>
+<span class="keyword">export</span> <span class="keyword">const</span> router = <span class="function">createBrowserRouter</span>([
+    {
+        path: <span class="string">"/"</span>,                                  <span class="comment">// URL: http://localhost:3000/</span>
+        element: &lt;<span class="function">Layout</span> /&gt;,                  <span class="comment">// Layout компоненти көрсөтүлөт</span>
+        errorElement: &lt;<span class="function">ErrorPage</span> /&gt;,          <span class="comment">// Ката болгондо ErrorPage көрсөтүлөт</span>
+        children: [                                                           <span class="comment">// Layout'тун ичиндеги компоненттер</span>
+            {
+                index: <span class="keyword">true</span>,                     <span class="comment">// path: "/" үчүн (башкы бет)</span>
+                element: &lt;<span class="function">Home</span> /&gt;              <span class="comment">// Home компоненти көрсөтүлөт</span>
+            },
+            {
+                path: <span class="string">"about"</span>,                    <span class="comment">// path: "/about"</span>
+                element: &lt;<span class="function">About</span> /&gt;             <span class="comment">// About компоненти көрсөтүлөт</span>
+            },
+            {
+                path: <span class="string">"products"</span>,                 <span class="comment">// path: "/products"</span>
+                element: &lt;<span class="function">Products</span> /&gt;,         <span class="comment">// Products компоненти көрсөтүлөт</span>
+                loader: <span class="function">productsLoader</span>,          <span class="comment">// productsLoader чакырылат</span>
+                children: [                                                   <span class="comment">// Products'тун ичиндеги компоненттер</span>
+                    {
+                        path: <span class="string">":id"</span>,               <span class="comment">// path: "/products/:id" (мисал: /products/1)</span>
+                        element: &lt;<span class="function">ProductDetail</span> /&gt;,  <span class="comment">// ProductDetail көрсөтүлөт</span>
+                        loader: <span class="function">productLoader</span>     <span class="comment">// productLoader чакырылат</span>
+                    }
+                ]
+            }
+        ]
+    }
+]);</code>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Маршруттар структурасы:</h4>
+                    <div
+                        style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0; font-family: monospace;">
+                        <strong>URL менен компонент байланышы:</strong><br><br>
+                        <span style="color: #2196f3;">/</span><br>
+                        └── Layout<br>
+                        └── <span style="color: #4caf50;">Home</span><br><br>
+
+                        <span style="color: #2196f3;">/about</span><br>
+                        └── Layout<br>
+                        └── <span style="color: #4caf50;">About</span><br><br>
+
+                        <span style="color: #2196f3;">/products</span><br>
+                        └── Layout<br>
+                        └── <span style="color: #4caf50;">Products</span><br><br>
+
+                        <span style="color: #2196f3;">/products/1</span><br>
+                        └── Layout<br>
+                        └── <span style="color: #4caf50;">Products</span><br>
+                        └── <span style="color: #ff9800;">ProductDetail</span> (Outlet'те!)
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>4. src/components/Layout.jsx</h4>
+                <div class="code-block">
+                    <code><span class="keyword">import</span> { Outlet, Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Layout</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;nav style={{ padding: <span class="string">'20px'</span>, background: <span class="string">'#f0f0f0'</span> }}&gt;
+                &lt;<span class="function">Link</span> to=<span class="string">"/"</span> style={{ marginRight: <span class="string">'10px'</span> }}&gt;
+                    Башкы
+                &lt;/<span class="function">Link</span>&gt;
+                &lt;<span class="function">Link</span> to=<span class="string">"/about"</span> style={{ marginRight: <span class="string">'10px'</span> }}&gt;
+                    Биз жөнүндө
+                &lt;/<span class="function">Link</span>&gt;
+                &lt;<span class="function">Link</span> to=<span class="string">"/products"</span>&gt;
+                    Продукттар
+                &lt;/<span class="function">Link</span>&gt;
+            &lt;/nav&gt;
+            &lt;<span class="function">Outlet</span> /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>5. src/pages/Home.jsx</h4>
+                <div class="code-block">
+                    <code><span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Home</span>() {
+    <span class="keyword">return</span> (
+        &lt;div style={{ padding: <span class="string">'20px'</span> }}&gt;
+            &lt;h1&gt;Башкы бет&lt;/h1&gt;
+            &lt;p&gt;Бул башкы беттин мазмуну&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>6. src/pages/About.jsx</h4>
+                <div class="code-block">
+                    <code><span class="keyword">export</span> <span class="keyword">function</span> <span class="function">About</span>() {
+    <span class="keyword">return</span> (
+        &lt;div style={{ padding: <span class="string">'20px'</span> }}&gt;
+            &lt;h1&gt;Биз жөнүндө&lt;/h1&gt;
+            &lt;p&gt;Бул биз жөнүндө бөлүм&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>7. src/pages/Products.jsx</h4>
+                <div class="code-block">
+                    <code><span class="keyword">import</span> { useLoaderData, Link, Outlet } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// Loader функциясы</span>
+<span class="keyword">export</span> <span class="keyword">async</span> <span class="keyword">function</span> <span class="function">productsLoader</span>() {
+    <span class="comment">// Мисал үчүн - чыныгы API ордуна</span>
+    <span class="keyword">const</span> products = [
+        { id: <span class="number">1</span>, name: <span class="string">'Ноутбук'</span>, price: <span class="number">50000</span> },
+        { id: <span class="number">2</span>, name: <span class="string">'Телефон'</span>, price: <span class="number">30000</span> },
+        { id: <span class="number">3</span>, name: <span class="string">'Планшет'</span>, price: <span class="number">25000</span> }
+    ];
+    <span class="keyword">return</span> products;
+}
+
+<span class="comment">// Компонент</span>
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">Products</span>() {
+    <span class="keyword">const</span> products = <span class="function">useLoaderData</span>();
+    
+    <span class="keyword">return</span> (
+        &lt;div style={{ padding: <span class="string">'20px'</span> }}&gt;
+            &lt;h1&gt;Продукттар&lt;/h1&gt;
+            &lt;ul style={{ listStyle: <span class="string">'none'</span>, padding: <span class="string">'0'</span> }}&gt;
+                {products.<span class="function">map</span>(product => (
+                    &lt;li key={product.id} style={{ margin: <span class="string">'10px 0'</span> }}&gt;
+                        &lt;<span class="function">Link</span> to={`/products/${product.id}`}&gt;
+                            {product.name} - {product.price} сом
+                        &lt;/<span class="function">Link</span>&gt;
+                    &lt;/li&gt;
+                ))}
+            &lt;/ul&gt;
+            &lt;<span class="function">Outlet</span> /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>8. src/pages/ProductDetail.jsx - Продукт деталуу (Loader + useParams)</h4>
+                <div class="step-by-step">
+                    <div>
+                        <span class="step-number">!</span>
+                        <strong>useParams + useLoaderData</strong> - URL'ден id алат, loader'дан продукт маалыматты
+                        алат!
+                    </div>
+                </div>
+                <div class="code-block">
+                    <code><span class="comment">// useParams - URL'деги параметрлерди алуу</span>
+<span class="comment">// useLoaderData - loader'дан маалымат алуу</span>
+<span class="comment">// Link - навигация үчүн</span>
+<span class="keyword">import</span> { useParams, useLoaderData, Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="comment">// ⚠️ LOADER ФУНКЦИЯСЫ</span>
+<span class="comment">// params.id - URL'деги :id параметри (/products/1 → id = "1")</span>
+<span class="keyword">export</span> <span class="keyword">async</span> <span class="keyword">function</span> <span class="function">productLoader</span>({ params }) {
+    <span class="comment">// Мисал үчүн - чыныгы API ордуна</span>
+    <span class="comment">// Чыныгы проектте: const res = await fetch(`/api/products/${params.id}`); return res.json();</span>
+    <span class="keyword">const</span> products = {
+        <span class="string">"1"</span>: { id: <span class="number">1</span>, name: <span class="string">'Ноутбук'</span>, price: <span class="number">50000</span>, image: <span class="string">'Ноутбук суроту'</span> },
+        <span class="string">"2"</span>: { id: <span class="number">2</span>, name: <span class="string">'Телефон'</span>, price: <span class="number">30000</span>, image: <span class="string">'Телефон суроту'</span> },
+        <span class="string">"3"</span>: { id: <span class="number">3</span>, name: <span class="string">'Планшет'</span>, price: <span class="number">25000</span>, image: <span class="string">'Планшет суроту'</span> }
+    };
+    <span class="comment">// params.id менен продуктту табуу</span>
+    <span class="keyword">return</span> products[params.id] || { name: <span class="string">'Табылган жок'</span> };
+}
+
+<span class="comment">// ProductDetail компоненти</span>
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">ProductDetail</span>() {
+    <span class="comment">// useLoaderData() - loader'дан келген продукт маалыматты алуу</span>
+    <span class="keyword">const</span> product = <span class="function">useLoaderData</span>();
+    
+    <span class="comment">// useParams() - URL'ден id параметрин алуу</span>
+    <span class="keyword">const</span> { id } = <span class="function">useParams</span>();
+    <span class="comment">// /products/1 → id = "1"</span>
+    <span class="comment">// /products/2 → id = "2"</span>
+    
+    <span class="keyword">return</span> (
+        &lt;div style={{ padding: <span class="string">'20px'</span>, border: <span class="string">'2px solid blue'</span>, margin: <span class="string">'20px'</span>, background: <span class="string">'#f0f0f0'</span> }}&gt;
+            &lt;h2&gt;Продукт деталуу&lt;/h2&gt;
+            &lt;p&gt;ID: <strong>{id}</strong>&lt;/p&gt;
+            &lt;p&gt;Аты: <strong>{product.name}</strong>&lt;/p&gt;
+            &lt;p&gt;Баа: <strong>{product.price} сом</strong>&lt;/p&gt;
+            &lt;p&gt;Сүрөт: {product.image}&lt;/p&gt;
+            
+            <span class="comment">// Артка продукттарга баруу</span>
+            &lt;<span class="function">Link</span> to=<span class="string">"/products"</span>&gt;
+                Артка продукттарга
+            &lt;/<span class="function">Link</span>&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+                <div class="what-happens">
+                    <h4>💡 Кантип иштейт?</h4>
+                    <div style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                        <p><strong>1. Колдонуучу /products/1 URL'ге барат:</strong></p>
+                        <p style="margin-left: 20px;">
+                            ✅ React Router productLoader({ params: { id: "1" } }) чакырат<br>
+                            ✅ productLoader продуктту таап кайтарат<br>
+                            ✅ ProductDetail компоненти рендерленет<br>
+                            ✅ useLoaderData() продукт маалыматты алат<br>
+                            ✅ useParams() id = "1" алат
+                        </p>
+                        <p style="margin-top: 15px;"><strong>2. Натыйжа:</strong></p>
+                        <p style="margin-left: 20px;">
+                            📦 Products компоненти (продукттар тизмеси)<br>
+                            📦 Products'тун Outlet'инде ProductDetail көрсөтүлөт<br>
+                            📦 ProductDetail'де продукт маалыматтары көрсөтүлөт
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>9. src/pages/ErrorPage.jsx</h4>
+                <div class="code-block">
+                    <code><span class="keyword">import</span> { useRouteError, Link } <span class="keyword">from</span> <span class="string">'react-router-dom'</span>;
+
+<span class="keyword">export</span> <span class="keyword">function</span> <span class="function">ErrorPage</span>() {
+    <span class="keyword">const</span> error = <span class="function">useRouteError</span>();
+    
+    <span class="keyword">return</span> (
+        &lt;div style={{ padding: <span class="string">'20px'</span>, textAlign: <span class="string">'center'</span> }}&gt;
+            &lt;h1&gt;Ката кетти!&lt;/h1&gt;
+            &lt;p&gt;{error.statusText || error.message}&lt;/p&gt;
+            &lt;<span class="function">Link</span> to=<span class="string">"/"</span>&gt;Башкы бетке кайтуу&lt;/<span class="function">Link</span>&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кеңештер -->
+        <div class="section">
+            <h2>💡 Кеңештер</h2>
+            <div class="success-box">
+                <h3>createBrowserRouter колдонуунун эрежелери:</h3>
+                <ul class="features">
+                    <li><strong>Конфигурацияны бөлүү</strong> - router.js файлын бөлүп кармоо</li>
+                    <li><strong>Loader колдонуу</strong> - API чакыруулары үчүн</li>
+                    <li><strong>Action колдонуу</strong> - Форма жөнөтүүлөрү үчүн</li>
+                    <li><strong>Error handling</strong> - errorElement кошуу</li>
+                    <li><strong>Lazy loading</strong> - Ири компоненттер үчүн</li>
+                    <li><strong>Outlet колдонуу</strong> - Nested routes үчүн</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎯 Жалпы эреже:</strong><br>
+                - <strong>createBrowserRouter</strong> → Маршруттарды түзүү<br>
+                - <strong>RouterProvider</strong> → Router'ди колдонуу<br>
+                - <strong>Loader</strong> → Маалымат жүктөө<br>
+                - <strong>Action</strong> → Маалымат өзгөртүү<br>
+                - <strong>Outlet</strong> → Nested routes көрсөтүү
+            </div>
+        </div>
+
+        <!-- Жыйынтык -->
+        <div class="section">
+            <h2>🎯 Жыйынтык</h2>
+            <div class="success-box">
+                <h3>createBrowserRouter'дун негизги функциялары:</h3>
+                <ul class="features">
+                    <li><strong>Маршрут конфигурациясы</strong> - Бардык маршруттар бир жерде</li>
+                    <li><strong>Data API</strong> - Loader жана Action функциялары</li>
+                    <li><strong>Error handling</strong> - errorElement менен</li>
+                    <li><strong>Nested routes</strong> - children менен</li>
+                    <li><strong>Lazy loading</strong> - Код бөлүштүрүү</li>
+                    <li><strong>Type safety</strong> - TypeScript менен</li>
+                </ul>
+            </div>
+        </div>
+
+        <div
+            style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #2196f3; color: #666;">
+            <p><strong>React Router - createBrowserRouter - Шпаргалка</strong></p>
+            <p>Жакшы окуу! 🚀</p>
+        </div>
+    </div>
+</body>
+
+</html>

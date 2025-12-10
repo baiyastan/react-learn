@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Props - Шпаргалка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #4caf50;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #4caf5015 0%, #45a04915 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4caf50;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4caf50;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            color: #4caf50;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: #f8f8f2;
+            white-space: pre;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .code-block .comment {
+            color: #75715e;
+        }
+
+        .code-block .keyword {
+            color: #f92672;
+        }
+
+        .code-block .string {
+            color: #e6db74;
+        }
+
+        .code-block .function {
+            color: #a6e22e;
+        }
+
+        .code-block .number {
+            color: #ae81ff;
+        }
+
+        .example-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .example-box h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .visual-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .flow-box {
+            background: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 10px;
+            font-weight: bold;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .props-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .props-card {
+            background: white;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .props-card h4 {
+            color: #4caf50;
+            margin-bottom: 10px;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-item {
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .comparison-item.correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+
+        .comparison-item.incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+
+        .comparison-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .correct h4 {
+            color: #28a745;
+        }
+
+        .incorrect h4 {
+            color: #dc3545;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            .visual-diagram {
+                flex-direction: column;
+            }
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+            .props-types {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚛️ React Props</h1>
+        <div class="intro">
+            <p><strong>Шпаргалка студенттер үчүн</strong></p>
+            <p><strong>Props (Properties)</strong> - бул React компоненттерге маалымат берүүнүн негизги жолу. Бул шпаргалка сизге Props'ту түшүнүүгө жардам берет.</p>
+        </div>
+
+        <!-- Props деген эмне? -->
+        <div class="section">
+            <h2>📦 Props деген эмне?</h2>
+            <div class="card">
+                <div class="card-title">Аныктама</div>
+                <p><strong>Props</strong> (Properties) - бул компонентке берилген маалымат. Ал HTML атрибуттарына окшош, бирок React компоненттери үчүн.</p>
+                
+                <div class="visual-diagram">
+                    <div class="flow-box">Parent<br>Компонент</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">Props<br>(Маалымат)</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">Child<br>Компонент</div>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <h3>Props'тун негизги өзгөчөлүктөрү:</h3>
+                <ul class="features">
+                    <li><strong>Read-only (Окуштуу гана)</strong> - Props'ту компоненттин ичинде өзгөртүүгө болбойт</li>
+                    <li><strong>Parent'тан келет</strong> - Алтындагы компоненттен берилет</li>
+                    <li><strong>Кайра колдонулуучу</strong> - Бир компонентти ар кандай props менен колдоно аласыз</li>
+                    <li><strong>Ар кандай түрдү</strong> - Текст, сан, бул, массив, объект, функция ж.б.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Жөнөкөй мисал -->
+        <div class="section">
+            <h2>🚀 Жөнөкөй мисал</h2>
+            <div class="example-box">
+                <h4>1. Жөнөкөй компонент менен Props</h4>
+                <div class="code-block">
+<code><span class="comment">// Компонент - Props алуу</span>
+<span class="keyword">function</span> <span class="function">Greeting</span>({name}) {
+    <span class="keyword">return</span> &lt;h1&gt;<span class="string">Салам, {name}!</span>&lt;/h1&gt;;
+}
+
+<span class="comment">// Колдонуу - Props берүү</span>
+<span class="keyword">function</span> <span class="function">App</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;<span class="function">Greeting</span> name=<span class="string">"Айбек"</span> /&gt;
+            &lt;<span class="function">Greeting</span> name=<span class="string">"Мээрим"</span> /&gt;
+            &lt;<span class="function">Greeting</span> name=<span class="string">"Бектур"</span> /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+                <div class="tip-box">
+                    <strong>Натыйжа:</strong><br>
+                    Салам, Айбек!<br>
+                    Салам, Мээрим!<br>
+                    Салам, Бектур!
+                </div>
+            </div>
+        </div>
+
+        <!-- Props түрлөрү -->
+        <div class="section">
+            <h2>📋 Props'тун түрлөрү</h2>
+            <div class="props-types">
+                <div class="props-card">
+                    <h4>1. Текст (String)</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code>&lt;<span class="function">Component</span> name=<span class="string">"Айбек"</span> /&gt;</code>
+                    </div>
+                </div>
+
+                <div class="props-card">
+                    <h4>2. Сан (Number)</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code>&lt;<span class="function">Component</span> age={<span class="number">25</span>} /&gt;</code>
+                    </div>
+                </div>
+
+                <div class="props-card">
+                    <h4>3. Бул (Boolean)</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code>&lt;<span class="function">Component</span> active={<span class="keyword">true</span>} /&gt;</code>
+                    </div>
+                </div>
+
+                <div class="props-card">
+                    <h4>4. Массив (Array)</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code>&lt;<span class="function">Component</span> numbers={[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]} /&gt;</code>
+                    </div>
+                </div>
+
+                <div class="props-card">
+                    <h4>5. Объект (Object)</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code>&lt;<span class="function">Component</span> person={{name: <span class="string">'Айбек'</span>, age: <span class="number">25</span>}} /&gt;</code>
+                    </div>
+                </div>
+
+                <div class="props-card">
+                    <h4>6. Функция (Function)</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code>&lt;<span class="function">Component</span> onClick={() => alert(<span class="string">'Басылды'</span>)} /&gt;</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Көп Props -->
+        <div class="section">
+            <h2>📦 Көп Props берүү</h2>
+            <div class="example-box">
+                <h4>Мисал: Карточка компоненти</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Card</span>({title, text, price, image}) {
+    <span class="keyword">return</span> (
+        &lt;div className=<span class="string">"карточка"</span>&gt;
+            {image && &lt;img src={image} alt={title} /&gt;}
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;p&gt;{text}&lt;/p&gt;
+            &lt;p&gt;<span class="string">Баа: {price} сом</span>&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+
+<span class="comment">// Колдонуу - Көп props</span>
+<span class="keyword">function</span> <span class="function">App</span>() {
+    <span class="keyword">return</span> (
+        &lt;<span class="function">Card</span>
+            title=<span class="string">"Ноутбук"</span>
+            text=<span class="string">"HP ноутбук, 16GB RAM"</span>
+            price={<span class="number">50000</span>}
+            image=<span class="string">"laptop.jpg"</span>
+        /&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Default Props -->
+        <div class="section">
+            <h2>🔧 Default Props (Демейки маанилер)</h2>
+            <div class="example-box">
+                <h4>1. Destructuring менен default маани</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Greeting</span>({name = <span class="string">'Колдонуучу'</span>, age = <span class="number">0</span>}) {
+    <span class="keyword">return</span> (
+        &lt;h1&gt;
+            <span class="string">Салам, {name}! Сиз {age} жаштасыз.</span>
+        &lt;/h1&gt;
+    );
+}
+
+<span class="comment">// Колдонуу</span>
+&lt;<span class="function">Greeting</span> /&gt; <span class="comment">// "Салам, Колдонуучу! Сиз 0 жаштасыз."</span>
+&lt;<span class="function">Greeting</span> name=<span class="string">"Айбек"</span> /&gt; <span class="comment">// "Салам, Айбек! Сиз 0 жаштасыз."</span>
+&lt;<span class="function">Greeting</span> name=<span class="string">"Айбек"</span> age={<span class="number">25</span>} /&gt; <span class="comment">// "Салам, Айбек! Сиз 25 жаштасыз."</span></code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. Компоненттин defaultProps касиети</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Greeting</span>({name, age}) {
+    <span class="keyword">return</span> (
+        &lt;h1&gt;
+            <span class="string">Салам, {name}! Сиз {age} жаштасыз.</span>
+        &lt;/h1&gt;
+    );
+}
+
+<span class="comment">// Default маанилер</span>
+<span class="function">Greeting</span>.defaultProps = {
+    name: <span class="string">'Колдонуучу'</span>,
+    age: <span class="number">0</span>
+};</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Функцияларды Props катары берүү -->
+        <div class="section">
+            <h2>⚙️ Функцияларды Props катары берүү</h2>
+            <div class="example-box">
+                <h4>Мисал: Баскыч компоненти</h4>
+                <div class="code-block">
+<code><span class="comment">// Компонент - функцияны props катары алуу</span>
+<span class="keyword">function</span> <span class="function">Button</span>({text, onClick}) {
+    <span class="keyword">return</span> (
+        &lt;button onClick={onClick}&gt;
+            {text}
+        &lt;/button&gt;
+    );
+}
+
+<span class="comment">// Parent компонент - функцияны берүү</span>
+<span class="keyword">function</span> <span class="function">App</span>() {
+    <span class="keyword">const</span> handleClick = () => {
+        alert(<span class="string">'Басылды!'</span>);
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;<span class="function">Button</span> 
+            text=<span class="string">"Басылды"</span> 
+            onClick={handleClick}
+        /&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал: State менен биргелешип</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Counter</span>({count, onIncrement, onDecrement}) {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;p&gt;<span class="string">Сан: {count}</span>&lt;/p&gt;
+            &lt;button onClick={onIncrement}&gt;+&lt;/button&gt;
+            &lt;button onClick={onDecrement}&gt;-&lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+
+<span class="keyword">function</span> <span class="function">App</span>() {
+    <span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="number">0</span>);
+    
+    <span class="keyword">const</span> handleIncrement = () => <span class="function">setCount</span>(count + <span class="number">1</span>);
+    <span class="keyword">const</span> handleDecrement = () => <span class="function">setCount</span>(count - <span class="number">1</span>);
+    
+    <span class="keyword">return</span> (
+        &lt;<span class="function">Counter</span> 
+            count={count}
+            onIncrement={handleIncrement}
+            onDecrement={handleDecrement}
+        /&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Children Props -->
+        <div class="section">
+            <h2>👶 Children Props</h2>
+            <div class="example-box">
+                <h4>Мисал: Children колдонуу</h4>
+                <div class="code-block">
+<code><span class="comment">// Компонент - children алуу</span>
+<span class="keyword">function</span> <span class="function">Card</span>({title, children}) {
+    <span class="keyword">return</span> (
+        &lt;div className=<span class="string">"карточка"</span>&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;div&gt;{children}&lt;/div&gt;
+        &lt;/div&gt;
+    );
+}
+
+<span class="comment">// Колдонуу - children берилүү</span>
+<span class="keyword">function</span> <span class="function">App</span>() {
+    <span class="keyword">return</span> (
+        &lt;<span class="function">Card</span> title=<span class="string">"Макала"</span>&gt;
+            &lt;p&gt;<span class="string">Бул макаланын мазмуну</span>&lt;/p&gt;
+            &lt;button&gt;<span class="string">Окуу</span>&lt;/button&gt;
+        &lt;/<span class="function">Card</span>&gt;
+    );
+}</code>
+                </div>
+                <div class="tip-box">
+                    <strong>💡 Кеңеш:</strong> <code>children</code> - бул компоненттин арасындагы бардык мазмун. Ал ар кандай түрдү болушу мүмкүн: текст, элементтер, компоненттер.
+                </div>
+            </div>
+        </div>
+
+        <!-- Spread оператор менен Props -->
+        <div class="section">
+            <h2>📤 Spread оператор менен Props</h2>
+            <div class="example-box">
+                <h4>Мисал: Объекттен Props берүү</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Card</span>({title, text, price}) {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;p&gt;{text}&lt;/p&gt;
+            &lt;p&gt;<span class="string">Баа: {price}</span>&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+
+<span class="keyword">function</span> <span class="function">App</span>() {
+    <span class="keyword">const</span> product = {
+        title: <span class="string">'Ноутбук'</span>,
+        text: <span class="string">'HP ноутбук'</span>,
+        price: <span class="number">50000</span>
+    };
+    
+    <span class="comment">// Spread оператор менен</span>
+    <span class="keyword">return</span> &lt;<span class="function">Card</span> {...product} /&gt;;
+}</code>
+                </div>
+                <div class="tip-box">
+                    <strong>💡 Кеңеш:</strong> Spread оператор (<code>...</code>) менен объекттин бардык касиеттерин props катары бере аласыз.
+                </div>
+            </div>
+        </div>
+
+        <!-- Туура жана туура эмес колдонуу -->
+        <div class="section">
+            <h2>✅ Туура жана ❌ Туура эмес колдонуу</h2>
+            <div class="comparison">
+                <div class="comparison-item correct">
+                    <h4>✅ Туура</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code><span class="comment">// Props'ту окуу</span>
+<span class="keyword">function</span> <span class="function">Component</span>({name}) {
+    <span class="keyword">return</span> &lt;p&gt;{name}&lt;/p&gt;;
+}
+
+<span class="comment">// Props'ту колдонуу</span>
+&lt;<span class="function">Component</span> name=<span class="string">"Айбек"</span> /&gt;</code>
+                    </div>
+                </div>
+
+                <div class="comparison-item incorrect">
+                    <h4>❌ Туура эмес</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code><span class="comment">// Props'ту өзгөртүү - БУЛ ТУУРА ЭМЕС!</span>
+<span class="keyword">function</span> <span class="function">Component</span>({name}) {
+    name = <span class="string">"Башка"</span>; <span class="comment">// ❌ Ката!</span>
+    <span class="keyword">return</span> &lt;p&gt;{name}&lt;/p&gt;;
+}</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Маанилүү эскертүү:</strong><br>
+                Props'ту компоненттин ичинде өзгөртүүгө болбойт! Эгерде маалымат өзгөрүшү керек болсо, State колдонуңуз.
+            </div>
+        </div>
+
+        <!-- Практикалык мисалдар -->
+        <div class="section">
+            <h2>💼 Практикалык мисалдар</h2>
+
+            <div class="example-box">
+                <h4>Мисал 1: Продукт карточкасы</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">ProductCard</span>({name, price, image, onAdd}) {
+    <span class="keyword">return</span> (
+        &lt;div className=<span class="string">"продукт"</span>&gt;
+            &lt;img src={image} alt={name} /&gt;
+            &lt;h3&gt;{name}&lt;/h3&gt;
+            &lt;p&gt;<span class="string">Баа: {price} сом</span>&lt;/p&gt;
+            &lt;button onClick={onAdd}&gt;<span class="string">Себетке кошуу</span>&lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+
+<span class="keyword">function</span> <span class="function">ProductList</span>() {
+    <span class="keyword">const</span> products = [
+        {name: <span class="string">'Ноутбук'</span>, price: <span class="number">50000</span>, image: <span class="string">'laptop.jpg'</span>},
+        {name: <span class="string">'Телефон'</span>, price: <span class="number">30000</span>, image: <span class="string">'phone.jpg'</span>}
+    ];
+    
+    <span class="keyword">const</span> handleAdd = (product) => {
+        console.<span class="function">log</span>(<span class="string">'Кошулду:'</span>, product);
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            {products.<span class="function">map</span>(product => (
+                &lt;<span class="function">ProductCard</span>
+                    key={product.name}
+                    {...product}
+                    onAdd={() => <span class="function">handleAdd</span>(product)}
+                /&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал 2: User компоненти</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">User</span>({person}) {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h2&gt;{person.name} {person.lastName}&lt;/h2&gt;
+            &lt;p&gt;<span class="string">Email: {person.email}</span>&lt;/p&gt;
+            &lt;p&gt;<span class="string">Жаш: {person.age}</span>&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+
+<span class="keyword">function</span> <span class="function">App</span>() {
+    <span class="keyword">const</span> person = {
+        name: <span class="string">'Айбек'</span>,
+        lastName: <span class="string">'Асанов'</span>,
+        email: <span class="string">'aybek@example.com'</span>,
+        age: <span class="number">25</span>
+    };
+    
+    <span class="keyword">return</span> &lt;<span class="function">User</span> person={person} /&gt;;
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кеңештер -->
+        <div class="section">
+            <h2>💡 Кеңештер</h2>
+            <div class="success-box">
+                <h3>Props колдонуунун эрежелери:</h3>
+                <ul class="features">
+                    <li>Props'ту <strong>окуштуу гана</strong> деп эсептеңиз - өзгөртүүгө аракет кылбаңыз</li>
+                    <li><strong>Default маанилер</strong> берүүнү унутпаңыз</li>
+                    <li><strong>Props'тун аталыштарын</strong> түшүнүктүү кылыңыз</li>
+                    <li><strong>Children</strong> колдонууну унутпаңыз - кээде ал эң жакшы чечим</li>
+                    <li><strong>Spread операторду</strong> көп props берүү үчүн колдонуңуз</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎯 Жалпы эреже:</strong> Эгер маалымат компоненттин ичинде тузүлбөсө жана parent'тан келсе → Props колдонуңуз. Эгер маалымат компоненттин ичинде тузүлсө жана өзгөрсө → State колдонуңуз.
+            </div>
+        </div>
+
+        <!-- Жыйынтык -->
+        <div class="section">
+            <h2>🎯 Жыйынтык</h2>
+            <div class="visual-diagram">
+                <div class="flow-box">
+                    <strong>Props</strong><br>
+                    Read-only<br>
+                    Parent → Child<br>
+                    Маалымат берүү
+                </div>
+            </div>
+            
+            <div class="props-types">
+                <div class="props-card">
+                    <h4>✅ Колдонууга ылайыктуу:</h4>
+                    <ul class="features">
+                        <li>Маалымат берүү</li>
+                        <li>Компоненттерди кайра колдонуу</li>
+                        <li>UI көрсөтүү</li>
+                        <li>Функцияларды берүү</li>
+                    </ul>
+                </div>
+                <div class="props-card">
+                    <h4>❌ Колдонууга ылайыктуу эмес:</h4>
+                    <ul class="features">
+                        <li>Өзгөрүлүүчү маалымат</li>
+                        <li>Компоненттин ички логикасы</li>
+                        <li>State менен алмаштыруу</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #4caf50; color: #666;">
+            <p><strong>React Props - Шпаргалка</strong></p>
+            <p>Жакшы окуу! 🚀</p>
+        </div>
+    </div>
+</body>
+</html>
+

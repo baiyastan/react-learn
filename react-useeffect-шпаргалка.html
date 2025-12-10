@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React useEffect (Deep) - Шпаргалка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #9c27b0 0%, #673ab7 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #9c27b0;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #9c27b0;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #673ab7;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #9c27b0;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #e1bee715 0%, #ce93d815 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #9c27b0;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #9c27b0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            color: #9c27b0;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: #f8f8f2;
+            white-space: pre;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .code-block .comment {
+            color: #75715e;
+        }
+
+        .code-block .keyword {
+            color: #f92672;
+        }
+
+        .code-block .string {
+            color: #e6db74;
+        }
+
+        .code-block .function {
+            color: #a6e22e;
+        }
+
+        .code-block .number {
+            color: #ae81ff;
+        }
+
+        .code-block .import {
+            color: #66d9ef;
+        }
+
+        .example-box {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .example-box h4 {
+            color: #7b1fa2;
+            margin-bottom: 10px;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .visual-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .flow-box {
+            background: #9c27b0;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 10px;
+            font-weight: bold;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: #9c27b0;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .useeffect-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .useeffect-card {
+            background: white;
+            border: 2px solid #9c27b0;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .useeffect-card h4 {
+            color: #9c27b0;
+            margin-bottom: 10px;
+        }
+
+        .lifecycle {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .lifecycle-step {
+            padding: 15px;
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .lifecycle-step::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: -15px;
+            top: 15px;
+            background: #9c27b0;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .lifecycle-container {
+            counter-reset: step-counter;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-item {
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .comparison-item.correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+
+        .comparison-item.incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+
+        .comparison-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .correct h4 {
+            color: #28a745;
+        }
+
+        .incorrect h4 {
+            color: #dc3545;
+        }
+
+        .dependency-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .dependency-table th {
+            background: linear-gradient(135deg, #9c27b0 0%, #673ab7 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .dependency-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .dependency-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            .visual-diagram {
+                flex-direction: column;
+            }
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+            .useeffect-types {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚛️ React useEffect (Deep)</h1>
+        <div class="intro">
+            <p><strong>Деталдуу шпаргалка студенттер үчүн</strong></p>
+            <p><strong>useEffect</strong> - бул React Hook'у, ал компоненттин "side effects" (жаны эффекттери) менен иштөөгө жардам берет. API чакыруулары, таймерлер, DOM манипуляциялары ж.б.</p>
+        </div>
+
+        <!-- useEffect деген эмне? -->
+        <div class="section">
+            <h2>🎯 useEffect деген эмне?</h2>
+            <div class="card">
+                <div class="card-title">Аныктама</div>
+                <p><strong>useEffect</strong> - бул React Hook'у, компонент рендерленгенден кийин айрым иштерди аткарууга мүмкүндүк берет.</p>
+                
+                <div class="visual-diagram">
+                    <div class="flow-box">Компонент<br>Рендер</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">useEffect<br>Аткарылат</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">Side Effect<br>(API, Timer, ж.б.)</div>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <h3>useEffect'тин негизги өзгөчөлүктөрү:</h3>
+                <ul class="features">
+                    <li><strong>Side Effects менен иштейт</strong> - API, таймерлер, DOM манипуляциялары</li>
+                    <li><strong>Рендерден кийин аткарылат</strong> - Компонент рендерленгенден кийин иштейт</li>
+                    <li><strong>Cleanup функциясы</strong> - Компонент жок болгондо тазалоо</li>
+                    <li><strong>Dependencies</strong> - Кайсы маанилерге байланыштуу иштеши</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Негизги синтаксис -->
+        <div class="section">
+            <h2>📝 useEffect Синтаксиси</h2>
+            <div class="example-box">
+                <h4>Негизги форматы</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useEffect } <span class="keyword">from</span> <span class="string">'react'</span>;
+
+<span class="function">useEffect</span>(() => {
+    <span class="comment">// Эффект коду</span>
+    
+    <span class="comment">// Cleanup функциясы (опционально)</span>
+    <span class="keyword">return</span> () => {
+        <span class="comment">// Тазалоо коду</span>
+    };
+}, [dependencies]); <span class="comment">// Dependency массив (опционально)</span></code>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>ℹ️ Түшүндүрмө:</strong><br>
+                - <span class="highlight">Effect функция</span> - Аткарылуучу код<br>
+                - <span class="highlight">Dependencies массив</span> - Кайсы маанилер өзгөргөндө кайра аткарылуусу<br>
+                - <span class="highlight">Cleanup функция</span> - Компонент жок болгондо же кайра аткарылганда тазалоо
+            </div>
+        </div>
+
+        <!-- useEffect түрлөрү -->
+        <div class="section">
+            <h2>🔧 useEffect Түрлөрү</h2>
+            
+            <h3>1. Эч кандай dependencies жок (Ар дайым аткарылат)</h3>
+            <div class="example-box">
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Component</span>() {
+    <span class="function">useEffect</span>(() => {
+        <span class="comment">// Ар дайым рендерден кийин аткарылат</span>
+        console.<span class="function">log</span>(<span class="string">'Рендерленди!'</span>);
+    }); <span class="comment">// Dependency массив жок!</span>
+    
+    <span class="keyword">return</span> &lt;div&gt;...&lt;/div&gt;;
+}</code>
+                </div>
+                <div class="warning-box">
+                    <strong>⚠️ Кеңеш:</strong> Бул форманы көп колдонбоңуз! Ал чексиз рендер циклдерине алып келиши мүмкүн.
+                </div>
+            </div>
+
+            <h3>2. Бош dependency массив (Бир жолу гана)</h3>
+            <div class="example-box">
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Component</span>() {
+    <span class="function">useEffect</span>(() => {
+        <span class="comment">// Бир жолу гана - компонент түзүлгөндө</span>
+        console.<span class="function">log</span>(<span class="string">'Компонент түзүлдү!'</span>);
+        
+        <span class="comment">// API чакыруу</span>
+        <span class="function">fetch</span>(<span class="string">'/api/data'</span>)
+            .then(res => res.json())
+            .then(data => console.<span class="function">log</span>(data));
+    }, []); <span class="comment">// Бош массив - бир жолу гана</span>
+    
+    <span class="keyword">return</span> &lt;div&gt;...&lt;/div&gt;;
+}</code>
+                </div>
+                <div class="tip-box">
+                    <strong>💡 Колдонуу:</strong> API чакыруулары, баштапкы маалыматтарды жүктөө, инициализация үчүн.
+                </div>
+            </div>
+
+            <h3>3. Dependencies менен (Өзгөрүүлөргө байланыштуу)</h3>
+            <div class="example-box">
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Component</span>() {
+    <span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="number">0</span>);
+    <span class="keyword">const</span> [name, setName] = <span class="function">useState</span>(<span class="string">''</span>);
+    
+    <span class="function">useEffect</span>(() => {
+        <span class="comment">// Сан өзгөргөндө гана аткарылат</span>
+        console.<span class="function">log</span>(<span class="string">`Сан өзгөрдү: ${count}`</span>);
+    }, [count]); <span class="comment">// Сан dependency</span>
+    
+    <span class="function">useEffect</span>(() => {
+        <span class="comment">// Сан же аты өзгөргөндө аткарылат</span>
+        console.<span class="function">log</span>(<span class="string">`Өзгөрдү: ${count}, ${name}`</span>);
+    }, [count, name]); <span class="comment">// Көп dependencies</span>
+    
+    <span class="keyword">return</span> &lt;div&gt;...&lt;/div&gt;;
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cleanup функциясы -->
+        <div class="section">
+            <h2>🧹 Cleanup функциясы</h2>
+            <div class="card">
+                <div class="card-title">Cleanup деген эмне?</div>
+                <p>Cleanup функциясы - бул useEffect'тин ичиндеги <code>return</code> функциясы. Ал компонент жок болгондо же effect кайра аткарылганда чакырылат.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал 1: Таймер менен Cleanup</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Counter</span>() {
+    <span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="number">0</span>);
+    
+    <span class="function">useEffect</span>(() => {
+        <span class="comment">// Таймер түзүлүү</span>
+        <span class="keyword">const</span> timer = <span class="function">setInterval</span>(() => {
+            <span class="function">setCount</span>(prevCount => prevCount + <span class="number">1</span>);
+        }, <span class="number">1000</span>);
+        
+        <span class="comment">// Cleanup - таймерди жок кылуу</span>
+        <span class="keyword">return</span> () => {
+            <span class="function">clearInterval</span>(timer);
+        };
+    }, []); <span class="comment">// Бир жолу гана</span>
+    
+    <span class="keyword">return</span> &lt;div&gt;{count}&lt;/div&gt;;
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал 2: Event Listener менен Cleanup</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Component</span>() {
+    <span class="function">useEffect</span>(() => {
+        <span class="comment">// Event listener кошуу</span>
+        <span class="keyword">const</span> handleKeyDown = (e) => {
+            console.<span class="function">log</span>(<span class="string">'Басылды!'</span>, e.key);
+        };
+        
+        window.<span class="function">addEventListener</span>(<span class="string">'keydown'</span>, handleKeyDown);
+        
+        <span class="comment">// Cleanup - event listener'ди жок кылуу</span>
+        <span class="keyword">return</span> () => {
+            window.<span class="function">removeEventListener</span>(<span class="string">'keydown'</span>, handleKeyDown);
+        };
+    }, []);
+    
+    <span class="keyword">return</span> &lt;div&gt;...&lt;/div&gt;;
+}</code>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>ℹ️ Cleanup качан аткарылат?</strong><br>
+                1. Компонент жок болгондо (unmount)<br>
+                2. Effect кайра аткарылганда (dependencies өзгөргөндө)
+            </div>
+        </div>
+
+        <!-- Dependency массив -->
+        <div class="section">
+            <h2>📋 Dependency Массив</h2>
+            <table class="dependency-table">
+                <thead>
+                    <tr>
+                        <th>Dependency Массив</th>
+                        <th>Эффект качан аткарылат?</th>
+                        <th>Колдонуу</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>useEffect(() => {}, [])</code></td>
+                        <td>Бир жолу гана - компонент түзүлгөндө</td>
+                        <td>API чакыруу, баштапкы маалымат</td>
+                    </tr>
+                    <tr>
+                        <td><code>useEffect(() => {}, [count])</code></td>
+                        <td>Сан өзгөргөндө</td>
+                        <td>Маалыматты фильтрлөө, эсептөө</td>
+                    </tr>
+                    <tr>
+                        <td><code>useEffect(() => {}, [count, name])</code></td>
+                        <td>Сан же аты өзгөргөндө</td>
+                        <td>Көп маанилерге байланыштуу</td>
+                    </tr>
+                    <tr>
+                        <td><code>useEffect(() => {})</code></td>
+                        <td>Ар дайым - ар бир рендерден кийин</td>
+                        <td>⚠️ Көп колдонбоңуз!</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <strong>⚠️ Маанилүү эрежелер:</strong><br>
+                1. <strong>Бардык dependencies'ти кошуңуз</strong> - Effect ичинде колдонулган бардык props жана state<br>
+                2. <strong>Функцияларды dependency катары кошбоңуз</strong> - useCallback колдонуңуз<br>
+                3. <strong>Объекттерди/массивдерди туздөн-түз кошбоңуз</strong> - Алар ар дайым жаңы болот
+            </div>
+        </div>
+
+        <!-- Практикалык мисалдар -->
+        <div class="section">
+            <h2>💼 Практикалык Мисалдар</h2>
+
+            <div class="example-box">
+                <h4>Мисал 1: API чакыруу</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">UserList</span>() {
+    <span class="keyword">const</span> [users, setUsers] = <span class="function">useState</span>([]);
+    <span class="keyword">const</span> [loading, setLoading] = <span class="function">useState</span>(<span class="keyword">true</span>);
+    
+    <span class="function">useEffect</span>(() => {
+        <span class="comment">// API чакыруу</span>
+        <span class="function">fetch</span>(<span class="string">'/api/users'</span>)
+            .then(res => res.json())
+            .then(data => {
+                <span class="function">setUsers</span>(data);
+                <span class="function">setLoading</span>(<span class="keyword">false</span>);
+            })
+            .catch(error => {
+                console.<span class="function">error</span>(error);
+                <span class="function">setLoading</span>(<span class="keyword">false</span>);
+            });
+    }, []); <span class="comment">// Бир жолу гана</span>
+    
+    <span class="keyword">if</span> (loading) <span class="keyword">return</span> &lt;div&gt;<span class="string">Жүктөлүүдө...</span>&lt;/div&gt;;
+    
+    <span class="keyword">return</span> (
+        &lt;ul&gt;
+            {users.<span class="function">map</span>(user => (
+                &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал 2: LocalStorage менен иштөө</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Counter</span>() {
+    <span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(() => {
+        <span class="comment">// Баштапкы маани - localStorage'дан</span>
+        <span class="keyword">const</span> saved = localStorage.<span class="function">getItem</span>(<span class="string">'count'</span>);
+        <span class="keyword">return</span> saved ? <span class="function">parseInt</span>(saved) : <span class="number">0</span>;
+    });
+    
+    <span class="comment">// Сан өзгөргөндө localStorage'га сактоо</span>
+    <span class="function">useEffect</span>(() => {
+        localStorage.<span class="function">setItem</span>(<span class="string">'count'</span>, count.<span class="function">toString</span>());
+    }, [count]); <span class="comment">// Сан dependency</span>
+    
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;p&gt;{count}&lt;/p&gt;
+            &lt;button onClick={() => <span class="function">setCount</span>(count + <span class="number">1</span>)}&gt;
+                Кош
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал 3: Таймер менен Cleanup</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Timer</span>() {
+    <span class="keyword">const</span> [seconds, setSeconds] = <span class="function">useState</span>(<span class="number">0</span>);
+    <span class="keyword">const</span> [active, setActive] = <span class="function">useState</span>(<span class="keyword">false</span>);
+    
+    <span class="function">useEffect</span>(() => {
+        <span class="keyword">if</span> (!active) <span class="keyword">return</span>; <span class="comment">// Эгерде активдүү эмес болсо, таймер түзбө</span>
+        
+        <span class="keyword">const</span> timer = <span class="function">setInterval</span>(() => {
+            <span class="function">setSeconds</span>(prevSeconds => prevSeconds + <span class="number">1</span>);
+        }, <span class="number">1000</span>);
+        
+        <span class="comment">// Cleanup</span>
+        <span class="keyword">return</span> () => <span class="function">clearInterval</span>(timer);
+    }, [active]); <span class="comment">// Активдүүлүк dependency</span>
+    
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;p&gt;{seconds} секунда&lt;/p&gt;
+            &lt;button onClick={() => <span class="function">setActive</span>(!active)}&gt;
+                {active ? <span class="string">'Токтотуу'</span> : <span class="string">'Баштоо'</span>}
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал 4: Event Listener</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">MousePosition</span>() {
+    <span class="keyword">const</span> [position, setPosition] = <span class="function">useState</span>({ x: <span class="number">0</span>, y: <span class="number">0</span> });
+    
+    <span class="function">useEffect</span>(() => {
+        <span class="keyword">const</span> handleMouseMove = (e) => {
+            <span class="function">setPosition</span>({
+                x: e.clientX,
+                y: e.clientY
+            });
+        };
+        
+        window.<span class="function">addEventListener</span>(<span class="string">'mousemove'</span>, handleMouseMove);
+        
+        <span class="comment">// Cleanup</span>
+        <span class="keyword">return</span> () => {
+            window.<span class="function">removeEventListener</span>(<span class="string">'mousemove'</span>, handleMouseMove);
+        };
+    }, []); <span class="comment">// Бир жолу гана</span>
+    
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            X: {position.x}, Y: {position.y}
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>Мисал 5: Dependency менен иштөө</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Search</span>() {
+    <span class="keyword">const</span> [searchText, setSearchText] = <span class="function">useState</span>(<span class="string">''</span>);
+    <span class="keyword">const</span> [results, setResults] = <span class="function">useState</span>([]);
+    
+    <span class="function">useEffect</span>(() => {
+        <span class="keyword">if</span> (!searchText) {
+            <span class="function">setResults</span>([]);
+            <span class="keyword">return</span>;
+        }
+        
+        <span class="comment">// API чакыруу - издөө тексти өзгөргөндө</span>
+        <span class="function">fetch</span>(<span class="string">`/api/search?q=${searchText}`</span>)
+            .then(res => res.json())
+            .then(data => <span class="function">setResults</span>(data));
+    }, [searchText]); <span class="comment">// Издөө тексти dependency</span>
+    
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;input 
+                value={searchText}
+                onChange={(e) => <span class="function">setSearchText</span>(e.target.value)}
+            /&gt;
+            {results.<span class="function">map</span>(item => (
+                &lt;div key={item.id}&gt;{item.name}&lt;/div&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Туура жана туура эмес колдонуу -->
+        <div class="section">
+            <h2>✅ Туура жана ❌ Туура эмес колдонуу</h2>
+            <div class="comparison">
+                <div class="comparison-item correct">
+                    <h4>✅ Туура</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code><span class="comment">// Dependency кошуу</span>
+<span class="function">useEffect</span>(() => {
+    console.<span class="function">log</span>(сан);
+}, [сан]);
+
+<span class="comment">// Cleanup</span>
+<span class="function">useEffect</span>(() => {
+    <span class="keyword">const</span> таймер = <span class="function">setInterval</span>(...);
+    <span class="keyword">return</span> () => <span class="function">clearInterval</span>(таймер);
+}, []);</code>
+                    </div>
+                </div>
+
+                <div class="comparison-item incorrect">
+                    <h4>❌ Туура эмес</h4>
+                    <div class="code-block" style="font-size: 0.85em;">
+<code><span class="comment">// Dependency жок - эскертүү көрсөтөт</span>
+<span class="function">useEffect</span>(() => {
+    console.<span class="function">log</span>(count); <span class="comment">// ❌ Count dependency жок!</span>
+});
+
+<span class="comment">// Cleanup жок - memory leak</span>
+<span class="function">useEffect</span>(() => {
+    <span class="function">setInterval</span>(...); <span class="comment">// ❌ Cleanup жок!</span>
+}, []);</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Жалпы каталар:</strong><br>
+                1. <strong>Dependencies'ти унутту</strong> - Бардык колдонулган маанилерди кошуңуз<br>
+                2. <strong>Cleanup'ту унутту</strong> - Таймерлер, event listener'лер үчүн cleanup керек<br>
+                3. <strong>Чексиз циклдер</strong> - State'ти өзгөртүп, dependency катары кошуу
+            </div>
+        </div>
+
+        <!-- Кеңештер -->
+        <div class="section">
+            <h2>💡 Кеңештер</h2>
+            <div class="success-box">
+                <h3>useEffect колдонуунун эрежелери:</h3>
+                <ul class="features">
+                    <li><strong>Бардык dependencies'ти кошуңуз</strong> - Effect ичинде колдонулган бардык props жана state</li>
+                    <li><strong>Cleanup'ту унутпаңыз</strong> - Таймерлер, event listener'лер, subscription'дар үчүн</li>
+                    <li><strong>Бош массивди колдонуңуз</strong> - Бир жолу гана аткарылуучу эффекттер үчүн</li>
+                    <li><strong>useEffect'ти бөлүңүз</strong> - Ар кандай максат үчүн айрым useEffect</li>
+                    <li><strong>Чексиз циклдерден коркуңуз</strong> - State'ти өзгөртүүдө этият болуңуз</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎯 Жалпы эреже:</strong><br>
+                - <strong>API чакыруулары</strong> → Бош массив [] (бир жолу)<br>
+                - <strong>State өзгөрүүлөрүнө реакция</strong> → Dependencies кошуңуз<br>
+                - <strong>Таймерлер, Event listener'лер</strong> → Cleanup керек<br>
+                - <strong>LocalStorage/SessionStorage</strong> → Dependencies менен
+            </div>
+        </div>
+
+        <!-- useEffect Lifecycle -->
+        <div class="section">
+            <h2>🔄 useEffect Lifecycle</h2>
+            <div class="lifecycle-container">
+                <div class="lifecycle">
+                    <div class="lifecycle-step">
+                        <h4>1. Компонент рендерленет</h4>
+                        <p>Компонент биринчи жолу же кайра рендерленет</p>
+                    </div>
+
+                    <div class="lifecycle-step">
+                        <h4>2. useEffect аткарылат</h4>
+                        <p>Эгерде dependencies өзгөрсө же биринчи жолу болсо, effect аткарылат</p>
+                    </div>
+
+                    <div class="lifecycle-step">
+                        <h4>3. Side Effect иштейт</h4>
+                        <p>API чакыруу, таймер, event listener ж.б.</p>
+                    </div>
+
+                    <div class="lifecycle-step">
+                        <h4>4. Cleanup (эгерде бар болсо)</h4>
+                        <p>Компонент жок болгондо же effect кайра аткарылганда, эски cleanup чакырылат</p>
+                    </div>
+
+                    <div class="lifecycle-step">
+                        <h4>5. Жаңы Effect аткарылат</h4>
+                        <p>Жаңы effect коду аткарылат (эгерде dependencies өзгөрсө)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Жыйынтык -->
+        <div class="section">
+            <h2>🎯 Жыйынтык</h2>
+            <div class="visual-diagram">
+                <div class="flow-box">
+                    <strong>useEffect</strong><br>
+                    Side Effects<br>
+                    Dependencies<br>
+                    Cleanup<br>
+                    Lifecycle
+                </div>
+            </div>
+            
+            <div class="useeffect-types">
+                <div class="useeffect-card">
+                    <h4>✅ Колдонууга ылайыктуу:</h4>
+                    <ul class="features">
+                        <li>API чакыруулары</li>
+                        <li>Таймерлер</li>
+                        <li>Event listener'лер</li>
+                        <li>LocalStorage</li>
+                        <li>Subscription'дар</li>
+                    </ul>
+                </div>
+                <div class="useeffect-card">
+                    <h4>❌ Колдонууга ылайыктуу эмес:</h4>
+                    <ul class="features">
+                        <li>Event handler'лер</li>
+                        <li>State өзгөртүү (кээ бир учурларда)</li>
+                        <li>Рендер логикасы</li>
+                        <li>Чексиз циклдер</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #9c27b0; color: #666;">
+            <p><strong>React useEffect (Deep) - Шпаргалка</strong></p>
+            <p>Жакшы окуу! 🚀</p>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Hook Form - Шпаргалка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        h4 {
+            color: #667eea;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #e0e7ff15 0%, #c7d2fe15 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            white-space: pre;
+            display: block;
+        }
+
+        .keyword {
+            color: #c792ea;
+        }
+
+        .string {
+            color: #c3e88d;
+        }
+
+        .function {
+            color: #82aaff;
+        }
+
+        .comment {
+            color: #546e7a;
+            font-style: italic;
+        }
+
+        .number {
+            color: #f78c6c;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .file-structure {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 15px 0;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .folder {
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .file {
+            color: #2196f3;
+        }
+
+        .visual-diagram {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+        }
+
+        .flow-box {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        .flow-arrow {
+            display: inline-block;
+            font-size: 2em;
+            color: #667eea;
+            margin: 0 10px;
+        }
+
+        .step-by-step {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .visual-explanation {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 React Hook Form</h1>
+        <div class="intro">
+            <p><strong>Деталдуу шпаргалка студенттер үчүн</strong></p>
+            <p><strong>React Hook Form</strong> - бул формалар менен иштөө үчүн күчтүү жана жөнөкөй библиотека. Аны менен формаларды тез жана оңой түзө аласыз.</p>
+        </div>
+
+        <!-- React Hook Form деген эмне? -->
+        <div class="section">
+            <h2>🎯 React Hook Form деген эмне?</h2>
+            <div class="card">
+                <div class="card-title">Аныктама</div>
+                <p><strong>React Hook Form</strong> - бул формалар менен иштөө үчүн React библиотекасы. Аны менен формаларды тез түзө аласыз, валидацияны оңой кыла аласыз жана performance жакшы болот.</p>
+            </div>
+
+            <div class="success-box">
+                <h3>React Hook Form'дун артыкчылыктары:</h3>
+                <ul class="features">
+                    <li><strong>Жөнөкөй</strong> - Колдонуу оңой</li>
+                    <li><strong>Тех</strong> - Performance жакшы (re-render аз)</li>
+                    <li><strong>Валидация</strong> - Валидация оңой</li>
+                    <li><strong>Кичине</strong> - Библиотека кичине (bundle size кичине)</li>
+                    <li><strong>TypeScript</strong> - TypeScript менен иштейт</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <strong>ℹ️ Орнотуу:</strong><br>
+                <code>npm install react-hook-form</code>
+            </div>
+        </div>
+
+        <!-- Негизги Hook'тор -->
+        <div class="section">
+            <h2>🎣 Негизги Hook'тор</h2>
+
+            <div class="example-box">
+                <h4>1. useForm() - Негизги Hook</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">MyForm</span>() {
+    <span class="keyword">const</span> { register, handleSubmit, formState: { errors } } = <span class="function">useForm</span>();
+    
+    <span class="keyword">const</span> <span class="function">onSubmit</span> = (data) => {
+        <span class="function">console</span>.<span class="function">log</span>(data);
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;form onSubmit={<span class="function">handleSubmit</span>(onSubmit)}&gt;
+            <span class="comment">// Формалар...</span>
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">useForm() кайтарат:</div>
+                <ul class="features">
+                    <li><strong>register</strong> - Input'торду регистрациялоо</li>
+                    <li><strong>handleSubmit</strong> - Форма submit кылуу</li>
+                    <li><strong>formState</strong> - Форманын абалы (errors, isValid, ж.б.)</li>
+                    <li><strong>watch</strong> - Input маанилерин көзөмөлдөө</li>
+                    <li><strong>setValue</strong> - Input маанисин өзгөртүү</li>
+                    <li><strong>reset</strong> - Форманы баштапкы абалга келтирүү</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Практикалык мисал 1: Жөнөкөй форма -->
+        <div class="section">
+            <h2>💼 Практикалык Мисал 1: Жөнөкөй форма</h2>
+
+            <div class="example-box">
+                <h4>1. Жөнөкөй форма (name, email)</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">SimpleForm</span>() {
+    <span class="keyword">const</span> { register, handleSubmit, formState: { errors } } = <span class="function">useForm</span>();
+    
+    <span class="keyword">const</span> <span class="function">onSubmit</span> = (data) => {
+        <span class="function">console</span>.<span class="function">log</span>(<span class="string">'Form data:'</span>, data);
+        <span class="comment">// { name: "John", email: "john@example.com" }</span>
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;form onSubmit={<span class="function">handleSubmit</span>(onSubmit)}&gt;
+            &lt;div&gt;
+                &lt;label&gt;Аты:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"text"</span>
+                    {...<span class="function">register</span>(<span class="string">"name"</span>)}
+                /&gt;
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Email:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"email"</span>
+                    {...<span class="function">register</span>(<span class="string">"email"</span>)}
+                /&gt;
+            &lt;/div&gt;
+            
+            &lt;button type=<span class="string">"submit"</span>&gt;Жөнөтүү&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+                <div class="visual-explanation">
+                    <h4>📌 Кантип иштейт?</h4>
+                    <p><strong>1.</strong> <code>register("name")</code> - Input'ту регистрациялайт</p>
+                    <p><strong>2.</strong> <code>handleSubmit(onSubmit)</code> - Submit кылынганда <code>onSubmit</code> функциясы чакырылат</p>
+                    <p><strong>3.</strong> <code>onSubmit</code> функциясына форма маанилери (data) берилет</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Валидация -->
+        <div class="section">
+            <h2>✅ Валидация</h2>
+
+            <div class="example-box">
+                <h4>1. Жөнөкөй валидация (required, minLength, pattern)</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">ValidatedForm</span>() {
+    <span class="keyword">const</span> { register, handleSubmit, formState: { errors } } = <span class="function">useForm</span>();
+    
+    <span class="keyword">const</span> <span class="function">onSubmit</span> = (data) => {
+        <span class="function">console</span>.<span class="function">log</span>(data);
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;form onSubmit={<span class="function">handleSubmit</span>(onSubmit)}&gt;
+            &lt;div&gt;
+                &lt;label&gt;Аты:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"text"</span>
+                    {...<span class="function">register</span>(<span class="string">"name"</span>, {
+                        required: <span class="string">"Аты талап кылынат"</span>,
+                        minLength: {
+                            value: <span class="number">3</span>,
+                            message: <span class="string">"Аты эң кеминде 3 символ болушу керек"</span>
+                        }
+                    })}
+                /&gt;
+                {errors.name && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.name.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Email:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"email"</span>
+                    {...<span class="function">register</span>(<span class="string">"email"</span>, {
+                        required: <span class="string">"Email талап кылынат"</span>,
+                        pattern: {
+                            value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                            message: <span class="string">"Туура эмес email формат"</span>
+                        }
+                    })}
+                /&gt;
+                {errors.email && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.email.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;button type=<span class="string">"submit"</span>&gt;Жөнөтүү&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. Валидация эрежелери</h4>
+                <div class="code-block">
+<code><span class="comment">// Валидация эрежелери:</span>
+<span class="function">register</span>(<span class="string">"fieldName"</span>, {
+    <span class="comment">// Маанилүү</span>
+    required: <span class="string">"Бул талаа талап кылынат"</span>,
+    
+    <span class="comment">// Минималдуу узундук</span>
+    minLength: {
+        value: <span class="number">5</span>,
+        message: <span class="string">"Эң кеминде 5 символ"</span>
+    },
+    
+    <span class="comment">// Максималдуу узундук</span>
+    maxLength: {
+        value: <span class="number">20</span>,
+        message: <span class="string">"Эң көп 20 символ"</span>
+    },
+    
+    <span class="comment">// Минималдуу маани (сандар үчүн)</span>
+    min: {
+        value: <span class="number">18</span>,
+        message: <span class="string">"Эң кеминде 18"</span>
+    },
+    
+    <span class="comment">// Максималдуу маани (сандар үчүн)</span>
+    max: {
+        value: <span class="number">100</span>,
+        message: <span class="string">"Эң көп 100"</span>
+    },
+    
+    <span class="comment">// Регулярдык туюнтма (pattern)</span>
+    pattern: {
+        value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+        message: <span class="string">"Туура эмес формат"</span>
+    },
+    
+    <span class="comment">// Кастом валидация функциясы</span>
+    validate: (value) => {
+        <span class="keyword">if</span> (value === <span class="string">"test"</span>) {
+            <span class="keyword">return</span> <span class="string">"test колдонууга болбойт"</span>;
+        }
+        <span class="keyword">return</span> <span class="keyword">true</span>;
+    }
+})</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Практикалык мисал 2: Көп input'тор менен форма -->
+        <div class="section">
+            <h2>💼 Практикалык Мисал 2: Көп input'тор менен форма</h2>
+
+            <div class="example-box">
+                <h4>1. Көп input'тор менен форма (text, email, password, number, checkbox, select)</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">ComplexForm</span>() {
+    <span class="keyword">const</span> { register, handleSubmit, formState: { errors } } = <span class="function">useForm</span>();
+    
+    <span class="keyword">const</span> <span class="function">onSubmit</span> = (data) => {
+        <span class="function">console</span>.<span class="function">log</span>(data);
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;form onSubmit={<span class="function">handleSubmit</span>(onSubmit)}&gt;
+            <span class="comment">// Text input</span>
+            &lt;div&gt;
+                &lt;label&gt;Аты:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"text"</span>
+                    {...<span class="function">register</span>(<span class="string">"name"</span>, { required: <span class="string">"Аты талап кылынат"</span> })}
+                /&gt;
+                {errors.name && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.name.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            <span class="comment">// Email input</span>
+            &lt;div&gt;
+                &lt;label&gt;Email:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"email"</span>
+                    {...<span class="function">register</span>(<span class="string">"email"</span>, { required: <span class="string">"Email талап кылынат"</span> })}
+                /&gt;
+                {errors.email && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.email.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            <span class="comment">// Password input</span>
+            &lt;div&gt;
+                &lt;label&gt;Пароль:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"password"</span>
+                    {...<span class="function">register</span>(<span class="string">"password"</span>, { 
+                        required: <span class="string">"Пароль талап кылынат"</span>,
+                        minLength: { value: <span class="number">6</span>, message: <span class="string">"Эң кеминде 6 символ"</span> }
+                    })}
+                /&gt;
+                {errors.password && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.password.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            <span class="comment">// Number input</span>
+            &lt;div&gt;
+                &lt;label&gt;Жаш:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"number"</span>
+                    {...<span class="function">register</span>(<span class="string">"age"</span>, { 
+                        required: <span class="string">"Жаш талап кылынат"</span>,
+                        min: { value: <span class="number">18</span>, message: <span class="string">"Эң кеминде 18"</span> }
+                    })}
+                /&gt;
+                {errors.age && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.age.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            <span class="comment">// Checkbox</span>
+            &lt;div&gt;
+                &lt;label&gt;
+                    &lt;input 
+                        type=<span class="string">"checkbox"</span>
+                        {...<span class="function">register</span>(<span class="string">"agree"</span>, { 
+                            required: <span class="string">"Макулдук талап кылынат"</span>
+                        })}
+                    /&gt;
+                    Макулмун
+                &lt;/label&gt;
+                {errors.agree && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.agree.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            <span class="comment">// Select</span>
+            &lt;div&gt;
+                &lt;label&gt;Өлкө:&lt;/label&gt;
+                &lt;select {...<span class="function">register</span>(<span class="string">"country"</span>, { required: <span class="string">"Өлкө талап кылынат"</span> })}&gt;
+                    &lt;option value=<span class="string">""</span>&gt;Тандаңыз&lt;/option&gt;
+                    &lt;option value=<span class="string">"kg"</span>&gt;Кыргызстан&lt;/option&gt;
+                    &lt;option value=<span class="string">"kz"</span>&gt;Казакстан&lt;/option&gt;
+                    &lt;option value=<span class="string">"uz"</span>&gt;Өзбекстан&lt;/option&gt;
+                &lt;/select&gt;
+                {errors.country && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.country.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            <span class="comment">// Radio buttons</span>
+            &lt;div&gt;
+                &lt;label&gt;Жынысы:&lt;/label&gt;
+                &lt;div&gt;
+                    &lt;label&gt;
+                        &lt;input 
+                            type=<span class="string">"radio"</span>
+                            value=<span class="string">"male"</span>
+                            {...<span class="function">register</span>(<span class="string">"gender"</span>, { required: <span class="string">"Жыныс талап кылынат"</span> })}
+                        /&gt;
+                        Эркек
+                    &lt;/label&gt;
+                    &lt;label&gt;
+                        &lt;input 
+                            type=<span class="string">"radio"</span>
+                            value=<span class="string">"female"</span>
+                            {...<span class="function">register</span>(<span class="string">"gender"</span>)}
+                        /&gt;
+                        Аял
+                    &lt;/label&gt;
+                &lt;/div&gt;
+                {errors.gender && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.gender.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;button type=<span class="string">"submit"</span>&gt;Жөнөтүү&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- watch - Input маанилерин көзөмөлдөө -->
+        <div class="section">
+            <h2>👁️ watch() - Input маанилерин көзөмөлдөө</h2>
+
+            <div class="example-box">
+                <h4>1. watch() колдонуу</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">WatchForm</span>() {
+    <span class="keyword">const</span> { register, watch } = <span class="function">useForm</span>();
+    
+    <span class="comment">// Бир input'ту көзөмөлдөө</span>
+    <span class="keyword">const</span> name = <span class="function">watch</span>(<span class="string">"name"</span>);
+    
+    <span class="comment">// Көп input'торду көзөмөлдөө</span>
+    <span class="keyword">const</span> watchedFields = <span class="function">watch</span>([<span class="string">"name"</span>, <span class="string">"email"</span>]);
+    
+    <span class="comment">// Бардык input'торду көзөмөлдөө</span>
+    <span class="keyword">const</span> allFields = <span class="function">watch</span>();
+    
+    <span class="keyword">return</span> (
+        &lt;form&gt;
+            &lt;div&gt;
+                &lt;label&gt;Аты:&lt;/label&gt;
+                &lt;input {...<span class="function">register</span>(<span class="string">"name"</span>)} /&gt;
+                {name && &lt;p&gt;Сиз жаздыңыз: <strong>{name}</strong>&lt;/p&gt;}
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Email:&lt;/label&gt;
+                &lt;input {...<span class="function">register</span>(<span class="string">"email"</span>)} /&gt;
+            &lt;/div&gt;
+            
+            <span class="comment">// Бардык маанилерди көрсөтүү</span>
+            &lt;pre&gt;{<span class="function">JSON</span>.<span class="function">stringify</span>(allFields, <span class="keyword">null</span>, <span class="number">2</span>)}&lt;/pre&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h4>2. watch() менен пароль текшерүү</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">PasswordForm</span>() {
+    <span class="keyword">const</span> { register, watch, formState: { errors } } = <span class="function">useForm</span>();
+    
+    <span class="comment">// Парольду көзөмөлдөө</span>
+    <span class="keyword">const</span> password = <span class="function">watch</span>(<span class="string">"password"</span>);
+    
+    <span class="keyword">return</span> (
+        &lt;form&gt;
+            &lt;div&gt;
+                &lt;label&gt;Пароль:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"password"</span>
+                    {...<span class="function">register</span>(<span class="string">"password"</span>, { 
+                        required: <span class="string">"Пароль талап кылынат"</span>,
+                        minLength: { value: <span class="number">6</span>, message: <span class="string">"Эң кеминде 6 символ"</span> }
+                    })}
+                /&gt;
+                {errors.password && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.password.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Парольду кайталаңыз:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"password"</span>
+                    {...<span class="function">register</span>(<span class="string">"confirmPassword"</span>, {
+                        required: <span class="string">"Парольду кайталаңыз"</span>,
+                        validate: (value) => 
+                            value === password || <span class="string">"Парольдор дал келбейт"</span>
+                    })}
+                /&gt;
+                {errors.confirmPassword && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.confirmPassword.message}&lt;/span&gt;}
+            &lt;/div&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- setValue - Input маанисин өзгөртүү -->
+        <div class="section">
+            <h2>✏️ setValue() - Input маанисин өзгөртүү</h2>
+
+            <div class="example-box">
+                <h4>1. setValue() колдонуу</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">SetValueForm</span>() {
+    <span class="keyword">const</span> { register, setValue, watch } = <span class="function">useForm</span>();
+    
+    <span class="keyword">const</span> <span class="function">handleFillForm</span> = () => {
+        <span class="function">setValue</span>(<span class="string">"name"</span>, <span class="string">"John"</span>);
+        <span class="function">setValue</span>(<span class="string">"email"</span>, <span class="string">"john@example.com"</span>);
+        <span class="function">setValue</span>(<span class="string">"age"</span>, <span class="number">25</span>);
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;form&gt;
+            &lt;button type=<span class="string">"button"</span> onClick={handleFillForm}&gt;
+                Форманы толтуруу
+            &lt;/button&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Аты:&lt;/label&gt;
+                &lt;input {...<span class="function">register</span>(<span class="string">"name"</span>)} /&gt;
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Email:&lt;/label&gt;
+                &lt;input {...<span class="function">register</span>(<span class="string">"email"</span>)} /&gt;
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Жаш:&lt;/label&gt;
+                &lt;input type=<span class="string">"number"</span> {...<span class="function">register</span>(<span class="string">"age"</span>)} /&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- reset - Форманы баштапкы абалга келтирүү -->
+        <div class="section">
+            <h2>🔄 reset() - Форманы баштапкы абалга келтирүү</h2>
+
+            <div class="example-box">
+                <h4>1. reset() колдонуу</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">ResetForm</span>() {
+    <span class="keyword">const</span> { register, handleSubmit, reset } = <span class="function">useForm</span>({
+        defaultValues: {
+            name: <span class="string">""</span>,
+            email: <span class="string">""</span>
+        }
+    });
+    
+    <span class="keyword">const</span> <span class="function">onSubmit</span> = (data) => {
+        <span class="function">console</span>.<span class="function">log</span>(data);
+        <span class="comment">// Submit кылынгандан кийин форманы тазалоо</span>
+        <span class="function">reset</span>();
+    };
+    
+    <span class="keyword">const</span> <span class="function">handleReset</span> = () => {
+        <span class="function">reset</span>();
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;form onSubmit={<span class="function">handleSubmit</span>(onSubmit)}&gt;
+            &lt;div&gt;
+                &lt;label&gt;Аты:&lt;/label&gt;
+                &lt;input {...<span class="function">register</span>(<span class="string">"name"</span>)} /&gt;
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Email:&lt;/label&gt;
+                &lt;input {...<span class="function">register</span>(<span class="string">"email"</span>)} /&gt;
+            &lt;/div&gt;
+            
+            &lt;button type=<span class="string">"submit"</span>&gt;Жөнөтүү&lt;/button&gt;
+            &lt;button type=<span class="string">"button"</span> onClick={handleReset}&gt;Тазалоо&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- defaultValues - Баштапкы маанилер -->
+        <div class="section">
+            <h2>📋 defaultValues - Баштапкы маанилер</h2>
+
+            <div class="example-box">
+                <h4>1. defaultValues колдонуу</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">DefaultValuesForm</span>() {
+    <span class="keyword">const</span> { register, handleSubmit } = <span class="function">useForm</span>({
+        defaultValues: {
+            name: <span class="string">"John"</span>,
+            email: <span class="string">"john@example.com"</span>,
+            age: <span class="number">25</span>,
+            country: <span class="string">"kg"</span>,
+            agree: <span class="keyword">true</span>
+        }
+    });
+    
+    <span class="keyword">const</span> <span class="function">onSubmit</span> = (data) => {
+        <span class="function">console</span>.<span class="function">log</span>(data);
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;form onSubmit={<span class="function">handleSubmit</span>(onSubmit)}&gt;
+            &lt;div&gt;
+                &lt;label&gt;Аты:&lt;/label&gt;
+                &lt;input {...<span class="function">register</span>(<span class="string">"name"</span>)} /&gt;
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Email:&lt;/label&gt;
+                &lt;input {...<span class="function">register</span>(<span class="string">"email"</span>)} /&gt;
+            &lt;/div&gt;
+            
+            &lt;button type=<span class="string">"submit"</span>&gt;Жөнөтүү&lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Практикалык мисал 3: Толук форма -->
+        <div class="section">
+            <h2>💼 Практикалык Мисал 3: Толук форма (Регистрация)</h2>
+
+            <div class="example-box">
+                <h4>1. Регистрация формасы</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">RegistrationForm</span>() {
+    <span class="keyword">const</span> { 
+        register, 
+        handleSubmit, 
+        watch, 
+        reset,
+        formState: { errors, isValid } 
+    } = <span class="function">useForm</span>({
+        defaultValues: {
+            name: <span class="string">""</span>,
+            email: <span class="string">""</span>,
+            password: <span class="string">""</span>,
+            confirmPassword: <span class="string">""</span>,
+            age: <span class="number">18</span>,
+            country: <span class="string">""</span>,
+            agree: <span class="keyword">false</span>
+        }
+    });
+    
+    <span class="keyword">const</span> password = <span class="function">watch</span>(<span class="string">"password"</span>);
+    
+    <span class="keyword">const</span> <span class="function">onSubmit</span> = (data) => {
+        <span class="function">console</span>.<span class="function">log</span>(<span class="string">'Registration data:'</span>, data);
+        <span class="comment">// API'ге жөнөтүү</span>
+        <span class="function">alert</span>(<span class="string">'Сиз ийгиликтүү катталдыңыз!'</span>);
+        <span class="function">reset</span>();
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;form onSubmit={<span class="function">handleSubmit</span>(onSubmit)}&gt;
+            &lt;h2&gt;Регистрация&lt;/h2&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Аты:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"text"</span>
+                    {...<span class="function">register</span>(<span class="string">"name"</span>, {
+                        required: <span class="string">"Аты талап кылынат"</span>,
+                        minLength: { value: <span class="number">3</span>, message: <span class="string">"Эң кеминде 3 символ"</span> }
+                    })}
+                /&gt;
+                {errors.name && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.name.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Email:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"email"</span>
+                    {...<span class="function">register</span>(<span class="string">"email"</span>, {
+                        required: <span class="string">"Email талап кылынат"</span>,
+                        pattern: {
+                            value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                            message: <span class="string">"Туура эмес email формат"</span>
+                        }
+                    })}
+                /&gt;
+                {errors.email && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.email.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Пароль:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"password"</span>
+                    {...<span class="function">register</span>(<span class="string">"password"</span>, {
+                        required: <span class="string">"Пароль талап кылынат"</span>,
+                        minLength: { value: <span class="number">6</span>, message: <span class="string">"Эң кеминде 6 символ"</span> }
+                    })}
+                /&gt;
+                {errors.password && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.password.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Парольду кайталаңыз:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"password"</span>
+                    {...<span class="function">register</span>(<span class="string">"confirmPassword"</span>, {
+                        required: <span class="string">"Парольду кайталаңыз"</span>,
+                        validate: (value) => 
+                            value === password || <span class="string">"Парольдор дал келбейт"</span>
+                    })}
+                /&gt;
+                {errors.confirmPassword && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.confirmPassword.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Жаш:&lt;/label&gt;
+                &lt;input 
+                    type=<span class="string">"number"</span>
+                    {...<span class="function">register</span>(<span class="string">"age"</span>, {
+                        required: <span class="string">"Жаш талап кылынат"</span>,
+                        min: { value: <span class="number">18</span>, message: <span class="string">"Эң кеминде 18"</span> },
+                        max: { value: <span class="number">100</span>, message: <span class="string">"Эң көп 100"</span> }
+                    })}
+                /&gt;
+                {errors.age && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.age.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;Өлкө:&lt;/label&gt;
+                &lt;select {...<span class="function">register</span>(<span class="string">"country"</span>, { required: <span class="string">"Өлкө талап кылынат"</span> })}&gt;
+                    &lt;option value=<span class="string">""</span>&gt;Тандаңыз&lt;/option&gt;
+                    &lt;option value=<span class="string">"kg"</span>&gt;Кыргызстан&lt;/option&gt;
+                    &lt;option value=<span class="string">"kz"</span>&gt;Казакстан&lt;/option&gt;
+                    &lt;option value=<span class="string">"uz"</span>&gt;Өзбекстан&lt;/option&gt;
+                &lt;/select&gt;
+                {errors.country && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.country.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;div&gt;
+                &lt;label&gt;
+                    &lt;input 
+                        type=<span class="string">"checkbox"</span>
+                        {...<span class="function">register</span>(<span class="string">"agree"</span>, { 
+                            required: <span class="string">"Макулдук талап кылынат"</span>
+                        })}
+                    /&gt;
+                    Макулмун
+                &lt;/label&gt;
+                {errors.agree && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;{errors.agree.message}&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            &lt;button type=<span class="string">"submit"</span> disabled={!isValid}&gt;
+                Катталуу
+            &lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- formState - Форманын абалы -->
+        <div class="section">
+            <h2>📊 formState - Форманын абалы</h2>
+
+            <div class="example-box">
+                <h4>1. formState колдонуу</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useForm } <span class="keyword">from</span> <span class="string">'react-hook-form'</span>;
+
+<span class="keyword">function</span> <span class="function">FormStateExample</span>() {
+    <span class="keyword">const</span> { register, handleSubmit, formState } = <span class="function">useForm</span>();
+    
+    <span class="keyword">const</span> { 
+        errors,        <span class="comment">// Валидация каталары</span>
+        isValid,       <span class="comment">// Форма туурабы?</span>
+        isDirty,       <span class="comment">// Форма өзгөртүлдүбү?</span>
+        isSubmitting,  <span class="comment">// Submit кылынуудабы?</span>
+        touchedFields, <span class="comment">// Кайсы талаалар тийилди?</span>
+        dirtyFields    <span class="comment">// Кайсы талаалар өзгөртүлдү?</span>
+    } = formState;
+    
+    <span class="keyword">const</span> <span class="function">onSubmit</span> = <span class="keyword">async</span> (data) => {
+        <span class="comment">// API'ге жөнөтүү</span>
+        <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'/api/submit'</span>, {
+            method: <span class="string">'POST'</span>,
+            body: <span class="function">JSON</span>.<span class="function">stringify</span>(data)
+        });
+    };
+    
+    <span class="keyword">return</span> (
+        &lt;form onSubmit={<span class="function">handleSubmit</span>(onSubmit)}&gt;
+            &lt;div&gt;
+                &lt;label&gt;Аты:&lt;/label&gt;
+                &lt;input {...<span class="function">register</span>(<span class="string">"name"</span>, { required: <span class="keyword">true</span> })} /&gt;
+                {errors.name && &lt;span style={{ color: <span class="string">'red'</span> }}&gt;Аты талап кылынат&lt;/span&gt;}
+            &lt;/div&gt;
+            
+            <span class="comment">// Форманын абалын көрсөтүү</span>
+            &lt;div&gt;
+                &lt;p&gt;Форма туура: {isValid ? <span class="string">"Ооба"</span> : <span class="string">"Жок"</span>}&lt;/p&gt;
+                &lt;p&gt;Форма өзгөртүлдү: {isDirty ? <span class="string">"Ооба"</span> : <span class="string">"Жок"</span>}&lt;/p&gt;
+                &lt;p&gt;Submit кылынууда: {isSubmitting ? <span class="string">"Ооба"</span> : <span class="string">"Жок"</span>}&lt;/p&gt;
+            &lt;/div&gt;
+            
+            &lt;button type=<span class="string">"submit"</span> disabled={isSubmitting}&gt;
+                {isSubmitting ? <span class="string">"Жөнөтүлүүдө..."</span> : <span class="string">"Жөнөтүү"</span>}
+            &lt;/button&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кеңештер -->
+        <div class="section">
+            <h2>💡 Кеңештер</h2>
+            <div class="success-box">
+                <h3>React Hook Form колдонуунун эрежелери:</h3>
+                <ul class="features">
+                    <li><strong>register() колдонуу</strong> - Бардык input'торду register() менен регистрациялоо</li>
+                    <li><strong>handleSubmit() колдонуу</strong> - Submit кылуу үчүн handleSubmit() колдонуу</li>
+                    <li><strong>Валидация</strong> - Валидация эрежелерин register() ичинде берүү</li>
+                    <li><strong>errors көрсөтүү</strong> - Валидация каталарын көрсөтүү</li>
+                    <li><strong>defaultValues</strong> - Баштапкы маанилерди useForm() ичинде берүү</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎯 Жалпы эреже:</strong><br>
+                - <strong>register()</strong> → Input'торду регистрациялоо<br>
+                - <strong>handleSubmit()</strong> → Submit кылуу<br>
+                - <strong>errors</strong> → Валидация каталарын көрсөтүү<br>
+                - <strong>watch()</strong> → Input маанилерин көзөмөлдөө<br>
+                - <strong>setValue()</strong> → Input маанисин өзгөртүү<br>
+                - <strong>reset()</strong> → Форманы тазалоо
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Жалпы каталар:</strong><br>
+                1. <strong>register() унутулуп калды</strong> - Input'тор register() менен регистрацияланбаса, маанилер алынбайт!<br>
+                2. <strong>handleSubmit() колдонулбады</strong> - Submit кылуу үчүн handleSubmit() колдонуу керек!<br>
+                3. <strong>errors көрсөтүлбөйт</strong> - Валидация каталарын көрсөтүү үчүн errors колдонуу керек!
+            </div>
+        </div>
+
+        <!-- Жыйынтык -->
+        <div class="section">
+            <h2>🎯 Жыйынтык</h2>
+            <div class="success-box">
+                <h3>React Hook Form'дун негизги функциялары:</h3>
+                <ul class="features">
+                    <li><strong>useForm()</strong> - Негизги hook</li>
+                    <li><strong>register()</strong> - Input'торду регистрациялоо</li>
+                    <li><strong>handleSubmit()</strong> - Submit кылуу</li>
+                    <li><strong>formState</strong> - Форманын абалы (errors, isValid, ж.б.)</li>
+                    <li><strong>watch()</strong> - Input маанилерин көзөмөлдөө</li>
+                    <li><strong>setValue()</strong> - Input маанисин өзгөртүү</li>
+                    <li><strong>reset()</strong> - Форманы баштапкы абалга келтирүү</li>
+                    <li><strong>defaultValues</strong> - Баштапкы маанилер</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #667eea; color: #666;">
+            <p><strong>React Hook Form - Шпаргалка</strong></p>
+            <p>Жакшы окуу! 🚀</p>
+        </div>
+    </div>
+</body>
+</html>

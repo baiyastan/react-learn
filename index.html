@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Шпаргалкалары - Башкы бет</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 50px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 15px;
+            border-bottom: 5px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.3em;
+            margin-bottom: 40px;
+        }
+
+        .cheatsheets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .cheatsheet-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 3px solid transparent;
+        }
+
+        .cheatsheet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border-color: #667eea;
+        }
+
+        .cheatsheet-card h2 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            border: none;
+            padding: 0;
+        }
+
+        .cheatsheet-card p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .category {
+            margin-top: 50px;
+        }
+
+        .category-title {
+            font-size: 2em;
+            color: #764ba2;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #764ba2;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro-box h2 {
+            color: #667eea;
+            margin-top: 0;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-box p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .cheatsheets-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚛️ React Шпаргалкалары</h1>
+        <p class="subtitle">Бардык React шпаргалкалары бир жерде</p>
+
+        <div class="intro-box">
+            <h2>🎓 Кантип колдонуу керек?</h2>
+            <p>
+                Бул бетте бардык React шпаргалкаларынын тизмеси бар. Каалаган шпаргалкага басуу менен аны ача аласыз. 
+                Ар бир шпаргалка деталдуу түшүндүрмөлөр, мисалдар жана практикалык кеңештер менен толукталат.
+            </p>
+        </div>
+
+        <!-- Негизги концепциялар -->
+        <div class="category">
+            <h2 class="category-title">📚 Негизги Концепциялар</h2>
+            <div class="cheatsheets-grid">
+                <a href="react-компоненттер-архитектурасы-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">🏗️</span>
+                    <h2>Компоненттер Архитектурасы</h2>
+                    <p>React компоненттердин структурасы, иерархиясы жана файл структурасы. Компоненттердин кантип бөлүштүрүлүшү жана кайра колдонулушу.</p>
+                </a>
+
+                <a href="react-props-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">📦</span>
+                    <h2>Props</h2>
+                    <p>Props деген эмне? Кантип колдонулат? Default props, children props, spread оператор менен props берүү.</p>
+                </a>
+
+                <a href="react-state-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">🔄</span>
+                    <h2>State</h2>
+                    <p>State менен иштөө. useState hook, state түрлөрү, state өзгөртүү, массив жана объекттер менен иштөө.</p>
+                </a>
+
+                <a href="react-props-state-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">⚖️</span>
+                    <h2>Props vs State</h2>
+                    <p>Props жана State'тин айырмасы, качан кайсынысын колдонуу керек, практикалык мисалдар.</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- DOM Manipulation -->
+        <div class="category">
+            <h2 class="category-title">🌳 DOM Manipulation</h2>
+            <div class="cheatsheets-grid">
+                <a href="dom-manipulation-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">🌳</span>
+                    <h2>DOM Manipulation (Терең)</h2>
+                    <p>DOM манипуляциясы. classList, createElement, append, prepend, remove. Практикалык мисалдар жана кеңештер.</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- React Hook'тору -->
+        <div class="category">
+            <h2 class="category-title">🎣 React Hook'тору</h2>
+            <div class="cheatsheets-grid">
+                <a href="react-useeffect-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">⚡</span>
+                    <h2>useEffect (Deep)</h2>
+                    <p>useEffect hook'тун деталдуу түшүндүрмөсү. Dependencies, cleanup функциясы, lifecycle, практикалык мисалдар.</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Рендер жана Performance -->
+        <div class="category">
+            <h2 class="category-title">⚡ Рендер жана Performance</h2>
+            <div class="cheatsheets-grid">
+                <a href="react-render-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">🔄</span>
+                    <h2>Render</h2>
+                    <p>React рендер процесси. Качан кайра рендер болот? React.memo, useMemo, useCallback менен оптимизация.</p>
+                </a>
+
+                <a href="react-virtual-dom-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">🌐</span>
+                    <h2>Virtual DOM</h2>
+                    <p>Virtual DOM деген эмне? Diffing алгоритми, reconciliation, артыкчылыктары жана мисалдар.</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Routing -->
+        <div class="category">
+            <h2 class="category-title">🗺️ Routing (Маршрутизация)</h2>
+            <div class="cheatsheets-grid">
+                <!-- <a href="react-router-v6-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">🔗</span>
+                    <h2>React Router v6</h2>
+                    <p>React Router v6 негиздери. Link, useNavigate, useParams, useSearchParams, nested routes.</p>
+                </a> -->
+
+                <a href="react-router-createBrowserRouter-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">🚀</span>
+                    <h2>createBrowserRouter</h2>
+                    <p>createBrowserRouter менен иштөө. RouterProvider, loaders, actions, error handling, nested routes, практикалык мисалдар.</p>
+                </a>
+
+                <a href="react-router-layouts-nested-routes-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">🏗️</span>
+                    <h2>Layouts & Nested Routes</h2>
+                    <p>Layout жана Nested Routes деталдуу түшүндүрмө. Outlet компоненти, практикалык мисалдар, кадам кадам түшүндүрмөлөр.</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Forms -->
+        <div class="category">
+            <h2 class="category-title">📝 Forms (Формалар)</h2>
+            <div class="cheatsheets-grid">
+                <a href="react-hook-form-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">📝</span>
+                    <h2>React Hook Form</h2>
+                    <p>React Hook Form менен иштөө. register, handleSubmit, валидация, watch, setValue, reset, практикалык мисалдар.</p>
+                </a>
+
+                <a href="react-hook-form-yup-validation-шпаргалка.html" class="cheatsheet-card">
+                    <span class="icon">✅</span>
+                    <h2>Yup Validation</h2>
+                    <p>Yup менен валидация. Схема-негизиндеги валидация, React Hook Form менен бирге колдонуу, усулдук валидация, кастом валидация.</p>
+                </a>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px; padding-top: 30px; border-top: 3px solid #667eea;">
+            <p style="font-size: 1.2em; color: #666;">
+                <strong>Жакшы окуу! 🚀</strong>
+            </p>
+            <p style="margin-top: 10px; color: #888;">
+                Бардык шпаргалкалар студенттер үчүн даярдалган
+            </p>
+        </div>
+    </div>
+</body>
+</html>

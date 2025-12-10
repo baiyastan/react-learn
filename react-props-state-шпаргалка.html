@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Props & State - Шпаргалка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .comparison-table .props {
+            background: #e8f5e9;
+        }
+
+        .comparison-table .state {
+            background: #fff3e0;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card.props {
+            border-left: 4px solid #4caf50;
+        }
+
+        .card.state {
+            border-left: 4px solid #ff9800;
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .card.props .card-title {
+            color: #4caf50;
+        }
+
+        .card.state .card-title {
+            color: #ff9800;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: #f8f8f2;
+            white-space: pre;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .code-block .comment {
+            color: #75715e;
+        }
+
+        .code-block .keyword {
+            color: #f92672;
+        }
+
+        .code-block .string {
+            color: #e6db74;
+        }
+
+        .code-block .function {
+            color: #a6e22e;
+        }
+
+        .example-box {
+            background: #f0f0f0;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .visual-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .flow-box {
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 10px;
+            font-weight: bold;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: #667eea;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .props-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .props-item {
+            text-align: center;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 8px;
+        }
+
+        .props-item h4 {
+            color: #4caf50;
+            margin-bottom: 10px;
+        }
+
+        .state-lifecycle {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .lifecycle-step {
+            padding: 15px;
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            border-radius: 5px;
+        }
+
+        .lifecycle-step h4 {
+            color: #ff9800;
+            margin-bottom: 5px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .props-flow {
+                grid-template-columns: 1fr;
+            }
+            .visual-diagram {
+                flex-direction: column;
+            }
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚛️ React Props & State</h1>
+        <div class="intro">
+            <p><strong>Шпаргалка студенттер үчүн</strong></p>
+            <p>Props жана State - Reactтин негизги түшүнүктөрү. Бул шпаргалка сизге аларды түшүнүүгө жардам берет.</p>
+        </div>
+
+        <!-- Салыштыруу таблицасы -->
+        <div class="section">
+            <h2>📊 Props vs State - Салыштыруу</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Өзгөчөлүктөр</th>
+                        <th class="props">Props</th>
+                        <th class="state">State</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Аныктама</strong></td>
+                        <td class="props">Компонентке берилген маалымат</td>
+                        <td class="state">Компоненттин ичиндеги маалымат</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Кайдан келет?</strong></td>
+                        <td class="props">Parent компоненттен</td>
+                        <td class="state">Компоненттин ичинде</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Өзгөрөбү?</strong></td>
+                        <td class="props">Жок (read-only)</td>
+                        <td class="state">Ооба (setter функция менен)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Кантип түзүлөт?</strong></td>
+                        <td class="props">Компонентке атрибут катары берилет</td>
+                        <td class="state">useState() hook менен</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Колдонуу жерлери</strong></td>
+                        <td class="props">Маалымат берүү, кайра колдонуу</td>
+                        <td class="state">Динамикалык маалымат, колдонуучу иштери</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Мисал</strong></td>
+                        <td class="props">&lt;Button text="Бас" /&gt;</td>
+                        <td class="state">const [count, setCount] = useState(0)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Props -->
+        <div class="section">
+            <h2>📦 Props (Properties)</h2>
+
+            <div class="card props">
+                <div class="card-title">Props деген эмне?</div>
+                <p><strong>Props</strong> - бул компонентке берилген маалымат. Ал "read-only" (окуштуу гана), башкача айтканда өзгөртүлбөйт.</p>
+            </div>
+
+            <h3>1. Props колдонуу</h3>
+            <div class="example-box">
+                <h4>Мисал: Салам компоненти</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Greeting</span>({name}) {
+    <span class="keyword">return</span> <span class="string">&lt;h1&gt;Салам, {name}!&lt;/h1&gt;</span>;
+}
+
+<span class="comment">// Колдонуу</span>
+&lt;<span class="function">Greeting</span> name=<span class="string">"Айбек"</span> /&gt;
+&lt;<span class="function">Greeting</span> name=<span class="string">"Мээрим"</span> /&gt;</code>
+                </div>
+            </div>
+
+            <h3>2. Көп props берүү</h3>
+            <div class="example-box">
+                <h4>Мисал: Карточка компоненти</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Card</span>({title, text, price}) {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;h2&gt;{title}&lt;/h2&gt;
+            &lt;p&gt;{text}&lt;/p&gt;
+            &lt;p&gt;<span class="string">Баа: {price} сом</span>&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+
+<span class="comment">// Колдонуу</span>
+&lt;<span class="function">Card</span> 
+    title=<span class="string">"Ноутбук"</span>
+    text=<span class="string">"HP ноутбук"</span>
+    price={50000}
+/&gt;</code>
+                </div>
+            </div>
+
+            <h3>3. Функцияларды props катары берүү</h3>
+            <div class="example-box">
+                <h4>Мисал: Баскыч компоненти</h4>
+                <div class="code-block">
+<code><span class="comment">// Компонент</span>
+<span class="keyword">function</span> <span class="function">Button</span>({text, onClick}) {
+    <span class="keyword">return</span> (
+        &lt;button onClick={onClick}&gt;
+            {text}
+        &lt;/button&gt;
+    );
+}
+
+<span class="comment">// Колдонуу</span>
+<span class="keyword">function</span> <span class="function">App</span>() {
+    <span class="keyword">const</span> handleClick = () => {
+        alert(<span class="string">'Басылды!'</span>);
+    };
+    
+    <span class="keyword">return</span> &lt;<span class="function">Button</span> text=<span class="string">"Бас"</span> onClick={handleClick} /&gt;;
+}</code>
+                </div>
+            </div>
+
+            <h3>4. Default Props (Демейки маанилер)</h3>
+            <div class="example-box">
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Greeting</span>({name = <span class="string">'Колдонуучу'</span>}) {
+    <span class="keyword">return</span> &lt;h1&gt;<span class="string">Салам, {name}!</span>&lt;/h1&gt;;
+}
+
+<span class="comment">// Колдонуу</span>
+&lt;<span class="function">Greeting</span> /&gt; <span class="comment">// "Салам, Колдонуучу!"</span>
+&lt;<span class="function">Greeting</span> name=<span class="string">"Айбек"</span> /&gt; <span class="comment">// "Салам, Айбек!"</span></code>
+                </div>
+            </div>
+
+            <div class="visual-diagram">
+                <div class="flow-box">Parent Компонент</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">Props</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box">Child Компонент</div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Кеңеш:</strong> Props - бул "read-only" (окуштуу гана). Аларды компоненттин ичинде өзгөртүүгө болбойт!
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Эскертүү:</strong> Props'ту өзгөртүүгө аракет кылсаңыз, React ката көрсөтөт!
+            </div>
+        </div>
+
+        <!-- State -->
+        <div class="section">
+            <h2>🔄 State (Күй)</h2>
+
+            <div class="card state">
+                <div class="card-title">State деген эмне?</div>
+                <p><strong>State</strong> - бул компоненттин ичиндеги маалымат, ал өзгөрүүгө мүмкүн. State өзгөргөндө, React компонентти кайра рендерлейт.</p>
+            </div>
+
+            <h3>1. useState Hook</h3>
+            <div class="example-box">
+                <h4>Мисал: Санаач</h4>
+                <div class="code-block">
+<code><span class="keyword">import</span> { useState } <span class="keyword">from</span> <span class="string">'react'</span>;
+
+<span class="keyword">function</span> <span class="function">Counter</span>() {
+    <span class="comment">// useState(0) - баштапкы маани 0</span>
+    <span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="string">0</span>);
+    
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;p&gt;<span class="string">Сан: {count}</span>&lt;/p&gt;
+            &lt;button onClick={() => <span class="function">setCount</span>(count + <span class="string">1</span>)}&gt;
+                Кош
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <h3>2. useState синтаксиси</h3>
+            <div class="example-box">
+                <div class="code-block">
+<code><span class="comment">// useState синтаксиси:</span>
+<span class="keyword">const</span> [value, setValue] = <span class="function">useState</span>(initialValue);
+
+<span class="comment">// Мисалдар:</span>
+<span class="keyword">const</span> [name, setName] = <span class="function">useState</span>(<span class="string">''</span>);
+<span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="string">0</span>);
+<span class="keyword">const</span> [isTrue, setIsTrue] = <span class="function">useState</span>(<span class="keyword">false</span>);
+<span class="keyword">const</span> [array, setArray] = <span class="function">useState</span>([]);
+<span class="keyword">const</span> [object, setObject] = <span class="function">useState</span>({});</code>
+                </div>
+            </div>
+
+            <h3>3. State өзгөртүү</h3>
+            <div class="example-box">
+                <h4>Мисал: Маалымат формасы</h4>
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Form</span>() {
+    <span class="keyword">const</span> [name, setName] = <span class="function">useState</span>(<span class="string">''</span>);
+    <span class="keyword">const</span> [age, setAge] = <span class="function">useState</span>(<span class="string">0</span>);
+    
+    <span class="keyword">return</span> (
+        &lt;form&gt;
+            &lt;input 
+                value={name}
+                onChange={(e) => <span class="function">setName</span>(e.target.value)}
+                placeholder=<span class="string">"Атыңызды жазыңыз"</span>
+            /&gt;
+            &lt;input 
+                type=<span class="string">"number"</span>
+                value={age}
+                onChange={(e) => <span class="function">setAge</span>(<span class="function">Number</span>(e.target.value))}
+                placeholder=<span class="string">"Жашыңыз"</span>
+            /&gt;
+            &lt;p&gt;<span class="string">Салам, {name}! Сиз {age} жаштасыз.</span>&lt;/p&gt;
+        &lt;/form&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <h3>4. Көп state колдонуу</h3>
+            <div class="example-box">
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Component</span>() {
+    <span class="comment">// Ар кандай state'тер</span>
+    <span class="keyword">const</span> [name, setName] = <span class="function">useState</span>(<span class="string">''</span>);
+    <span class="keyword">const</span> [age, setAge] = <span class="function">useState</span>(<span class="string">0</span>);
+    <span class="keyword">const</span> [active, setActive] = <span class="function">useState</span>(<span class="keyword">false</span>);
+    
+    <span class="comment">// ...</span>
+}</code>
+                </div>
+            </div>
+
+            <h3>5. State менен объекттер</h3>
+            <div class="example-box">
+                <div class="code-block">
+<code><span class="keyword">function</span> <span class="function">Component</span>() {
+    <span class="keyword">const</span> [person, setPerson] = <span class="function">useState</span>({
+        name: <span class="string">''</span>,
+        age: <span class="string">0</span>
+    });
+    
+    <span class="comment">// Объектти өзгөртүү (Spread оператор менен)</span>
+    <span class="keyword">const</span> handleUpdate = () => {
+        <span class="function">setPerson</span>({
+            ...person,
+            name: <span class="string">'Айбек'</span>
+        });
+    };
+    
+    <span class="comment">// ...</span>
+}</code>
+                </div>
+            </div>
+
+            <div class="state-lifecycle">
+                <div class="lifecycle-step">
+                    <h4>1. State түзүлүү</h4>
+                    <p>useState() hook менен баштапкы маани менен түзүлөт</p>
+                </div>
+                <div class="lifecycle-step">
+                    <h4>2. State өзгөртүү</h4>
+                    <p>Setter функция менен (мисалы, setCount(5))</p>
+                </div>
+                <div class="lifecycle-step">
+                    <h4>3. Компонент кайра рендер</h4>
+                    <p>State өзгөргөндө, React компонентти автоматтык түрдө кайра рендерлейт</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Кеңеш:</strong> State өзгөртүү үчүн setter функцияны колдонуңуз. Түздөн-түз state'ти өзгөртүүгө болбойт!
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Эскертүү:</strong> const count = 0; count = 5; ❌ Бул иштейт эмес!<br>
+                useState менен: const [count, setCount] = useState(0); setCount(5); ✅ Бул туура!
+            </div>
+        </div>
+
+        <!-- Props vs State практикалык мисалдар -->
+        <div class="section">
+            <h2>💼 Практикалык Мисалдар</h2>
+
+            <h3>Мисал 1: Props менен</h3>
+            <div class="example-box">
+                <div class="code-block">
+<code><span class="comment">// Presentational компонент - Props менен</span>
+<span class="keyword">function</span> <span class="function">Button</span>({text, onClick}) {
+    <span class="keyword">return</span> &lt;button onClick={onClick}&gt;{text}&lt;/button&gt;;
+}
+
+<span class="keyword">function</span> <span class="function">App</span>() {
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;<span class="function">Button</span> text=<span class="string">"Бас"</span> onClick={() => alert(<span class="string">'Бас!'</span>)} /&gt;
+            &lt;<span class="function">Button</span> text=<span class="string">"Айла"</span> onClick={() => alert(<span class="string">'Айла!'</span>)} /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <h3>Мисал 2: State менен</h3>
+            <div class="example-box">
+                <div class="code-block">
+<code><span class="comment">// Container компонент - State менен</span>
+<span class="keyword">function</span> <span class="function">CounterComponent</span>() {
+    <span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="string">0</span>);
+    
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;p&gt;<span class="string">Сан: {count}</span>&lt;/p&gt;
+            &lt;button onClick={() => <span class="function">setCount</span>(count + <span class="string">1</span>)}&gt;+&lt;/button&gt;
+            &lt;button onClick={() => <span class="function">setCount</span>(count - <span class="string">1</span>)}&gt;-&lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <h3>Мисал 3: Props + State биргелешип</h3>
+            <div class="example-box">
+                <div class="code-block">
+<code><span class="comment">// Presentational - Props менен</span>
+<span class="keyword">function</span> <span class="function">CounterDisplay</span>({count}) {
+    <span class="keyword">return</span> &lt;h1&gt;<span class="string">Сан: {count}</span>&lt;/h1&gt;;
+}
+
+<span class="comment">// Container - State менен</span>
+<span class="keyword">function</span> <span class="function">CounterContainer</span>() {
+    <span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="string">0</span>);
+    
+    <span class="keyword">return</span> (
+        &lt;div&gt;
+            &lt;<span class="function">CounterDisplay</span> count={count} /&gt;
+            &lt;button onClick={() => <span class="function">setCount</span>(count + <span class="string">1</span>)}&gt;
+                Кош
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кеңештер -->
+        <div class="section">
+            <h2>💡 Кеңештер</h2>
+            <div class="success-box">
+                <h3>Props:</h3>
+                <ul class="features">
+                    <li>Маалымат берүү үчүн колдонуңуз</li>
+                    <li>Компоненттерди кайра колдонуу үчүн колдонуңуз</li>
+                    <li>Props'ту өзгөртүүгө аракет кылбаңыз!</li>
+                </ul>
+            </div>
+
+            <div class="success-box">
+                <h3>State:</h3>
+                <ul class="features">
+                    <li>Динамикалык маалымат үчүн колдонуңуз</li>
+                    <li>Колдонуучу иштерин башкаруу үчүн колдонуңуз</li>
+                    <li>Setter функцияны колдонуңуз, түздөн-түз өзгөртүүгө болбойт!</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎯 Жалпы эреже:</strong> Эгер маалымат parent компоненттен келсе → Props. Эгер маалымат компоненттин ичинде тузүлсө жана өзгөрсө → State.
+            </div>
+        </div>
+
+        <!-- Жыйынтык -->
+        <div class="section">
+            <h2>🎯 Жыйынтык</h2>
+            <div class="visual-diagram">
+                <div class="props-item">
+                    <h4>Props</h4>
+                    <p>Parent → Child</p>
+                    <p>Read-only</p>
+                    <p>Маалымат берүү</p>
+                </div>
+                <div class="props-item" style="background: #fff3e0;">
+                    <h4 style="color: #ff9800;">State</h4>
+                    <p>Компоненттин ичинде</p>
+                    <p>Өзгөрөт</p>
+                    <p>Динамикалык маалымат</p>
+                </div>
+                <div class="props-item" style="background: #e3f2fd;">
+                    <h4 style="color: #2196f3;">Биргелешип</h4>
+                    <p>State → Props</p>
+                    <p>Container → Presentational</p>
+                    <p>Бизнес логикасы + UI</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #667eea; color: #666;">
+            <p><strong>React Props & State - Шпаргалка</strong></p>
+            <p>Жакшы окуу! 🚀</p>
+        </div>
+    </div>
+</body>
+</html>
+

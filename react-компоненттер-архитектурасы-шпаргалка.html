@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Компоненттер Архитектурасы - Шпаргалка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card.presentational {
+            border-left-color: #28a745;
+        }
+
+        .card.container {
+            border-left-color: #dc3545;
+        }
+
+        .card.smart {
+            border-left-color: #ffc107;
+        }
+
+        .card.dumb {
+            border-left-color: #17a2b8;
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: #f8f8f2;
+            white-space: pre;
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .hierarchy {
+            background: #f0f0f0;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .hierarchy-tree {
+            padding-left: 20px;
+            line-height: 2;
+        }
+
+        .hierarchy-item {
+            padding: 5px 0;
+        }
+
+        .hierarchy-item.main {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .hierarchy-item.level1 {
+            color: #764ba2;
+            padding-left: 20px;
+        }
+
+        .hierarchy-item.level2 {
+            color: #28a745;
+            padding-left: 40px;
+        }
+
+        .hierarchy-item.level3 {
+            color: #dc3545;
+            padding-left: 60px;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-item {
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .comparison-item.bad {
+            background: #ffe6e6;
+            border: 2px solid #dc3545;
+        }
+
+        .comparison-item.good {
+            background: #e6ffe6;
+            border: 2px solid #28a745;
+        }
+
+        .comparison-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .bad h4 {
+            color: #dc3545;
+        }
+
+        .good h4 {
+            color: #28a745;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .rule-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+        }
+
+        .rule-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .diagram {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .data-flow {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-box {
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 10px;
+            font-weight: bold;
+            min-width: 150px;
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: #667eea;
+        }
+
+        .file-structure {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            .data-flow {
+                flex-direction: column;
+            }
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ React Компоненттер Архитектурасы</h1>
+        <div class="intro">
+            <p><strong>Шпаргалка студенттер үчүн</strong></p>
+            <p>Бул документ React компоненттер архитектурасын түшүнүүгө жардам берет.</p>
+        </div>
+
+        <!-- Компоненттердин түрлөрү -->
+        <div class="section">
+            <h2>📦 Компоненттердин түрлөрү</h2>
+
+            <div class="card presentational">
+                <div class="card-title">1. Presentational (Көрсөтүүчү) Компоненттер</div>
+                <p><strong>Мүнөздөмөлөрү:</strong></p>
+                <ul class="features">
+                    <li>Props алуу менен иштейт</li>
+                    <li>State колдонбойт (же эң аз)</li>
+                    <li>Функцияларды props катары алат</li>
+                    <li>UI гана менен иштейт</li>
+                </ul>
+                <div class="code-block">
+<code>// Presentational компонент - UI гана
+function Button({text, onClick}) {
+    return (
+        &lt;button onClick={onClick}&gt;
+            {text}
+        &lt;/button&gt;
+    );
+}</code>
+                </div>
+            </div>
+
+            <div class="card container">
+                <div class="card-title">2. Container (Контейнер) Компоненттер</div>
+                <p><strong>Мүнөздөмөлөрү:</strong></p>
+                <ul class="features">
+                    <li>State колдонушат</li>
+                    <li>API чакырууларын ишке ашырышат</li>
+                    <li>Presentational компоненттерди чакырышат</li>
+                    <li>Бизнес логикасын камтыйт</li>
+                </ul>
+                <div class="code-block">
+<code>// Container компонент - бизнес логикасы бар
+function ButtonContainer() {
+    const [count, setCount] = useState(0);
+    
+    const handleClick = () => {
+        setCount(count + 1);
+    };
+    
+    return &lt;Button text={`Count: ${count}`} onClick={handleClick} /&gt;;
+}</code>
+                </div>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-item smart">
+                    <h4>Smart Компоненттер</h4>
+                    <ul class="features">
+                        <li>State колдонушат</li>
+                        <li>Бизнес логикасы бар</li>
+                        <li>API чакырышат</li>
+                    </ul>
+                </div>
+                <div class="comparison-item dumb">
+                    <h4>Dumb Компоненттер</h4>
+                    <ul class="features">
+                        <li>State жок</li>
+                        <li>Бизнес логикасы жок</li>
+                        <li>Props менен иштейт</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Иерархия -->
+        <div class="section">
+            <h2>🌳 Компоненттердин Иерархиясы</h2>
+            <div class="hierarchy">
+                <div class="hierarchy-tree">
+                    <div class="hierarchy-item main">App (Негизги)</div>
+                    <div class="hierarchy-item level1">├── Header (Баштык)</div>
+                    <div class="hierarchy-item level2">│   ├── Logo (Лого)</div>
+                    <div class="hierarchy-item level2">│   └── Navigation (Нав)</div>
+                    <div class="hierarchy-item level3">│       ├── NavItem</div>
+                    <div class="hierarchy-item level3">│       └── NavItem</div>
+                    <div class="hierarchy-item level1">├── Main (Негизги)</div>
+                    <div class="hierarchy-item level2">│   ├── Sidebar (Каптал)</div>
+                    <div class="hierarchy-item level2">│   └── Content (Мазмун)</div>
+                    <div class="hierarchy-item level3">│       ├── Article</div>
+                    <div class="hierarchy-item level3">│       └── Comments</div>
+                    <div class="hierarchy-item level1">└── Footer (Аяк)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Файл структурасы -->
+        <div class="section">
+            <h2>📁 Файл Структурасы</h2>
+            <div class="file-structure">
+src/<br>
+&nbsp;&nbsp;├── components/              # Компоненттер<br>
+&nbsp;&nbsp;│   ├── Header/<br>
+&nbsp;&nbsp;│   │   ├── Header.js<br>
+&nbsp;&nbsp;│   │   ├── Header.css<br>
+&nbsp;&nbsp;│   │   └── index.js<br>
+&nbsp;&nbsp;│   ├── Button/<br>
+&nbsp;&nbsp;│   │   ├── Button.js<br>
+&nbsp;&nbsp;│   │   └── Button.css<br>
+&nbsp;&nbsp;│   └── Card/<br>
+&nbsp;&nbsp;│       ├── Card.js<br>
+&nbsp;&nbsp;│       └── Card.css<br>
+&nbsp;&nbsp;├── containers/              # Container компоненттер<br>
+&nbsp;&nbsp;│   ├── UserList/<br>
+&nbsp;&nbsp;│   │   └── UserList.js<br>
+&nbsp;&nbsp;│   └── ProductList/<br>
+&nbsp;&nbsp;│       └── ProductList.js<br>
+&nbsp;&nbsp;├── App.js                   # Негизги компонент<br>
+&nbsp;&nbsp;└── index.js                 # Башталуучу файл
+            </div>
+            <div class="tip-box">
+                <strong>💡 Кеңеш:</strong> Компоненттерге өз папкаларын берүү, бир файл = бир компонент.
+            </div>
+        </div>
+
+        <!-- Маалымат берүү -->
+        <div class="section">
+            <h2>🔄 Компоненттер Арасында Маалымат Берүү</h2>
+
+            <h3>1. Parent → Child (Ата → Бала)</h3>
+            <div class="card">
+                <div class="code-block">
+<code>// Parent компонент
+function App() {
+    const name = 'Айбек';
+    return &lt;Greeting name={name} /&gt;;
+}
+
+// Child компонент
+function Greeting({name}) {
+    return &lt;h1&gt;Салам, {name}!&lt;/h1&gt;;
+}</code>
+                </div>
+                <div class="data-flow">
+                    <div class="flow-box">Parent</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">Child</div>
+                </div>
+                <p><strong>Колдонуу:</strong> Props менен маалымат берүү</p>
+            </div>
+
+            <h3>2. Child → Parent (Бала → Ата)</h3>
+            <div class="card">
+                <div class="code-block">
+<code>// Parent компонент
+function App() {
+    const [count, setCount] = useState(0);
+    const updateCount = (newCount) => setCount(newCount);
+    return &lt;Counter count={count} updateCount={updateCount} /&gt;;
+}
+
+// Child компонент
+function Counter({count, updateCount}) {
+    return (
+        &lt;button onClick={() => updateCount(count + 1)}&gt;
+            {count}
+        &lt;/button&gt;
+    );
+}</code>
+                </div>
+                <div class="data-flow">
+                    <div class="flow-box">Child</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">Parent</div>
+                </div>
+                <p><strong>Колдонуу:</strong> Функцияларды props катары берүү</p>
+            </div>
+
+            <h3>3. Sibling → Sibling (Бир тууган → Бир тууган)</h3>
+            <div class="card">
+                <div class="code-block">
+<code>// Parent компонент (ортоңку катмар)
+function App() {
+    const [text, setText] = useState('');
+    return (
+        &lt;div&gt;
+            &lt;Input text={text} setText={setText} /&gt;
+            &lt;Display text={text} /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+                <div class="diagram">
+                    <div style="display: flex; justify-content: space-around;">
+                        <div class="flow-box">Input</div>
+                        <div class="flow-box">Display</div>
+                    </div>
+                    <p style="margin-top: 10px;">↓ ↑</p>
+                    <div class="flow-box">Parent</div>
+                </div>
+                <p><strong>Колдонуу:</strong> Parent компонент аркылуу маалымат берүү</p>
+            </div>
+        </div>
+
+        <!-- Компоненттерди бөлүү -->
+        <div class="section">
+            <h2>✂️ Компоненттерди Бөлүү Тактикасы</h2>
+
+            <div class="comparison">
+                <div class="comparison-item bad">
+                    <h4>❌ Натыйжасыз</h4>
+                    <p>Бардыгы бир жерде - бир компонент эки ишти кылат</p>
+                    <div class="code-block" style="font-size: 0.8em;">
+<code>function App() {
+    // API + UI + логика - баары бир жерде!
+    return &lt;div&gt;...&lt;/div&gt;;
+}</code>
+                    </div>
+                </div>
+                <div class="comparison-item good">
+                    <h4>✅ Натыйжалуу</h4>
+                    <p>Бөлүнгөн - ар бир компонент өз милдети бар</p>
+                    <div class="code-block" style="font-size: 0.8em;">
+<code>function App() {
+    return (
+        &lt;div&gt;
+            &lt;Header /&gt;
+            &lt;Main /&gt;
+            &lt;Footer /&gt;
+        &lt;/div&gt;
+    );
+}</code>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Качан бөлүү керек?</h3>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <h4>✅ Бөлүү керек:</h4>
+                    <ul class="features">
+                        <li>Компонент узун (50+ сап)</li>
+                        <li>Эки ишти кылат</li>
+                        <li>Кайра колдонулушучу</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <h4>❌ Бөлбөй коюу:</h4>
+                    <ul class="features">
+                        <li>Компонент жөнөкөй</li>
+                        <li>Бир гана милдети бар</li>
+                        <li>Кайра колдонулбайт</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Эрежелер -->
+        <div class="section">
+            <h2>📋 Эрежелер</h2>
+
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <h4>1. Single Responsibility</h4>
+                    <p>Бир компонент бир гана ишти кылуусу керек.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>2. DRY Принциби</h4>
+                    <p>Кодду кайталабоңуз - компоненттерди кайра колдонуңуз.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>3. Props Тиешелүүлүгү</h4>
+                    <p>Керектеген props'тарды гана бериңиз.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Практикалык мисал -->
+        <div class="section">
+            <h2>💼 Практикалык Мисал</h2>
+            <div class="card">
+                <h3>Магазин сайтынын архитектурасы</h3>
+                <div class="code-block">
+<code>// 1. App.js - Негизги компонент
+function App() {
+    return (
+        &lt;div&gt;
+            &lt;Header /&gt;
+            &lt;ProductList /&gt;
+            &lt;Footer /&gt;
+        &lt;/div&gt;
+    );
+}
+
+// 2. Presentational - UI гана
+function ProductCard({product}) {
+    return (
+        &lt;div className="product-card"&gt;
+            &lt;h3&gt;{product.name}&lt;/h3&gt;
+            &lt;p&gt;{product.price} сом&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+
+// 3. Container - Бизнес логикасы
+function ProductList() {
+    const [products, setProducts] = useState([]);
+    
+    useEffect(() => {
+        fetch('/api/products')
+            .then(res => res.json())
+            .then(setProducts);
+    }, []);
+    
+    return (
+        &lt;div&gt;
+            {products.map(product => (
+                &lt;ProductCard key={product.id} product={product} /&gt;
+            ))}
+        &lt;/div&gt;
+    );
+}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Жыйынтык -->
+        <div class="section">
+            <h2>🎯 Жыйынтык</h2>
+            <div class="success-box">
+                <h3>Компоненттер архитектурасынын негиздери:</h3>
+                <ul class="features">
+                    <li><strong>Компоненттерди бөлүү</strong> - Бир компонент бир милдет</li>
+                    <li><strong>Presentational жана Container бөлүү</strong> - UI жана логиканы бөлүү</li>
+                    <li><strong>Файл структурасы</strong> - Компоненттерге өз папкаларын берүү</li>
+                    <li><strong>Props менен маалымат берүү</strong> - Ата-бала байланышы</li>
+                    <li><strong>Кайра колдонуу</strong> - DRY принциби</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Кеңештер -->
+        <div class="section">
+            <h2>💡 Кеңештер</h2>
+            <div class="tip-box">
+                <ul class="features">
+                    <li>Кичине мисалдардан баштаңыз</li>
+                    <li>Компоненттерди ойлонуп бөлүңүз</li>
+                    <li>Кодду кайталабоңуз - кайра колдонуңуз</li>
+                    <li>Файл структурасын сактаңыз</li>
+                    <li>Практика кыла бериңиз!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #667eea; color: #666;">
+            <p><strong>React Компоненттер Архитектурасы - Шпаргалка</strong></p>
+            <p>Жакшы окуу! 🚀</p>
+        </div>
+    </div>
+</body>
+</html>
+
