@@ -1026,6 +1026,172 @@ src/
             </div>
         </div>
 
+        <!-- Count менен көп компоненттердин мисалы -->
+        <div class="section">
+            <h2>Count менен көп компоненттердин мисалы</h2>
+            <p>Бул мисалда бир нече компоненттер бир count маалыматын колдонот. Redux менен маалыматты бөлүшүүнү көрсөтөт.</p>
+            
+            <h3>1. Counter Slice (counterSlice.js)</h3>
+            <div class="example-label">Мисал 1: Counter Slice түзүү</div>
+            <div class="code-block">
+<span class="code-comment">// store/slices/counterSlice.js</span>
+<span class="code-keyword">import</span> { createSlice } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+
+<span class="code-keyword">const</span> initialState = {
+  value: <span class="code-number">0</span>,
+  history: [],
+}
+
+<span class="code-keyword">const</span> counterSlice = createSlice({
+  name: <span class="code-string">'counter'</span>,
+  initialState,
+  reducers: {
+    increment: (state) => {
+      state.value += <span class="code-number">1</span>
+      state.history.push(<span class="code-string">'increment'</span>)
+    },
+    decrement: (state) => {
+      state.value -= <span class="code-number">1</span>
+      state.history.push(<span class="code-string">'decrement'</span>)
+    },
+    incrementByAmount: (state, action) => {
+      state.value += action.payload
+      state.history.push(`increment by ${action.payload}`)
+    },
+    reset: (state) => {
+      state.value = <span class="code-number">0</span>
+      state.history = []
+    },
+  },
+})
+
+<span class="code-keyword">export const</span> { increment, decrement, incrementByAmount, reset } = counterSlice.actions
+<span class="code-keyword">export default</span> counterSlice.reducer
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Бул slice'та count мааниси жана тарыхы сакталат. Ар бир өзгөрүү тарыхка кошулат. Бул көп компоненттердин бир маалыматты колдонуу мисалы.
+            </div>
+
+            <h3>2. Counter Display компоненти</h3>
+            <div class="example-label">Мисал 2: Count'ту көрсөтүүчү компонент (CounterDisplay.jsx)</div>
+            <div class="code-block">
+<span class="code-comment">// components/CounterDisplay.jsx</span>
+<span class="code-keyword">import</span> { useSelector } <span class="code-keyword">from</span> <span class="code-string">'react-redux'</span>
+
+<span class="code-keyword">export default function</span> <span class="code-function">CounterDisplay</span>() {
+  <span class="code-keyword">const</span> count = useSelector((state) => state.counter.value)
+
+  <span class="code-keyword">return</span> (
+    &lt;<span class="code-tag">div</span> <span class="code-attr">style</span={{ padding: <span class="code-string">'20px'</span>, border: <span class="code-string">'1px solid #ccc'</span> }}&gt;
+      &lt;<span class="code-tag">h2</span>&gt;Сан: {count}&lt;/<span class="code-tag">h2</span>&gt;
+      &lt;<span class="code-tag">p</span>&gt;Бул компонент count'ту көрсөтөт&lt;/<span class="code-tag">p</span>&gt;
+    &lt;/<span class="code-tag">div</span>&gt;
+  )
+}
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Бул компонент count'ту көрсөтөт гана. Ал count'ту өзгөртпөйт, жөн гана көрсөтөт. <code>useSelector</code> менен store'дон маалымат алат.
+            </div>
+
+            <h3>3. Counter Controls компоненти</h3>
+            <div class="example-label">Мисал 3: Count'ту башкаруу компоненти (CounterControls.jsx)</div>
+            <div class="code-block">
+<span class="code-comment">// components/CounterControls.jsx</span>
+<span class="code-keyword">import</span> { useDispatch, useSelector } <span class="code-keyword">from</span> <span class="code-string">'react-redux'</span>
+<span class="code-keyword">import</span> { increment, decrement, incrementByAmount, reset } <span class="code-keyword">from</span> <span class="code-string">'../store/slices/counterSlice'</span>
+
+<span class="code-keyword">export default function</span> <span class="code-function">CounterControls</span>() {
+  <span class="code-keyword">const</span> dispatch = useDispatch()
+  <span class="code-keyword">const</span> count = useSelector((state) => state.counter.value)
+
+  <span class="code-keyword">return</span> (
+    &lt;<span class="code-tag">div</span> <span class="code-attr">style</span={{ padding: <span class="code-string">'20px'</span>, border: <span class="code-string">'1px solid #ccc'</span> }}&gt;
+      &lt;<span class="code-tag">h3</span>&gt;Башкаруу&lt;/<span class="code-tag">h3</span>&gt;
+      &lt;<span class="code-keyword">p</span>&gt;Учурдагы сан: {count}&lt;/<span class="code-keyword">p</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(increment())}&gt;+1&lt;/<span class="code-tag">button</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(decrement())}&gt;-1&lt;/<span class="code-tag">button</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(incrementByAmount(<span class="code-number">5</span>))}&gt;+5&lt;/<span class="code-tag">button</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(incrementByAmount(<span class="code-number">-5</span>))}&gt;-5&lt;/<span class="code-tag">button</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(reset())}&gt;Баштапкы абалга келтирүү&lt;/<span class="code-tag">button</span>&gt;
+    &lt;/<span class="code-tag">div</span>&gt;
+  )
+}
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Бул компонент count'ту башкарат. Ал <code>useDispatch</code> менен action'дарды жөнөтөт. Count'ту өзгөрткөндө, башка компоненттер (CounterDisplay) автоматтык түрдө жаңыланат.
+            </div>
+
+            <h3>4. Counter History компоненти</h3>
+            <div class="example-label">Мисал 4: Тарыхты көрсөтүүчү компонент (CounterHistory.jsx)</div>
+            <div class="code-block">
+<span class="code-comment">// components/CounterHistory.jsx</span>
+<span class="code-keyword">import</span> { useSelector } <span class="code-keyword">from</span> <span class="code-string">'react-redux'</span>
+
+<span class="code-keyword">export default function</span> <span class="code-function">CounterHistory</span>() {
+  <span class="code-keyword">const</span> history = useSelector((state) => state.counter.history)
+  <span class="code-keyword">const</span> count = useSelector((state) => state.counter.value)
+
+  <span class="code-keyword">return</span> (
+    &lt;<span class="code-tag">div</span> <span class="code-attr">style</span={{ padding: <span class="code-string">'20px'</span>, border: <span class="code-string">'1px solid #ccc'</span> }}&gt;
+      &lt;<span class="code-tag">h3</span>&gt;Тарых&lt;/<span class="code-tag">h3</span>&gt;
+      &lt;<span class="code-tag">p</span>&gt;Учурдагы сан: {count}&lt;/<span class="code-tag">p</span>&gt;
+      &lt;<span class="code-tag">p</span>&gt;Операциялардын саны: {history.length}&lt;/<span class="code-tag">p</span>&gt;
+      &lt;<span class="code-tag">ul</span>&gt;
+        {history.map((item, index) => (
+          &lt;<span class="code-tag">li</span> <span class="code-attr">key</span={index}&gt;{item}&lt;/<span class="code-tag">li</span>&gt;
+        ))}
+      &lt;/<span class="code-tag">ul</span>&gt;
+    &lt;/<span class="code-tag">div</span>&gt;
+  )
+}
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Бул компонент count'тун тарыхын көрсөтөт. Ал дагы <code>useSelector</code> менен store'дон маалымат алат. Count өзгөргөндө, тарых дагы автоматтык түрдө жаңыланат.
+            </div>
+
+            <h3>5. App компоненти - баарын бириктирүү</h3>
+            <div class="example-label">Мисал 5: Бардык компоненттерди бириктирүү (App.jsx)</div>
+            <div class="code-block">
+<span class="code-comment">// App.jsx</span>
+<span class="code-keyword">import</span> CounterDisplay <span class="code-keyword">from</span> <span class="code-string">'./components/CounterDisplay'</span>
+<span class="code-keyword">import</span> CounterControls <span class="code-keyword">from</span> <span class="code-string">'./components/CounterControls'</span>
+<span class="code-keyword">import</span> CounterHistory <span class="code-keyword">from</span> <span class="code-string">'./components/CounterHistory'</span>
+
+<span class="code-keyword">function</span> <span class="code-function">App</span>() {
+  <span class="code-keyword">return</span> (
+    &lt;<span class="code-tag">div</span> <span class="code-attr">style</span={{ padding: <span class="code-string">'20px'</span> }}&gt;
+      &lt;<span class="code-tag">h1</span>&gt;Redux Counter Мисалы&lt;/<span class="code-tag">h1</span>&gt;
+      &lt;<span class="code-tag">CounterDisplay</span> /&gt;
+      &lt;<span class="code-tag">CounterControls</span> /&gt;
+      &lt;<span class="code-tag">CounterHistory</span> /&gt;
+    &lt;/<span class="code-tag">div</span>&gt;
+  )
+}
+
+<span class="code-keyword">export default</span> App
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Бул App компоненти бардык компоненттерди бириктирет. Ар бир компонент store'дон count маалыматын алат. CounterControls'та count өзгөргөндө, CounterDisplay жана CounterHistory автоматтык түрдө жаңыланат. Бул Redux'тун негизги артыкчылыгы - маалыматты props аркылуу өткөрүшүнүн кереги жок.
+            </div>
+
+            <h3>6. Store конфигурациясы</h3>
+            <div class="example-label">Мисал 6: Store конфигурациясы (store/index.js)</div>
+            <div class="code-block">
+<span class="code-comment">// store/index.js</span>
+<span class="code-keyword">import</span> { configureStore } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+<span class="code-keyword">import</span> counterReducer <span class="code-keyword">from</span> <span class="code-string">'./slices/counterSlice'</span>
+
+<span class="code-keyword">export const</span> store = configureStore({
+  reducer: {
+    counter: counterReducer,
+  },
+})
+            </div>
+            <div class="tip">
+                <strong>💡 Кеңеш:</strong> Бул мисалда көрүнүп тургандай, бир count маалыматы көп компоненттер тарабынан колдонулат. Redux менен маалыматты props аркылуу өткөрүшүнүн кереги жок. Ар бир компонент store'дон керектүү маалыматты түздөн-түз алат жана маалымат өзгөргөндө автоматтык түрдө жаңыланат.
+            </div>
+        </div>
+
         <!-- Көп кездешкен каталар -->
         <div class="section">
             <h2>Көп кездешкен каталар жана чечимдер</h2>
