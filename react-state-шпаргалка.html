@@ -384,6 +384,150 @@
         <!-- useState Hook -->
         <div class="section">
             <h2>🎣 useState Hook</h2>
+            
+            <!-- useState аныктамасы -->
+            <div class="card">
+                <div class="card-title">📖 useState - Толук аныктама</div>
+                
+                <!-- Жөнөкөй жана түшүнүктүү аныктама -->
+                <div class="intro" style="margin-bottom: 20px;">
+                    <h3 style="color: #ff9800; margin-bottom: 10px;">useState деген эмне? (Толук жана жөнөкөй аныктама)</h3>
+                    <p style="font-size: 1.1em; line-height: 1.8; margin-bottom: 15px;">
+                        <strong>useState</strong> — бул React'тин негизги Hook'у, компоненттин ичинде өзүнчө абалды (state) түзүп, аны өзгөртүп, жаңыланып кайра рендер кылыш үчүн колдонулат.
+                    </p>
+                    
+                    <div class="tip-box" style="margin-top: 15px;">
+                        <h4 style="color: #e65100; margin-bottom: 10px;">Башкача айтканда:</h4>
+                        <p style="font-size: 1.05em;">
+                            React компоненти өзүнүн ичинде маалыматты сакташы жана өзгөртүшү керек болгондо — <strong>useState</strong> ишке кирет.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 15px;">
+                        <h4 style="color: #28a745; margin-bottom: 10px;">useState эмнени кылат?</h4>
+                        <ul class="features" style="margin-top: 10px;">
+                            <li><strong>Маалымат сактайт</strong> (сан, текст, объект, массив ж.б.)</li>
+                            <li><strong>Ал маалыматты жаңыртканда реактивдүү кылат</strong></li>
+                            <li><strong>→ өзгөргөндө UI автоматтык түрдө кайра рендер болот.</strong></li>
+                            <li><strong>Компонент ичиндеги локалдуу абалды башкарат.</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="success-box" style="margin-top: 15px;">
+                    <h3>Техникалык аныктама</h3>
+                    <p><strong>useState</strong> - бул Reactтин биринчил Hook'у, ал функционалдык компоненттерде state (күй) башкаруу үчүн колдонулат. React библиотекасынан келген Hook функциясы. Ал компоненттин ичинде динамикалык маалыматты (state) сактап, аны өзгөртүүгө мүмкүнчүлүк берет.</p>
+                </div>
+
+                <div class="example-box" style="margin-top: 15px;">
+                    <h4>useState функциясынын аныктамасы:</h4>
+                    <div class="code-block">
+<code><span class="comment">// useState функциясынын сигнатурасы:</span>
+<span class="function">useState</span>&lt;S&gt;(initialState: S | (() => S)): [S, Dispatch&lt;SetStateAction&lt;S&gt;&gt;]
+
+<span class="comment">// Жөнөкөй түрдө:</span>
+<span class="function">useState</span>(initialValue) → [currentValue, setValueFunction]</code>
+                    </div>
+                </div>
+
+                <div class="state-types" style="margin-top: 20px;">
+                    <div class="state-card">
+                        <h4>📥 Параметрлер</h4>
+                        <p><strong>initialState</strong> - баштапкы маани же баштапкы маанини кайтарган функция</p>
+                        <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="comment">// Маани катары:</span>
+<span class="function">useState</span>(<span class="number">0</span>)
+<span class="function">useState</span>(<span class="string">'текст'</span>)
+<span class="function">useState</span>([])
+
+<span class="comment">// Функция катары (lazy initialization):</span>
+<span class="function">useState</span>(() => <span class="function">expensiveCalculation</span>())</code>
+                        </div>
+                    </div>
+
+                    <div class="state-card">
+                        <h4>📤 Кайтаруучу маани</h4>
+                        <p><strong>Массив</strong> - эки элементтен турат:</p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li><strong>[0]</strong> - учурдагы state мааниси</li>
+                            <li><strong>[1]</strong> - state'ти өзгөртүүчү функция (setter)</li>
+                        </ul>
+                        <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="keyword">const</span> [value, setValue] = <span class="function">useState</span>(<span class="number">0</span>);
+<span class="comment">//      ↑      ↑</span>
+<span class="comment">//   учурдагы  setter</span>
+<span class="comment">//   маани     функция</span></code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box" style="margin-top: 20px;">
+                    <h4>🔑 Негизги өзгөчөлүктөрү:</h4>
+                    <ul class="features">
+                        <li><strong>Функционалдык компоненттерде колдонулат</strong> - Класс компоненттерде эмес</li>
+                        <li><strong>Hook эрежелерине баш ийет</strong> - Компоненттин жогорку деңгээлинде чакырылышы керек</li>
+                        <li><strong>Локальный state</strong> - Ар бир компоненттин өз state'и бар</li>
+                        <li><strong>Автоматтык рендер</strong> - State өзгөргөндө компонент кайра рендерленет</li>
+                        <li><strong>Асинхрондуу</strong> - State өзгөрүү асинхрондуу жүрөт</li>
+                        <li><strong>Батч (Batch) өзгөрүүлөр</strong> - Бир эле рендерде бир нече setState чакыруулары бириктирилет</li>
+                    </ul>
+                </div>
+
+                <div class="example-box" style="margin-top: 20px;">
+                    <h4>useState кантип иштейт?</h4>
+                    <div class="lifecycle-container">
+                        <div class="lifecycle">
+                            <div class="lifecycle-step">
+                                <h4>1. useState чакырылат</h4>
+                                <p>Компоненттин биринчи рендерилгенде, useState баштапкы маани менен чакырылат</p>
+                                <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="keyword">const</span> [count, setCount] = <span class="function">useState</span>(<span class="number">0</span>);
+<span class="comment">// count = 0 (баштапкы маани)</span></code>
+                                </div>
+                            </div>
+
+                            <div class="lifecycle-step">
+                                <h4>2. State сакталат</h4>
+                                <p>React state'ти компоненттин ичинде сактайт жана кийинки рендерлерде колдонот</p>
+                            </div>
+
+                            <div class="lifecycle-step">
+                                <h4>3. setState чакырылат</h4>
+                                <p>setter функция чакырылганда, React state'ти жаңылайт</p>
+                                <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="function">setCount</span>(<span class="number">5</span>);
+<span class="comment">// React: "count state'ин 5 кылып кой"</span></code>
+                                </div>
+                            </div>
+
+                            <div class="lifecycle-step">
+                                <h4>4. Компонент кайра рендерленет</h4>
+                                <p>State өзгөргөндөн кийин, React компонентти автоматтык түрдө кайра рендерлейт</p>
+                            </div>
+
+                            <div class="lifecycle-step">
+                                <h4>5. Жаңы маани көрсөтүлөт</h4>
+                                <p>useState жаңы маанини кайтарат жана UI жаңыланат</p>
+                                <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code>&lt;p&gt;{count}&lt;/p&gt; <span class="comment">// Эми 5 көрсөтүлөт</span></code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 20px;">
+                    <h4>⚠️ Маанилүү эскертүүлөр:</h4>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li><strong>useState ар бир рендерде чакырылат</strong> - Бирок React эски маанини сактайт</li>
+                        <li><strong>Setter функцияны түздөн-түз чакыруу</strong> - State'ти түздөн-түз өзгөртүүгө болбойт</li>
+                        <li><strong>Объекттер жана массивдер</strong> - Spread операторду колдонуңуз</li>
+                        <li><strong>Функция форматы</strong> - Эски мааниге таянып өзгөртүүдө колдонуңуз</li>
+                        <li><strong>Батч өзгөрүүлөр</strong> - Бир эле рендерде бир нече setState бириктирилет</li>
+                    </ul>
+                </div>
+            </div>
+
             <div class="example-box">
                 <h4>1. useState синтаксиси</h4>
                 <div class="code-block">

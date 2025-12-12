@@ -376,11 +376,183 @@
         <!-- useEffect деген эмне? -->
         <div class="section">
             <h2>🎯 useEffect деген эмне?</h2>
+            
+            <!-- useEffect аныктамасы -->
             <div class="card">
-                <div class="card-title">Аныктама</div>
-                <p><strong>useEffect</strong> - бул React Hook'у, компонент рендерленгенден кийин айрым иштерди аткарууга мүмкүндүк берет.</p>
+                <div class="card-title">📖 useEffect - Толук аныктама</div>
                 
-                <div class="visual-diagram">
+                <!-- Жөнөкөй жана түшүнүктүү аныктама -->
+                <div class="intro" style="margin-bottom: 20px;">
+                    <h3 style="color: #9c27b0; margin-bottom: 10px;">useEffect деген эмне? (Толук жана жөнөкөй аныктама)</h3>
+                    <p style="font-size: 1.1em; line-height: 1.8; margin-bottom: 15px;">
+                        <strong>useEffect</strong> — бул React'тин негизги Hook'у, компонент рендерленгенден кийин "side effects" (жаны эффекттери) аткаруу үчүн колдонулат. API чакыруулары, таймерлер, DOM манипуляциялары, event listener'лер жана башка сырткы системалар менен байланышуу үчүн.
+                    </p>
+                    
+                    <div class="tip-box" style="margin-top: 15px;">
+                        <h4 style="color: #7b1fa2; margin-bottom: 10px;">Башкача айтканда:</h4>
+                        <p style="font-size: 1.05em;">
+                            React компоненти рендерленгенден кийин, компоненттин ичиндеги маалыматты сактап, сырткы системалар менен байланышып, таймерлерди башкарышы керек болгондо — <strong>useEffect</strong> ишке кирет.
+                        </p>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 15px;">
+                        <h4 style="color: #28a745; margin-bottom: 10px;">useEffect эмнени кылат?</h4>
+                        <ul class="features" style="margin-top: 10px;">
+                            <li><strong>Side Effects аткарат</strong> - API чакыруулары, таймерлер, DOM манипуляциялары</li>
+                            <li><strong>Рендерден кийин иштейт</strong> - Компонент рендерленгенден кийин автоматтык түрдө аткарылат</li>
+                            <li><strong>Cleanup функциясы менен тазалоо</strong> - Компонент жок болгондо же кайра аткарылганда тазалоо иштерин жүргүзөт</li>
+                            <li><strong>Dependencies менен башкаруу</strong> - Кайсы маанилер өзгөргөндө кайра аткарылуусун башкарат</li>
+                            <li><strong>→ Компоненттин lifecycle'ин башкарат</strong> - Компоненттин түзүлүшү, жаңыланышы жана жок болушу менен байланыштуу иштерди аткарат</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="success-box" style="margin-top: 15px;">
+                    <h3>Техникалык аныктама</h3>
+                    <p><strong>useEffect</strong> - бул Reactтин негизги Hook'у, ал функционалдык компоненттерде "side effects" (жаны эффекттери) менен иштөөгө жардам берет. React библиотекасынан келген Hook функциясы. Ал компонент рендерленгенден кийин айрым иштерди аткарууга мүмкүндүк берет.</p>
+                </div>
+
+                <div class="example-box" style="margin-top: 15px;">
+                    <h4>useEffect функциясынын аныктамасы:</h4>
+                    <div class="code-block">
+<code><span class="comment">// useEffect функциясынын сигнатурасы:</span>
+<span class="function">useEffect</span>(effect: () => void | (() => void), deps?: DependencyList): void
+
+<span class="comment">// Жөнөкөй түрдө:</span>
+<span class="function">useEffect</span>(effectFunction, [dependencies])</code>
+                    </div>
+                </div>
+
+                <div class="useeffect-types" style="margin-top: 20px;">
+                    <div class="useeffect-card">
+                        <h4>📥 Параметрлер</h4>
+                        <p><strong>effect</strong> - аткарылуучу функция (effect функциясы)</p>
+                        <p style="margin-top: 10px;"><strong>deps</strong> - dependency массив (опционально)</p>
+                        <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="comment">// Effect функция:</span>
+<span class="function">useEffect</span>(() => {
+    <span class="comment">// Аткарылуучу код</span>
+}, [dependencies]);
+
+<span class="comment">// Cleanup менен:</span>
+<span class="function">useEffect</span>(() => {
+    <span class="comment">// Effect коду</span>
+    <span class="keyword">return</span> () => {
+        <span class="comment">// Cleanup коду</span>
+    };
+}, [dependencies]);</code>
+                        </div>
+                    </div>
+
+                    <div class="useeffect-card">
+                        <h4>📤 Кайтаруучу маани</h4>
+                        <p><strong>void</strong> - useEffect эч нерсе кайтарбайт</p>
+                        <p style="margin-top: 10px;"><strong>Cleanup функция</strong> - Effect функциясынан кайтарылган функция (опционально)</p>
+                        <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="function">useEffect</span>(() => {
+    <span class="comment">// Effect коду</span>
+    
+    <span class="comment">// Cleanup функция (опционально)</span>
+    <span class="keyword">return</span> () => {
+        <span class="comment">// Тазалоо коду</span>
+    };
+}, []);</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box" style="margin-top: 20px;">
+                    <h4>🔑 Негизги өзгөчөлүктөрү:</h4>
+                    <ul class="features">
+                        <li><strong>Функционалдык компоненттерде колдонулат</strong> - Класс компоненттерде componentDidMount, componentDidUpdate, componentWillUnmount ордуна</li>
+                        <li><strong>Hook эрежелерине баш ийет</strong> - Компоненттин жогорку деңгээлинде чакырылышы керек</li>
+                        <li><strong>Рендерден кийин аткарылат</strong> - Компонент рендерленгенден кийин асинхрондуу түрдө иштейт</li>
+                        <li><strong>Dependencies менен башкаруу</strong> - Кайсы маанилер өзгөргөндө кайра аткарылуусун башкарат</li>
+                        <li><strong>Cleanup функциясы</strong> - Компонент жок болгондо же effect кайра аткарылганда тазалоо</li>
+                        <li><strong>Бир нече useEffect колдонуу</strong> - Ар кандай максат үчүн айрым useEffect колдонууга болот</li>
+                    </ul>
+                </div>
+
+                <div class="example-box" style="margin-top: 20px;">
+                    <h4>useEffect кантип иштейт?</h4>
+                    <div class="lifecycle-container">
+                        <div class="lifecycle">
+                            <div class="lifecycle-step">
+                                <h4>1. Компонент рендерленет</h4>
+                                <p>Компонент биринчи жолу же кайра рендерленет</p>
+                                <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="keyword">function</span> <span class="function">Component</span>() {
+    <span class="comment">// Компонент рендерленет</span>
+    <span class="keyword">return</span> &lt;div&gt;...&lt;/div&gt;;
+}</code>
+                                </div>
+                            </div>
+
+                            <div class="lifecycle-step">
+                                <h4>2. useEffect чакырылат</h4>
+                                <p>Рендерден кийин, React useEffect'ти чакырат</p>
+                                <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="function">useEffect</span>(() => {
+    <span class="comment">// Effect аткарылат</span>
+}, []);</code>
+                                </div>
+                            </div>
+
+                            <div class="lifecycle-step">
+                                <h4>3. Effect функциясы аткарылат</h4>
+                                <p>Effect ичиндеги код аткарылат (API, таймер, ж.б.)</p>
+                                <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="function">useEffect</span>(() => {
+    <span class="function">fetch</span>(<span class="string">'/api/data'</span>); <span class="comment">// API чакыруу</span>
+    <span class="keyword">const</span> timer = <span class="function">setInterval</span>(...); <span class="comment">// Таймер</span>
+}, []);</code>
+                                </div>
+                            </div>
+
+                            <div class="lifecycle-step">
+                                <h4>4. Dependencies өзгөрсө</h4>
+                                <p>Эгерде dependency массивдеги маанилер өзгөрсө, эски cleanup чакырылат, андан кийин жаңы effect аткарылат</p>
+                                <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="comment">// count өзгөрсө:</span>
+<span class="comment">// 1. Эски cleanup чакырылат</span>
+<span class="comment">// 2. Жаңы effect аткарылат</span>
+<span class="function">useEffect</span>(() => {
+    <span class="comment">// Effect</span>
+    <span class="keyword">return</span> () => { <span class="comment">// Cleanup</span> };
+}, [count]);</code>
+                                </div>
+                            </div>
+
+                            <div class="lifecycle-step">
+                                <h4>5. Компонент жок болгондо</h4>
+                                <p>Компонент жок болгондо (unmount), cleanup функциясы чакырылат</p>
+                                <div class="code-block" style="font-size: 0.85em; margin-top: 10px;">
+<code><span class="function">useEffect</span>(() => {
+    <span class="keyword">const</span> timer = <span class="function">setInterval</span>(...);
+    
+    <span class="comment">// Компонент жок болгондо чакырылат</span>
+    <span class="keyword">return</span> () => {
+        <span class="function">clearInterval</span>(timer);
+    };
+}, []);</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 20px;">
+                    <h4>⚠️ Маанилүү эскертүүлөр:</h4>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li><strong>useEffect рендерден кийин аткарылат</strong> - Браузер экранды жаңылайт, андан кийин effect иштейт</li>
+                        <li><strong>Dependencies'ти унутпаңыз</strong> - Effect ичинде колдонулган бардык props жана state'терди dependency массивге кошуңуз</li>
+                        <li><strong>Cleanup'ту унутпаңыз</strong> - Таймерлер, event listener'лер, subscription'дар үчүн cleanup керек</li>
+                        <li><strong>Чексиз циклдерден коркуңуз</strong> - State'ти өзгөртүп, аны dependency катары кошуу чексиз циклге алып келиши мүмкүн</li>
+                        <li><strong>Бир нече useEffect колдонуу</strong> - Ар кандай максат үчүн айрым useEffect колдонуу жакшы практика</li>
+                    </ul>
+                </div>
+
+                <div class="visual-diagram" style="margin-top: 20px;">
                     <div class="flow-box">Компонент<br>Рендер</div>
                     <div class="flow-arrow">→</div>
                     <div class="flow-box">useEffect<br>Аткарылат</div>
@@ -389,7 +561,7 @@
                 </div>
             </div>
 
-            <div class="success-box">
+            <div class="success-box" style="margin-top: 20px;">
                 <h3>useEffect'тин негизги өзгөчөлүктөрү:</h3>
                 <ul class="features">
                     <li><strong>Side Effects менен иштейт</strong> - API, таймерлер, DOM манипуляциялары</li>

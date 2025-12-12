@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redux & Redux Toolkit - Шпаргалка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #764ba2;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #764ba2;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-left: 5px solid #764ba2;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            position: relative;
+            white-space: pre;
+            word-wrap: normal;
+        }
+
+        .code-block::before {
+            content: 'JS';
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            color: #858585;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .code-comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .code-keyword {
+            color: #569cd6;
+        }
+
+        .code-string {
+            color: #ce9178;
+        }
+
+        .code-function {
+            color: #dcdcaa;
+        }
+
+        .code-number {
+            color: #b5cea8;
+        }
+
+        .code-operator {
+            color: #d4d4d4;
+        }
+
+        .code-tag {
+            color: #569cd6;
+        }
+
+        .code-attr {
+            color: #9cdcfe;
+        }
+
+        .section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #764ba2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .badge-redux {
+            background: #764ba2;
+            color: white;
+        }
+
+        .badge-rtk {
+            background: #667eea;
+            color: white;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #764ba2;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparison-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .example-label {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+            margin-bottom: 0;
+            display: inline-block;
+        }
+
+        .example-label + .code-block {
+            margin-top: 0;
+            border-radius: 0 8px 8px 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Redux & Redux Toolkit - Шпаргалка</h1>
+
+        <!-- Киргизүү -->
+        <div class="section">
+            <h2>Redux деген эмне?</h2>
+            <p>Redux - бул колдонмонун абалын башкаруу үчүн китепкана. Redux Toolkit (RTK) - бул Redux логикасын жазгандын расмий, жөнөкөй жолу.</p>
+            
+            <h3>Негизги түшүнүктөр:</h3>
+            <ul>
+                <li><strong>Store</strong> - колдонмонун абалынын бирдиктүү сактагычы</li>
+                <li><strong>Actions</strong> - эмне болгонун сүрөттөгөн объекттер</li>
+                <li><strong>Reducers</strong> - абал кантип өзгөрөрүн аныктаган функциялар</li>
+                <li><strong>Dispatch</strong> - actions жөнөтүү үчүн метод</li>
+                <li><strong>Selectors</strong> - store'дон маалымат алуу үчүн функциялар</li>
+            </ul>
+        </div>
+
+        <!-- Эмне үчүн Redux колдонуу керек? -->
+        <div class="section">
+            <h2>Эмне үчүн Redux колдонуу керек?</h2>
+            
+            <h3>Redux колдонсоңуз:</h3>
+            <ul>
+                <li><strong>Бирдиктүү абал башкаруу</strong> - бардык маалымат бир жерде (store'до) сакталат</li>
+                <li><strong>Компоненттердин арасында маалымат бөлүшүү</strong> - ар кандай компоненттерден маалыматты оңой алуу</li>
+                <li><strong>Кайра колдонууга жарактуулук</strong> - компоненттер store'дон көз каранды эмес</li>
+                <li><strong>Убакыттын калыбына келтирүү (Time-travel debugging)</strong> - DevTools менен мурунку абалдарды көрүү</li>
+                <li><strong>Көп компоненттер менен иштөө</strong> - көп компоненттер бир маалыматты колдонгондо</li>
+                <li><strong>Асинхрондук операциялар</strong> - API суроолорду оңой башкаруу</li>
+                <li><strong>Кэш менен иштөө</strong> - RTK Query менен автоматтык кэш башкаруу</li>
+            </ul>
+
+            <h3>Redux колдонбосоңуз эмне болот?</h3>
+            <div class="warning">
+                <strong>❌ Көйгөйлөр:</strong>
+                <ul>
+                    <li><strong>Props drilling</strong> - маалыматты компоненттердин аркылуу көп жолу өткөрүү керек болот</li>
+                    <li><strong>Көп useState</strong> - ар бир компонентте маалыматты өзү сакташы керек</li>
+                    <li><strong>Маалыматты синхрондоштуруу</strong> - бир компонентте өзгөргөн маалыматты башка компоненттерге жеткирүү татаал</li>
+                    <li><strong>Кайра рендер</strong> - керексиз компоненттер кайра рендер болушу мүмкүн</li>
+                    <li><strong>Коддун татаалдыгы</strong> - маалыматты башкаруу көп код менен коштолот</li>
+                    <li><strong>Debugging татаал</strong> - маалымат кайсы компонентте өзгөргөнүн табуу оңой эмес</li>
+                </ul>
+            </div>
+
+            <h3>Мисал: Redux колдонбосо</h3>
+            <div class="example-label">Мисал: Props drilling көйгөйү</div>
+            <div class="code-block">
+<span class="code-comment">// Redux колдонбосо - маалыматты көп жолу өткөрүү керек</span>
+<span class="code-comment">// App.jsx</span>
+<span class="code-keyword">function</span> <span class="code-function">App</span>() {
+  <span class="code-keyword">const</span> [user, setUser] = useState(<span class="code-keyword">null</span>)
+  <span class="code-keyword">return</span> &lt;<span class="code-tag">Layout</span> <span class="code-attr">user</span>={user}&gt;
+    &lt;<span class="code-tag">Header</span> <span class="code-attr">user</span>={user} /&gt;
+    &lt;<span class="code-tag">Content</span> <span class="code-attr">user</span>={user} /&gt;
+  &lt;/<span class="code-tag">Layout</span>&gt;
+}
+
+<span class="code-comment">// Layout.jsx - user'ди өткөрүп жатат, бирок колдонбойт</span>
+<span class="code-keyword">function</span> <span class="code-function">Layout</span>({ user, children }) {
+  <span class="code-keyword">return</span> (
+    &lt;<span class="code-tag">div</span>&gt;
+      {children}
+    &lt;/<span class="code-tag">div</span>&gt;
+  )
+}
+
+<span class="code-comment">// Header.jsx - user'ди колдонот</span>
+<span class="code-keyword">function</span> <span class="code-function">Header</span>({ user }) {
+  <span class="code-keyword">return</span> &lt;<span class="code-tag">div</span>&gt;{user?.name}&lt;/<span class="code-tag">div</span>&gt;
+}
+            </div>
+            <div class="note">
+                <strong>Көйгөй:</strong> <code>Layout</code> компоненти <code>user</code>'ди колдонбойт, бирок аны өткөрүп жатат. Бул props drilling деп аталат. Көп компоненттер аркылуу маалыматты өткөрүү татаал жана көйгөйлүү.
+            </div>
+
+            <h3>Мисал: Redux менен</h3>
+            <div class="example-label">Мисал: Redux менен маалыматты бөлүшүү</div>
+            <div class="code-block">
+<span class="code-comment">// Redux менен - маалыматты түздөн-түз алуу</span>
+<span class="code-comment">// App.jsx</span>
+<span class="code-keyword">function</span> <span class="code-function">App</span>() {
+  <span class="code-keyword">return</span> (
+    &lt;<span class="code-tag">Layout</span>&gt;
+      &lt;<span class="code-tag">Header</span> /&gt;
+      &lt;<span class="code-tag">Content</span> /&gt;
+    &lt;/<span class="code-tag">Layout</span>&gt;
+  )
+}
+
+<span class="code-comment">// Layout.jsx - user'ди өткөрүшүнүн кереги жок</span>
+<span class="code-keyword">function</span> <span class="code-function">Layout</span>({ children }) {
+  <span class="code-keyword">return</span> &lt;<span class="code-tag">div</span>&gt;{children}&lt;/<span class="code-tag">div</span>&gt;
+}
+
+<span class="code-comment">// Header.jsx - store'дон түздөн-түз алат</span>
+<span class="code-keyword">function</span> <span class="code-function">Header</span>() {
+  <span class="code-keyword">const</span> user = useSelector((state) => state.user)
+  <span class="code-keyword">return</span> &lt;<span class="code-tag">div</span>&gt;{user?.name}&lt;/<span class="code-tag">div</span>&gt;
+}
+            </div>
+            <div class="tip">
+                <strong>✅ Артыкчылык:</strong> Ар бир компонент store'дон керектүү маалыматты түздөн-түз алат. Props'ту көп жолу өткөрүшүнүн кереги жок. Код таза жана оңой түшүнүктүү.
+            </div>
+
+            <h3>Качан Redux колдонуу керек?</h3>
+            <div class="comparison">
+                <div class="comparison-item">
+                    <h3>✅ Redux колдонуу керек:</h3>
+                    <ul>
+                        <li>Көп компоненттер бир маалыматты колдонсо</li>
+                        <li>Колдонмо чоң жана татаал болсо</li>
+                        <li>Маалыматты көп жолу өткөрүү керек болсо</li>
+                        <li>Асинхрондук операциялар көп болсо</li>
+                        <li>Кэш менен иштөө керек болсо</li>
+                        <li>Time-travel debugging керек болсо</li>
+                    </ul>
+                </div>
+                <div class="comparison-item">
+                    <h3>❌ Redux колдонбоо керек:</h3>
+                    <ul>
+                        <li>Чоң эмес колдонмо болсо</li>
+                        <li>Маалыматты бир компонентте гана колдонсо</li>
+                        <li>useState жетиштүү болсо</li>
+                        <li>Context API жетиштүү болсо</li>
+                        <li>Жөнөкөй формалар жана UI компоненттер</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Орнотуу -->
+        <div class="section">
+            <h2>Орнотуу</h2>
+            <div class="example-label">Мисал 1: Redux Toolkit жана React-Redux орнотуу</div>
+            <div class="code-block">
+<span class="code-comment">// Redux Toolkit жана React-Redux орнотуу</span>
+npm install @reduxjs/toolkit react-redux
+
+<span class="code-comment">// Же yarn менен</span>
+yarn add @reduxjs/toolkit react-redux
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Redux Toolkit - бул Redux'тун расмий китепканасы, ал Redux логикасын жазганды жөнөкөйлөтөт. React-Redux - бул React компоненттери менен Redux store'ду туташтыруу үчүн китепкана. Эки китепкананы да орнотуу керек.
+            </div>
+        </div>
+
+        <!-- Redux Toolkit - Негизгилер -->
+        <div class="section">
+            <h2>Redux Toolkit - Негизгилер <span class="badge badge-rtk">RTK</span></h2>
+            
+            <h3>1. Store түзүү</h3>
+            <div class="example-label">Мисал 1: Store түзүү (store.js)</div>
+            <div class="code-block">
+<span class="code-comment">// store.js</span>
+<span class="code-keyword">import</span> { configureStore } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+<span class="code-keyword">import</span> counterReducer <span class="code-keyword">from</span> <span class="code-string">'./counterSlice'</span>
+
+<span class="code-keyword">export const</span> store = configureStore({
+  reducer: {
+    counter: counterReducer,
+    <span class="code-comment">// башка reducers</span>
+  },
+})
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> <code>configureStore</code> - бул Redux store'ду түзүүчү функция. Ал reducer'лерди объект катары кабыл алат. Бул жерде <code>counter</code> деген аталышта counterReducer'ди коштук. Бир нече reducer'лерди кошууга болот, ар бири өз аталышы менен кошулат.
+            </div>
+
+            <h3>2. React'ке туташтыруу</h3>
+            <div class="example-label">Мисал 2: React'ке туташтыруу (main.jsx же index.js)</div>
+            <div class="code-block">
+<span class="code-comment">// main.jsx же index.js</span>
+<span class="code-keyword">import</span> React <span class="code-keyword">from</span> <span class="code-string">'react'</span>
+<span class="code-keyword">import</span> ReactDOM <span class="code-keyword">from</span> <span class="code-string">'react-dom/client'</span>
+<span class="code-keyword">import</span> { Provider } <span class="code-keyword">from</span> <span class="code-string">'react-redux'</span>
+<span class="code-keyword">import</span> { store } <span class="code-keyword">from</span> <span class="code-string">'./store'</span>
+<span class="code-keyword">import</span> App <span class="code-keyword">from</span> <span class="code-string">'./App'</span>
+
+ReactDOM.createRoot(document.getElementById(<span class="code-string">'root'</span>)).render(
+  &lt;<span class="code-tag">Provider</span> <span class="code-attr">store</span>={<span class="code-keyword">store</span>}&gt;
+    &lt;<span class="code-tag">App</span> /&gt;
+  &lt;/<span class="code-tag">Provider</span>&gt;
+)
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> <code>Provider</code> - бул React-Redux'тан келген компонент. Ал бардык компоненттерге store'ду жеткирет. <code>store</code> пропсу катары берилет. Бардык компоненттер <code>Provider</code>'дин ичинде болушу керек, антпесе store'га кире албайт.
+            </div>
+        </div>
+
+        <!-- Slice түзүү -->
+        <div class="section">
+            <h2>Slice түзүү <span class="badge badge-rtk">RTK</span></h2>
+            
+            <div class="example-label">Мисал 1: Counter Slice түзүү (counterSlice.js)</div>
+            <div class="code-block">
+<span class="code-comment">// counterSlice.js</span>
+<span class="code-keyword">import</span> { createSlice } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+
+<span class="code-keyword">const</span> initialState = {
+  value: <span class="code-number">0</span>,
+}
+
+<span class="code-keyword">export const</span> counterSlice = createSlice({
+  name: <span class="code-string">'counter'</span>,
+  initialState,
+  reducers: {
+    increment: (state) => {
+      state.value += <span class="code-number">1</span>
+    },
+    decrement: (state) => {
+      state.value -= <span class="code-number">1</span>
+    },
+    incrementByAmount: (state, action) => {
+      state.value += action.payload
+    },
+    reset: (state) => {
+      state.value = <span class="code-number">0</span>
+    },
+  },
+})
+
+<span class="code-comment">// Actions экспорттоо</span>
+<span class="code-keyword">export const</span> { increment, decrement, incrementByAmount, reset } = counterSlice.actions
+
+<span class="code-comment">// Reducer экспорттоо</span>
+<span class="code-keyword">export default</span> counterSlice.reducer
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> <code>createSlice</code> - бул action'дарды жана reducer'ди биргелешип түзүүчү функция. <code>name</code> - slice'тын аталышы, <code>initialState</code> - баштапкы абал, <code>reducers</code> - action'дарды аныктаган объект. Ар бир reducer функциясы state'ти мутациялайт (Immer аркасында), action.payload менен маалымат алат. <code>counterSlice.actions</code> - бардык action creator'лерди берет, <code>counterSlice.reducer</code> - reducer'ди берет.
+            </div>
+            <div class="tip">
+                <strong>💡 Кеңеш:</strong> Redux Toolkit капканын астында Immer колдонот, ошондуктан "мутациялоочу" код жазсаңыз болот - ал автоматтык түрдө жаңы абалды түзөт.
+            </div>
+        </div>
+
+        <!-- Компоненттерде колдонуу -->
+        <div class="section">
+            <h2>Компоненттерде колдонуу</h2>
+            
+            <h3>1. useSelector жана useDispatch хуктары</h3>
+            <div class="example-label">Мисал 1: useSelector жана useDispatch колдонуу (Counter.jsx)</div>
+            <div class="code-block">
+<span class="code-comment">// Counter.jsx</span>
+<span class="code-keyword">import</span> React <span class="code-keyword">from</span> <span class="code-string">'react'</span>
+<span class="code-keyword">import</span> { useSelector, useDispatch } <span class="code-keyword">from</span> <span class="code-string">'react-redux'</span>
+<span class="code-keyword">import</span> { increment, decrement, incrementByAmount } <span class="code-keyword">from</span> <span class="code-string">'./counterSlice'</span>
+
+<span class="code-keyword">export default function</span> <span class="code-function">Counter</span>() {
+  <span class="code-keyword">const</span> count = useSelector((state) => state.counter.value)
+  <span class="code-keyword">const</span> dispatch = useDispatch()
+
+  <span class="code-keyword">return</span> (
+    &lt;<span class="code-tag">div</span>&gt;
+      &lt;<span class="code-tag">h2</span>&gt;Count: {count}&lt;/<span class="code-tag">h2</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(increment())}&gt;+&lt;/<span class="code-tag">button</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(decrement())}&gt;-&lt;/<span class="code-tag">button</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(incrementByAmount(<span class="code-number">5</span>))}&gt;
+        +5
+      &lt;/<span class="code-tag">button</span>&gt;
+    &lt;/<span class="code-tag">div</span>&gt;
+  )
+}
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> <code>useSelector</code> - бул store'дон маалымат алуу үчүн хук. Ал функция кабыл алат, ал функция state'ти кабыл алып, керектүү бөлүктү кайтарат. <code>useDispatch</code> - бул action'дарды жөнөтүү үчүн dispatch функциясын берет. <code>dispatch(increment())</code> - increment action'ын жөнөтөт, <code>dispatch(incrementByAmount(5))</code> - 5 мааниси менен incrementByAmount action'ын жөнөтөт.
+            </div>
+
+            <h3>2. Хукттарды кайра колдонууга жарактуу кылуу</h3>
+            <div class="example-label">Мисал 2: Хукттарды кайра колдонууга жарактуу кылуу (hooks.js)</div>
+            <div class="code-block">
+<span class="code-comment">// hooks.js (мисал - кайра колдонууга жарактуу хукттар)</span>
+<span class="code-keyword">import</span> { useDispatch, useSelector } <span class="code-keyword">from</span> <span class="code-string">'react-redux'</span>
+
+<span class="code-comment">// Кайра колдонууга жарактуу хукттар (мисал)</span>
+<span class="code-keyword">export const</span> useAppDispatch = () => useDispatch()
+<span class="code-keyword">export const</span> useAppSelector = useSelector
+
+<span class="code-comment">// Компонентте колдонуу</span>
+<span class="code-keyword">import</span> { useAppDispatch, useAppSelector } <span class="code-keyword">from</span> <span class="code-string">'./hooks'</span>
+<span class="code-comment">// же түздөн-түз:</span>
+<span class="code-keyword">import</span> { useSelector, useDispatch } <span class="code-keyword">from</span> <span class="code-string">'react-redux'</span>
+
+<span class="code-keyword">const</span> count = useSelector((state) => state.counter.value)
+<span class="code-keyword">const</span> dispatch = useDispatch()
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Бул мисал кайра колдонууга жарактуу хукттарды көрсөтөт. Эгерде көп жерде колдонсоңуз, хукттарды кайра колдонууга жарактуу кылып, бир жерден экспорттосоңуз болот. Бирок көп учурда түздөн-түз <code>useSelector</code> жана <code>useDispatch</code> колдонулат.
+            </div>
+        </div>
+
+        <!-- Асинхрондук операциялар -->
+        <div class="section">
+            <h2>Асинхрондук операциялар (createAsyncThunk) <span class="badge badge-rtk">RTK</span></h2>
+            
+            <div class="example-label">Мисал 1: createAsyncThunk менен асинхрондук операция (userSlice.js)</div>
+            <div class="code-block">
+<span class="code-comment">// userSlice.js</span>
+<span class="code-keyword">import</span> { createSlice, createAsyncThunk } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+
+<span class="code-comment">// Async thunk түзүү</span>
+<span class="code-keyword">export const</span> fetchUserById = createAsyncThunk(
+  <span class="code-string">'user/fetchById'</span>,
+  <span class="code-keyword">async</span> (userId, { rejectWithValue }) => {
+    <span class="code-keyword">try</span> {
+      <span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(`/api/users/${userId}`)
+      <span class="code-keyword">if</span> (!response.ok) {
+        <span class="code-keyword">throw new</span> Error(<span class="code-string">'Failed to fetch'</span>)
+      }
+      <span class="code-keyword">return await</span> response.json()
+    } <span class="code-keyword">catch</span> (error) {
+      <span class="code-keyword">return</span> rejectWithValue(error.message)
+    }
+  }
+)
+
+<span class="code-keyword">const</span> userSlice = createSlice({
+  name: <span class="code-string">'user'</span>,
+  initialState: {
+    data: <span class="code-keyword">null</span>,
+    loading: <span class="code-keyword">false</span>,
+    error: <span class="code-keyword">null</span>,
+  },
+  reducers: {
+    clearUser: (state) => {
+      state.data = <span class="code-keyword">null</span>
+      state.error = <span class="code-keyword">null</span>
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      <span class="code-comment">// Pending - жүктөлүүдө</span>
+      .addCase(fetchUserById.pending, (state) => {
+        state.loading = <span class="code-keyword">true</span>
+        state.error = <span class="code-keyword">null</span>
+      })
+      <span class="code-comment">// Fulfilled - ийгиликтүү</span>
+      .addCase(fetchUserById.fulfilled, (state, action) => {
+        state.loading = <span class="code-keyword">false</span>
+        state.data = action.payload
+      })
+      <span class="code-comment">// Rejected - ката</span>
+      .addCase(fetchUserById.rejected, (state, action) => {
+        state.loading = <span class="code-keyword">false</span>
+        state.error = action.payload
+      })
+  },
+})
+
+<span class="code-keyword">export const</span> { clearUser } = userSlice.actions
+<span class="code-keyword">export default</span> userSlice.reducer
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> <code>createAsyncThunk</code> - бул асинхрондук операциялар үчүн thunk түзүүчү функция. Ал эки параметр кабыл алат: action type'тын аталышы жана async функция. Async функция ийгиликтүү болсо маалыматты кайтарат, ката болсо <code>rejectWithValue</code> менен катаны кайтарат. <code>extraReducers</code> - бул башка action'дарды (async thunk'тардын) кабыл алуучу reducer'лер. <code>pending</code> - жүктөлүү башталганда, <code>fulfilled</code> - ийгиликтүү бүткөндө, <code>rejected</code> - ката болгондо иштейт.
+            </div>
+
+            <h3>Компонентте колдонуу</h3>
+            <div class="example-label">Мисал 2: Компонентте колдонуу</div>
+            <div class="code-block">
+<span class="code-keyword">import</span> { useEffect } <span class="code-keyword">from</span> <span class="code-string">'react'</span>
+<span class="code-keyword">import</span> { useSelector, useDispatch } <span class="code-keyword">from</span> <span class="code-string">'react-redux'</span>
+<span class="code-keyword">import</span> { fetchUserById } <span class="code-keyword">from</span> <span class="code-string">'./userSlice'</span>
+
+<span class="code-keyword">function</span> <span class="code-function">UserProfile</span>({ userId }) {
+  <span class="code-keyword">const</span> dispatch = useDispatch()
+  <span class="code-keyword">const</span> { data, loading, error } = useSelector((state) => state.user)
+
+  useEffect(() => {
+    dispatch(fetchUserById(userId))
+  }, [userId, dispatch])
+
+  <span class="code-keyword">if</span> (loading) <span class="code-keyword">return</span> &lt;<span class="code-tag">div</span>&gt;Жүктөлүүдө...&lt;/<span class="code-tag">div</span>&gt;
+  <span class="code-keyword">if</span> (error) <span class="code-keyword">return</span> &lt;<span class="code-tag">div</span>&gt;Ката: {error}&lt;/<span class="code-tag">div</span>&gt;
+  <span class="code-keyword">if</span> (!data) <span class="code-keyword">return</span> <span class="code-keyword">null</span>
+
+  <span class="code-keyword">return</span> &lt;<span class="code-tag">div</span>&gt;{data.name}&lt;/<span class="code-tag">div</span>&gt;
+}
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Компонентте <code>useEffect</code> менен компонент жүктөлгөндө async thunk'ты dispatch кылабыз. <code>loading</code>, <code>error</code>, <code>data</code> - булар state'тен алынган маалыматтар. <code>loading</code> - жүктөлүү жүрүп жатканда true, <code>error</code> - ката болсо, <code>data</code> - ийгиликтүү бүткөндө маалымат.
+            </div>
+        </div>
+
+        <!-- RTK Query -->
+        <div class="section">
+            <h2>RTK Query - API суроолор <span class="badge badge-rtk">RTK</span></h2>
+            
+            <div class="example-label">Мисал 1: RTK Query API түзүү (api.js)</div>
+            <div class="code-block">
+<span class="code-comment">// api.js</span>
+<span class="code-keyword">import</span> { createApi, fetchBaseQuery } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit/query/react'</span>
+
+<span class="code-keyword">export const</span> api = createApi({
+  reducerPath: <span class="code-string">'api'</span>,
+  baseQuery: fetchBaseQuery({ 
+    baseUrl: <span class="code-string">'/api/'</span>,
+    <span class="code-comment">// Заголовокторду кошуу</span>
+    prepareHeaders: (headers, { getState }) => {
+      <span class="code-keyword">const</span> token = getState().auth.token
+      <span class="code-keyword">if</span> (token) {
+        headers.set(<span class="code-string">'authorization'</span>, `Bearer ${token}`)
+      }
+      <span class="code-keyword">return</span> headers
+    },
+  }),
+  tagTypes: [<span class="code-string">'User'</span>, <span class="code-string">'Post'</span>],
+  endpoints: (builder) => ({
+    <span class="code-comment">// GET суроо</span>
+    getUsers: builder.query({
+      query: () => <span class="code-string">'users'</span>,
+      providesTags: [<span class="code-string">'User'</span>],
+    }),
+    <span class="code-comment">// Параметрлер менен GET</span>
+    getUserById: builder.query({
+      query: (id) => `users/${id}`,
+      providesTags: (result, error, id) => [{ type: <span class="code-string">'User'</span>, id }],
+    }),
+    <span class="code-comment">// POST суроо</span>
+    createUser: builder.mutation({
+      query: (body) => ({
+        url: <span class="code-string">'users'</span>,
+        method: <span class="code-string">'POST'</span>,
+        body,
+      }),
+      invalidatesTags: [<span class="code-string">'User'</span>],
+    }),
+    <span class="code-comment">// PUT суроо</span>
+    updateUser: builder.mutation({
+      query: ({ id, ...patch }) => ({
+        url: `users/${id}`,
+        method: <span class="code-string">'PUT'</span>,
+        body: patch,
+      }),
+      invalidatesTags: (result, error, { id }) => [{ type: <span class="code-string">'User'</span>, id }],
+    }),
+    <span class="code-comment">// DELETE суроо</span>
+    deleteUser: builder.mutation({
+      query: (id) => ({
+        url: `users/${id}`,
+        method: <span class="code-string">'DELETE'</span>,
+      }),
+      invalidatesTags: (result, error, id) => [{ type: <span class="code-string">'User'</span>, id }],
+    }),
+  }),
+})
+
+<span class="code-keyword">export const</span> {
+  useGetUsersQuery,
+  useGetUserByIdQuery,
+  useCreateUserMutation,
+  useUpdateUserMutation,
+  useDeleteUserMutation,
+} = api
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> <code>createApi</code> - бул RTK Query API түзүүчү функция. <code>baseQuery</code> - негизги URL жана заголовокторду конфигурациялоо. <code>tagTypes</code> - кэшти башкаруу үчүн тегдер. <code>endpoints</code> - API endpoint'терди аныктоо. <code>builder.query</code> - GET суроолор үчүн (маалымат окуу), <code>builder.mutation</code> - POST/PUT/DELETE үчүн (маалымат өзгөртүү). <code>providesTags</code> - кэшке тег кошуу, <code>invalidatesTags</code> - кэшти жок кылуу (маалымат өзгөргөндө).
+            </div>
+
+            <h3>Store'го туташтыруу</h3>
+            <div class="example-label">Мисал 2: Store'го туташтыруу (store.js)</div>
+            <div class="code-block">
+<span class="code-comment">// store.js</span>
+<span class="code-keyword">import</span> { configureStore } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+<span class="code-keyword">import</span> { api } <span class="code-keyword">from</span> <span class="code-string">'./api'</span>
+
+<span class="code-keyword">export const</span> store = configureStore({
+  reducer: {
+    [api.reducerPath]: api.reducer,
+    <span class="code-comment">// башка reducers</span>
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(api.middleware),
+})
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> RTK Query'ни store'го кошуу үчүн <code>api.reducer</code>'ди reducer катары кошуу керек жана <code>api.middleware</code>'ди middleware катары кошуу керек. Бул RTK Query'ге кэшти башкаруу жана автоматтык refetch иштетүүгө мүмкүнчүлүк берет.
+            </div>
+
+            <h3>Компонентте колдонуу</h3>
+            <div class="example-label">Мисал 3: Компонентте колдонуу</div>
+            <div class="code-block">
+<span class="code-keyword">import</span> { useGetUsersQuery, useCreateUserMutation } <span class="code-keyword">from</span> <span class="code-string">'./api'</span>
+
+<span class="code-keyword">function</span> <span class="code-function">UsersList</span>() {
+  <span class="code-comment">// Query - автоматтык түрдө маалымат жүктөйт</span>
+  <span class="code-keyword">const</span> { data, error, isLoading, refetch } = useGetUsersQuery()
+
+  <span class="code-comment">// Mutation - түзүү/жаңылоо/жок кылуу үчүн</span>
+  <span class="code-keyword">const</span> [createUser, { isLoading: isCreating }] = useCreateUserMutation()
+
+  <span class="code-keyword">const</span> handleCreate = <span class="code-keyword">async</span> () => {
+    <span class="code-keyword">try</span> {
+      <span class="code-keyword">await</span> createUser({ name: <span class="code-string">'John'</span>, email: <span class="code-string">'john@example.com'</span> }).unwrap()
+      <span class="code-comment">// Маалыматтар invalidatesTags аркасында автоматтык түрдө жаңыланат</span>
+    } <span class="code-keyword">catch</span> (error) {
+      console.error(error)
+    }
+  }
+
+  <span class="code-keyword">if</span> (isLoading) <span class="code-keyword">return</span> &lt;<span class="code-tag">div</span>&gt;Жүктөлүүдө...&lt;/<span class="code-tag">div</span>&gt;
+  <span class="code-keyword">if</span> (error) <span class="code-keyword">return</span> &lt;<span class="code-tag">div</span>&gt;Ката!&lt;/<span class="code-tag">div</span>&gt;
+
+  <span class="code-keyword">return</span> (
+    &lt;<span class="code-tag">div</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={handleCreate}&gt;Колдонуучу түзүү&lt;/<span class="code-tag">button</span>&gt;
+      {data?.map(user => &lt;<span class="code-tag">div</span> <span class="code-attr">key</span={user.id}&gt;{user.name}&lt;/<span class="code-tag">div</span>&gt;)}
+    &lt;/<span class="code-tag">div</span>&gt;
+  )
+}
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> <code>useGetUsersQuery()</code> - бул query хук, ал автоматтык түрдө маалыматты жүктөйт жана кэште сактайт. <code>useCreateUserMutation()</code> - бул mutation хук, ал функция кайтарат, аны чакырып маалыматты өзгөртө аласыз. <code>unwrap()</code> - promise'ти unwrap кылат, ката болсо throw кылат. <code>invalidatesTags</code> аркасында маалымат өзгөргөндө кэш автоматтык түрдө жаңыланат.
+            </div>
+        </div>
+
+        <!-- Селекторлор -->
+        <div class="section">
+            <h2>Селекторлор (Selectors)</h2>
+            
+            <h3>Негизги селекторлор</h3>
+            <div class="example-label">Мисал 1: Селекторлор түзүү (selectors.js)</div>
+            <div class="code-block">
+<span class="code-comment">// selectors.js</span>
+<span class="code-keyword">import</span> { createSelector } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+
+<span class="code-comment">// Жөнөкөй селектор</span>
+<span class="code-keyword">export const</span> selectCounter = (state) => state.counter.value
+
+<span class="code-comment">// Мемоизацияланган селектор (көз карандылыктар өзгөргөндө гана түзүлөт)</span>
+<span class="code-keyword">export const</span> selectCounterValue = createSelector(
+  [selectCounter],
+  (counter) => counter * <span class="code-number">2</span>
+)
+
+<span class="code-comment">// Татаал селектор</span>
+<span class="code-keyword">export const</span> selectUsersByAge = createSelector(
+  [(state) => state.users.list, (state, age) => age],
+  (users, age) => users.filter(user => user.age === age)
+)
+
+<span class="code-comment">// Колдонуу</span>
+<span class="code-keyword">const</span> doubledValue = useSelector(selectCounterValue)
+<span class="code-keyword">const</span> adults = useSelector((state) => selectUsersByAge(state, <span class="code-number">18</span>))
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Селекторлор - бул store'дон маалымат алуу үчүн функциялар. <code>createSelector</code> - мемоизацияланган селектор түзөт, ал көз карандылыктар өзгөргөндө гана кайра эсептейт. Бул керексиз кайра эсептөөлөрдүн алдын алат. Биринчи параметр - көз карандылыктар массиви, экинчи параметр - эсептөө функциясы.
+            </div>
+        </div>
+
+        <!-- Middleware -->
+        <div class="section">
+            <h2>Middleware</h2>
+            
+            <h3>Redux Logger</h3>
+            <div class="example-label">Мисал 1: Redux Logger орнотуу</div>
+            <div class="code-block">
+<span class="code-comment">// Орнотуу</span>
+npm install redux-logger
+
+<span class="code-comment">// store.js</span>
+<span class="code-keyword">import</span> { configureStore } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+<span class="code-keyword">import</span> logger <span class="code-keyword">from</span> <span class="code-string">'redux-logger'</span>
+
+<span class="code-keyword">export const</span> store = configureStore({
+  reducer: {
+    <span class="code-comment">// reducers</span>
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(logger),
+})
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Redux Logger - бул бардык action'дарды жана state өзгөрүүлөрдү консольго чыгаруучу middleware. Ал development режиминде пайдалуу, action'дарды жана state өзгөрүүлөрдү көрүүгө жардам берет. <code>getDefaultMiddleware()</code> - демейки middleware'лерди берет, <code>concat(logger)</code> - logger'ди кошуу.
+            </div>
+
+            <h3>Кастомдук Middleware</h3>
+            <div class="example-label">Мисал 2: Кастомдук Middleware түзүү</div>
+            <div class="code-block">
+<span class="code-keyword">const</span> customMiddleware = (store) => (next) => (action) => {
+  console.log(<span class="code-string">'Dispatching:'</span>, action)
+  <span class="code-keyword">const</span> result = next(action)
+  console.log(<span class="code-string">'Next state:'</span>, store.getState())
+  <span class="code-keyword">return</span> result
+}
+
+<span class="code-keyword">export const</span> store = configureStore({
+  reducer: {
+    <span class="code-comment">// reducers</span>
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(customMiddleware),
+})
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Кастомдук middleware - бул өзүңүздүн логикаңызды кошуу үчүн. Middleware функциясы үч функция кайтарат: store, next, action. <code>next(action)</code> - кийинки middleware'ге же reducer'ге жөнөтүү. Middleware аркылуу action'дарды логирование, трансформациялоо, жана башка операцияларды жүргүзүүгө болот.
+            </div>
+        </div>
+
+        <!-- DevTools -->
+        <div class="section">
+            <h2>Redux DevTools</h2>
+            <p>Redux Toolkit автоматтык түрдө Redux DevTools Extension'ду орнотот.</p>
+            
+            <div class="example-label">Мисал 1: DevTools конфигурациясы</div>
+            <div class="code-block">
+<span class="code-comment">// DevTools configureStore'до демейки эле иштетилген</span>
+<span class="code-comment">// Өчүрүү үчүн:</span>
+<span class="code-keyword">export const</span> store = configureStore({
+  reducer: {
+    <span class="code-comment">// reducers</span>
+  },
+  devTools: <span class="code-keyword">false</span>, <span class="code-comment">// DevTools'ту өчүрүү</span>
+  <span class="code-comment">// же конфигурациялоо:</span>
+  devTools: {
+    name: <span class="code-string">'My App'</span>,
+    trace: <span class="code-keyword">true</span>,
+  },
+})
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Redux DevTools - бул браузердин extension'у, ал Redux state'ти, action'дарды жана time-travel debugging'ди көрүүгө мүмкүнчүлүк берет. Redux Toolkit автоматтык түрдө DevTools'ту иштетет. <code>devTools: false</code> - өчүрүү, <code>devTools: { name, trace }</code> - конфигурациялоо. <code>trace</code> - stack trace көрсөтүү.
+            </div>
+        </div>
+
+        <!-- Паттерндер жана эң жакшы практикалар -->
+        <div class="section">
+            <h2>Паттерндер жана эң жакшы практикалар</h2>
+            
+            <h3>1. Маалыматты нормализациялоо</h3>
+            <div class="example-label">Мисал 1: Маалыматты нормализациялоо</div>
+            <div class="code-block">
+<span class="code-comment">// Объекттердин массивинин ордуна ID'лерди ачкыч катары колдонгон объектти колдонуңуз</span>
+<span class="code-comment">// Жаман:</span>
+{
+  users: [
+    { id: <span class="code-number">1</span>, name: <span class="code-string">'John'</span> },
+    { id: <span class="code-number">2</span>, name: <span class="code-string">'Jane'</span> },
+  ]
+}
+
+<span class="code-comment">// Жакшы:</span>
+{
+  users: {
+    <span class="code-number">1</span>: { id: <span class="code-number">1</span>, name: <span class="code-string">'John'</span> },
+    <span class="code-number">2</span>: { id: <span class="code-number">2</span>, name: <span class="code-string">'Jane'</span> },
+  },
+  userIds: [<span class="code-number">1</span>, <span class="code-number">2</span>]
+}
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Нормализациялоо - бул маалыматты объект катары сактоо, ID'лерди ачкыч катары колдонуу. Бул маалыматты табууну жана өзгөртүүнү тездетет. Массивдеги элементти табуу үчүн O(n) убакыт керек, объектте O(1). <code>userIds</code> массиви - элементтердин тартибин сакташ үчүн.
+            </div>
+
+            <h3>2. Папкалардын структурасы</h3>
+            <div class="example-label">Мисал 2: Папкалардын структурасы</div>
+            <div class="code-block">
+src/
+  store/
+    index.js          <span class="code-comment">// configureStore</span>
+    hooks.js          <span class="code-comment">// кайра колдонууга жарактуу хукттар (мисал)</span>
+    slices/
+      counterSlice.js
+      userSlice.js
+    api/
+      api.js          <span class="code-comment">// RTK Query API</span>
+    selectors/
+      counterSelectors.js
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Бул структура Redux долбоорлорунун эң жакшы практикасы. <code>store/</code> - бардык Redux логикасы, <code>slices/</code> - slice файлдары, <code>api/</code> - RTK Query API, <code>selectors/</code> - селекторлор. Бул структура кодду таза жана уюштурулган кармайт.
+            </div>
+
+            <h3>3. Reducers'дарды бириктирүү</h3>
+            <div class="example-label">Мисал 3: Reducers'дарды бириктирүү (store/index.js)</div>
+            <div class="code-block">
+<span class="code-comment">// store/index.js</span>
+<span class="code-keyword">import</span> { combineReducers } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+<span class="code-keyword">import</span> counterReducer <span class="code-keyword">from</span> <span class="code-string">'./slices/counterSlice'</span>
+<span class="code-keyword">import</span> userReducer <span class="code-keyword">from</span> <span class="code-string">'./slices/userSlice'</span>
+
+<span class="code-keyword">const</span> rootReducer = combineReducers({
+  counter: counterReducer,
+  user: userReducer,
+})
+
+<span class="code-keyword">export const</span> store = configureStore({
+  reducer: rootReducer,
+})
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> <code>combineReducers</code> - бир нече reducer'лерди бир reducer'ге бириктирүүчү функция. Бул көп reducer'лер менен иштөөдө пайдалуу. Ар бир reducer өз аталышы менен state'тин бөлүгүн башкарат. <code>configureStore</code>'до <code>reducer</code> катары бириктирилген reducer'ди берет.
+            </div>
+        </div>
+
+        <!-- Redux vs Redux Toolkit -->
+        <div class="section">
+            <h2>Redux vs Redux Toolkit</h2>
+            
+            <div class="comparison">
+                <div class="comparison-item">
+                    <h3>Классикалык Redux</h3>
+                    <ul>
+                        <li>Көп boilerplate код</li>
+                        <li>Кол менен конфигурациялоо</li>
+                        <li>State'ти мутациялоого болбойт</li>
+                        <li>Кол менен DevTools конфигурациялоо</li>
+                        <li>Async конфигурациялоо татаал</li>
+                    </ul>
+                </div>
+                <div class="comparison-item">
+                    <h3>Redux Toolkit</h3>
+                    <ul>
+                        <li>Минималдуу код</li>
+                        <li>Автоматтык конфигурациялоо</li>
+                        <li>Immer (мутациялоого болот)</li>
+                        <li>DevTools даяр</li>
+                        <li>Async үчүн createAsyncThunk</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Толук колдонмонун мисалы -->
+        <div class="section">
+            <h2>Толук колдонмонун мисалы</h2>
+            
+            <h3>store/index.js</h3>
+            <div class="example-label">Мисал 1: Store конфигурациясы (store/index.js)</div>
+            <div class="code-block">
+<span class="code-keyword">import</span> { configureStore } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+<span class="code-keyword">import</span> counterReducer <span class="code-keyword">from</span> <span class="code-string">'./slices/counterSlice'</span>
+<span class="code-keyword">import</span> { api } <span class="code-keyword">from</span> <span class="code-string">'./api/api'</span>
+
+<span class="code-keyword">export const</span> store = configureStore({
+  reducer: {
+    counter: counterReducer,
+    [api.reducerPath]: api.reducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(api.middleware),
+})
+            </div>
+
+            <h3>store/hooks.js (мисал - кайра колдонууга жарактуу хукттар)</h3>
+            <div class="example-label">Мисал 2: Кайра колдонууга жарактуу хукттар (store/hooks.js)</div>
+            <div class="code-block">
+<span class="code-comment">// hooks.js - кайра колдонууга жарактуу хукттар (мисал)</span>
+<span class="code-keyword">import</span> { useDispatch, useSelector } <span class="code-keyword">from</span> <span class="code-string">'react-redux'</span>
+
+<span class="code-keyword">export const</span> useAppDispatch = () => useDispatch()
+<span class="code-keyword">export const</span> useAppSelector = useSelector
+
+<span class="code-comment">// Эскертүү: Бул мисал. Көп учурда түздөн-түз useSelector жана useDispatch колдонулат</span>
+            </div>
+
+            <h3>store/slices/counterSlice.js</h3>
+            <div class="example-label">Мисал 3: Counter Slice (store/slices/counterSlice.js)</div>
+            <div class="code-block">
+<span class="code-keyword">import</span> { createSlice } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>
+
+<span class="code-keyword">const</span> initialState = { value: <span class="code-number">0</span> }
+
+<span class="code-keyword">const</span> counterSlice = createSlice({
+  name: <span class="code-string">'counter'</span>,
+  initialState,
+  reducers: {
+    increment: (state) => { state.value += <span class="code-number">1</span> },
+    decrement: (state) => { state.value -= <span class="code-number">1</span> },
+    incrementByAmount: (state, action) => { state.value += action.payload },
+  },
+})
+
+<span class="code-keyword">export const</span> { increment, decrement, incrementByAmount } = counterSlice.actions
+<span class="code-keyword">export default</span> counterSlice.reducer
+            </div>
+
+            <h3>App.jsx</h3>
+            <div class="example-label">Мисал 4: Компонентте колдонуу (App.jsx)</div>
+            <div class="code-block">
+<span class="code-keyword">import</span> { useSelector, useDispatch } <span class="code-keyword">from</span> <span class="code-string">'react-redux'</span>
+<span class="code-keyword">import</span> { increment, decrement, incrementByAmount } <span class="code-keyword">from</span> <span class="code-string">'./store/slices/counterSlice'</span>
+
+<span class="code-keyword">function</span> <span class="code-function">App</span>() {
+  <span class="code-keyword">const</span> count = useSelector((state) => state.counter.value)
+  <span class="code-keyword">const</span> dispatch = useDispatch()
+
+  <span class="code-keyword">return</span> (
+    &lt;<span class="code-tag">div</span>&gt;
+      &lt;<span class="code-tag">h1</span>&gt;Сан: {count}&lt;/<span class="code-tag">h1</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(increment())}&gt;+&lt;/<span class="code-tag">button</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(decrement())}&gt;-&lt;/<span class="code-tag">button</span>&gt;
+      &lt;<span class="code-tag">button</span> <span class="code-attr">onClick</span={() => dispatch(incrementByAmount(<span class="code-number">10</span>))}&gt;
+        +10
+      &lt;/<span class="code-tag">button</span>&gt;
+    &lt;/<span class="code-tag">div</span>&gt;
+  )
+}
+            </div>
+            <div class="note">
+                <strong>Түшүндүрмө:</strong> Бул толук колдонмонун мисалы. Store'до counter reducer жана RTK Query API кошулган. Компонентте <code>useSelector</code> менен state'тен маалымат алынат, <code>useDispatch</code> менен action'дар жөнөтүлөт. Бул Redux Toolkit менен иштөөнүн негизги үлгүсү.
+            </div>
+        </div>
+
+        <!-- Көп кездешкен каталар -->
+        <div class="section">
+            <h2>Көп кездешкен каталар жана чечимдер</h2>
+            
+            <div class="warning">
+                <strong>❌ Ката:</strong> "Cannot read property 'value' of undefined"
+                <br><strong>✅ Чечим:</strong> Reducer'дин store'го туура туташтырылганын текшериңиз
+            </div>
+
+            <div class="warning">
+                <strong>❌ Ката:</strong> State жаңыланбайт
+                <br><strong>✅ Чечим:</strong> Туура action creator жана dispatch колдонуп жатканыңызды текшериңиз
+            </div>
+
+            <div class="warning">
+                <strong>❌ Ката:</strong> "Actions must be plain objects"
+                <br><strong>✅ Чечим:</strong> Async операциялар үчүн createAsyncThunk же redux-thunk middleware колдонуңуз
+            </div>
+
+            <div class="tip">
+                <strong>💡 Кеңеш:</strong> useSelector жана useDispatch'ти түздөн-түз колдонуңуз. Эгер кайра колдонууга жарактуу хукттар керек болсо, hooks.js файлында аларды түзүп, бардык жерде колдоно аласыз.
+            </div>
+        </div>
+
+        <!-- Пайдалуу шилтемелер -->
+        <div class="section">
+            <h2>Пайдалуу шилтемелер</h2>
+            <ul>
+                <li><a href="https://redux-toolkit.js.org/" target="_blank">Redux Toolkit'тин расмий документтери</a></li>
+                <li><a href="https://react-redux.js.org/" target="_blank">React-Redux документтери</a></li>
+                <li><a href="https://redux-toolkit.js.org/rtk-query/overview" target="_blank">RTK Query документтери</a></li>
+                <li><a href="https://github.com/reduxjs/redux-toolkit" target="_blank">GitHub репозиторий</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
